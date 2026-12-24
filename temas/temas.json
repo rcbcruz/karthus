@@ -17,7 +17,9 @@
     "brilho": "rgba(211, 35, 58, .55)",
     "nome1": "#b9772c",
     "nome2": "#fff4dc",
-    "nome3": "#f1c27a"
+    "nome3": "#f1c27a",
+    "faixa": "#270e10",
+    "viva": "#d3233a"
    }
   },
   {
@@ -36,7 +38,9 @@
     "brilho": "rgba(80, 255, 180, .5)",
     "nome1": "#5fd1a8",
     "nome2": "#ffffff",
-    "nome3": "#9fffd6"
+    "nome3": "#9fffd6",
+    "faixa": "#0d191f",
+    "viva": "#3fffb0"
    }
   },
   {
@@ -55,7 +59,9 @@
     "brilho": "rgba(170, 90, 255, .55)",
     "nome1": "#7fe8ff",
     "nome2": "#ffffff",
-    "nome3": "#e3c8ff"
+    "nome3": "#e3c8ff",
+    "faixa": "#0d191e",
+    "viva": "#7fe8ff"
    }
   },
   {
@@ -74,7 +80,9 @@
     "brilho": "rgba(255, 200, 90, .45)",
     "nome1": "#7fd1b0",
     "nome2": "#fff2c4",
-    "nome3": "#ffd36b"
+    "nome3": "#ffd36b",
+    "faixa": "#111a12",
+    "viva": "#ffd36b"
    }
   },
   {
@@ -93,7 +101,9 @@
     "brilho": "rgba(120, 190, 230, .5)",
     "nome1": "#6f7f94",
     "nome2": "#ffffff",
-    "nome3": "#cfd8e6"
+    "nome3": "#cfd8e6",
+    "faixa": "#0d191f",
+    "viva": "#ffb347"
    }
   },
   {
@@ -112,7 +122,9 @@
     "brilho": "rgba(255, 40, 30, .5)",
     "nome1": "#8d939c",
     "nome2": "#ffffff",
-    "nome3": "#d5d9df"
+    "nome3": "#d5d9df",
+    "faixa": "#0c191d",
+    "viva": "#ff2a1a"
    }
   },
   {
@@ -131,7 +143,9 @@
     "brilho": "rgba(255, 120, 0, .5)",
     "nome1": "#ff6a00",
     "nome2": "#ffffff",
-    "nome3": "#ff9a1a"
+    "nome3": "#ff9a1a",
+    "faixa": "#0e1a16",
+    "viva": "#ffb347"
    }
   },
   {
@@ -150,7 +164,9 @@
     "brilho": "rgba(180, 100, 255, .55)",
     "nome1": "#b77bff",
     "nome2": "#ffffff",
-    "nome3": "#f0d9ff"
+    "nome3": "#f0d9ff",
+    "faixa": "#1c1322",
+    "viva": "#b46bff"
    }
   },
   {
@@ -169,7 +185,9 @@
     "brilho": "rgba(255, 100, 20, .55)",
     "nome1": "#e0430f",
     "nome2": "#ffe9a8",
-    "nome3": "#ffb347"
+    "nome3": "#ffb347",
+    "faixa": "#2a0c0d",
+    "viva": "#ffc14d"
    }
   },
   {
@@ -188,7 +206,9 @@
     "brilho": "rgba(255, 190, 80, .45)",
     "nome1": "#b8860b",
     "nome2": "#fff3c4",
-    "nome3": "#ffd36b"
+    "nome3": "#ffd36b",
+    "faixa": "#290d0f",
+    "viva": "#d3233a"
    }
   },
   {
@@ -207,7 +227,9 @@
     "brilho": "rgba(160, 90, 255, .55)",
     "nome1": "#a46bff",
     "nome2": "#ffffff",
-    "nome3": "#e6d0ff"
+    "nome3": "#e6d0ff",
+    "faixa": "#161428",
+    "viva": "#e0a050"
    }
   }
  ]
