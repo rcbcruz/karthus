@@ -407,13 +407,13 @@
   }
 
   // ---------- runas, build, elo e referências ----------
-  const semDe = (t, corta) => esc(String(t || "").replace(corta, ""));
+  const semDe = (t, corta) => esc(String(t || "").replace(corta, "")), rotulo = t => maiuscula(semDe(t, /^(Runas|Build) /)).replace(/ · últimas (\d+)$/, " nas últimas $1 partidas");
   function secRunas(d, b) {
     const r = (d && d.runas) || [], itens = (b && b.itens) || [], agora = !!((d && d.ao_vivo) || (b && b.ao_vivo)), de = c => c && c !== "Karthus" ? `, de ${esc(c)}` : "", quem = b && b.ao_vivo ? (b.titulo.split(" · ")[1] || "") : "";
     return `<div class="cab"><h2>Runas e build</h2><p class="sub">${agora ? "O que está em uso na partida de agora." : "O de sempre, para quando a matchup não pede nada especial."}</p></div><div class="duas">
-      <div class="painel moldura"><h3>Runas</h3>${r.length ? `<p class="sub">${d.titulo.startsWith("Runas · ") ? `Página “${semDe(d.titulo, "Runas · ")}”` : maiuscula(semDe(d.titulo, "Runas ")) + de(d.campeao || (d.ao_vivo && quem))}, ${esc(d.primaria.nome)} com ${esc(d.secundaria.nome)}</p>
-        <ul class="lista-ic">${r.map((x, i) => icone(x, i ? "" : "chv")).join("")}</ul><div class="frag">${(d.fragmentos || []).map(x => `<span>${img(x)}${esc(x.nome)}</span>`).join("")}</div>` : `<p class="sub">Aparecem aqui quando o LoL abrir durante a live.</p>`}</div>
-      <div class="painel moldura"><h3>Build</h3>${itens.length ? `<p class="sub">${b.ao_vivo ? "Desta partida" + de(quem) : maiuscula(semDe(b.titulo, "Build ")).replace(" · últimas", " nas últimas") + " partidas"}</p><ol class="lista-ic${b.ao_vivo ? "" : " ordem"}">${itens.map(i => icone(i)).join("")}</ol>` : `<p class="sub">${b && b.ao_vivo ? "Nenhum item comprado ainda nesta partida." : "Aparece aqui quando o LoL abrir durante a live."}</p>`}</div></div>`;
+      <div class="painel moldura"><h3>Runas</h3>${r.length ? `<p class="sub">${d.titulo.startsWith("Runas · ") ? `Página “${semDe(d.titulo, "Runas · ")}”` : rotulo(d.titulo) + de(d.campeao || (d.ao_vivo && quem))}, ${esc(d.primaria.nome)} com ${esc(d.secundaria.nome)}</p>
+        <ul class="lista-ic">${r.map((x, i) => icone(x, i ? "" : "chv")).join("")}</ul>${(d.fragmentos || []).length ? `<div class="frag">${d.fragmentos.map(x => `<span>${img(x)}${esc(x.nome)}</span>`).join("")}</div>` : ""}` : `<p class="sub">Aparecem aqui quando o LoL abrir durante a live.</p>`}</div>
+      <div class="painel moldura"><h3>Build</h3>${itens.length ? `<p class="sub">${b.ao_vivo ? "Desta partida" + de(quem) : rotulo(b.titulo)}</p><ol class="lista-ic${b.ao_vivo ? "" : " ordem"}">${itens.map(i => icone(i)).join("")}</ol>` : `<p class="sub">${b && b.ao_vivo ? "Nenhum item comprado ainda nesta partida." : "Aparece aqui quando o LoL abrir durante a live."}</p>`}</div></div>`;
   }
   function secStats(d) {
     const k = d.karthus, e = (d.elo || []).find(x => x.elo), u = d.ultimas || [], [, nome, pdl] = (e && e.elo.match(/^(.*?)\s*(\d+)\s*PDL$/)) || [];
@@ -442,13 +442,14 @@
     // dados "ao vivo" só valem se o bot mandou há pouco (se o PC desligou no meio de uma partida, ela não fica "em andamento" para sempre)
     const fresco = !!d.atualizado && Date.now() / 1000 - d.atualizado < 600 && d.online !== false; d.vivo = fresco;
     const p = fresco ? d.partida : null, sel = fresco ? d.selecao : null, build = d.build && d.build.ao_vivo && !fresco ? null : d.build, solo = (d.elo || []).find(e => e.elo);
+    const runas = d.runas && d.runas.ao_vivo && !fresco ? { ...d.runas, ao_vivo: false, titulo: "Runas da última partida" } : d.runas;
     const op = p && p.oponente && p.oponente.campeao.nome;
     por("#estado", (fresco && d.ao_vivo ? `<span class="noar">Ao vivo agora</span><br>` : "") + (p ? `Jogando${op ? ` contra <b>${esc(op)}</b>` : ""}, ${esc(p.kda.replaceAll("/", " / "))}` : sel ? "Escolhendo campeão" : solo ? esc(solo.elo) : ""));
     Cena.agora(!!p);
     const mostrar = (s, html) => { const e = $(s); e.hidden = !html; por(e, html); };
     mostrar("#agora", p ? secAgora(p) : sel && sel.inimigos.length ? `<div class="cab"><h2>Escolhendo campeão</h2><p class="sub">Quem já apareceu do outro lado.</p></div><div class="painel moldura">${linhaTime(sel.inimigos, "Inimigos")}</div>` : "");
     $("#espera").hidden = true; $("#matchups").hidden = false; pintarMatchups();
-    mostrar("#runas", secRunas(d.runas, build)); mostrar("#stats", secStats(d)); redesenharReferencias();
+    mostrar("#runas", secRunas(runas, build)); mostrar("#stats", secStats(d)); redesenharReferencias();
     $("#rodape").hidden = false;
     por("#rodape", `<div class="largo">${EDITAR ? `<div id="visitas">${blocoVisitas()}</div>` : ""}<p id="patch">${blocoPatch()}</p><p>No chat da live: <b>!vs campeão</b>, <b>!matchup</b>, <b>!runas</b>, <b>!build</b>, <b>!tierlist</b>, <b>!referencias</b>.</p>
       <p>${d.atualizado ? `Atualizado ${haQuanto(d.atualizado)}. ` : ""}Site de fã, sem ligação com a Riot Games. ${LOCAL ? `<button id="abrir-config">Configurações do bot</button>` : EDITAR ? `<button id="sair-edicao">Sair do modo de edição</button>` : `<button id="entrar">Editar</button>`}</p></div>`);
