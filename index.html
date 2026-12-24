@@ -3,423 +3,204 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>polgarlol · Guia do Karthus</title>
-<meta name="description" content="Guia de matchups do Karthus jungle do polgarlol: dificuldade, feitiços, runas, itens e como jogar contra cada campeão, além de runas, build e estatísticas ao vivo.">
+<title>Guia do Karthus · polgarlol</title>
+<meta name="description" content="Como jogar de Karthus na selva contra cada campeão: dificuldade, runas, itens e o que fazer na partida.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="polgarlol">
-<meta property="og:title" content="polgarlol · Guia do Karthus">
-<meta property="og:description" content="Tierlist de matchups do Karthus jungle, como jogar contra cada campeão, runas, build e win rate ao vivo.">
+<meta property="og:title" content="Guia do Karthus">
+<meta property="og:description" content="Contra quem você vai jogar? Dificuldade, runas, itens e o que fazer em cada matchup.">
 <meta property="og:url" content="https://rcbcruz.github.io/karthus/">
-<meta property="og:image" content="https://rcbcruz.github.io/karthus/temas/karthus-35.jpg">
-<meta property="og:image:width" content="1215">
-<meta property="og:image:height" content="717">
+<meta property="og:image" content="https://rcbcruz.github.io/karthus/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#120a10">
-<link rel="icon" href="https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/30.png">
+<meta name="theme-color" content="#160d12">
+<link rel="icon" href="icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Jersey+15&display=swap">
 <style>
-  /* Guia do Karthus do polgarlol. A mesma página serve para ver (GitHub Pages) e para editar:
+  /* Guia do Karthus do polgarlol: o cemitério da live em forma de site. A mesma página serve para ver e para editar:
      - no PC (http://127.0.0.1:7730, servida pelo karthus_bot.py) já abre editando;
-     - na internet, "Editar" pede a chave do GitHub do dono da página (fica só naquele aparelho).
-     Dados: data.json (bot: partida, runas, build, stats) e matchups.json (as anotações), no ramo "dados" do repositório. */
-  :root { --borda: #f1c27a; --acento: #d3233a; --texto: #f3e4d2; --fundo1: #240916; --fundo2: #10050c; --brilho: rgba(211, 35, 58, .55);
-          --nome1: #b9772c; --nome2: #fff4dc; --nome3: #f1c27a; --fundo: #0d0709; --painel: #160d12; --painel2: #1e1319; --linha: #2c1d25;
-          --suave: #a8959f; --fraco: #75656e; --d1: #4fbf7f; --d2: #a3c95a; --d3: #e0b84c; --d4: #e4793a; --d5: #e0405a; }
+     - na internet, "editar" no rodapé pede a chave do GitHub do dono da página (fica só naquele aparelho).
+     Dados: data.json (bot: partida, runas, build, elo) e matchups.json (as anotações), no ramo "dados" do repositório.
+     Desenho: pixel.js (cópia do da live) + cena.js. As cores (--noite, --chapa, --magia...) e os desenhos (--s-*) saem do tema, em Cena.vestir. */
+  :root { --noite: #160d12; --noite2: #1c1117; --chapa: #251720; --chapa2: #33202b; --linha: #50323f; --tinta: #f6eef1; --suave: #c9b2ba; --viva: #ff8f93; --vivaE: #93202f; --magia: #e2394c;
+          --papel: #f7f3ee; --papel2: #e9e1d8; --letra: #1d1620; --letra2: #5b4d58;
+          --d1: #6fd08c; --d2: #b5d665; --d3: #f0c955; --d4: #f59150; --d5: #ff6b7c; --p: 3px; --barra: 68px; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; background: var(--fundo); }
-  /* textos corridos em Inter (lê melhor em parágrafo); rótulos e botões em Rajdhani; títulos em Cinzel */
-  body { color: var(--texto); font: 400 15.5px/1.6 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  html { background: var(--noite); color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: calc(var(--barra) + 18px); -webkit-text-size-adjust: 100%; }
+  main { overflow-x: clip; }
+  body { color: var(--tinta); font: 500 17px/1.5 Barlow, Bahnschrift, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+  h1, h2, h3, .px { font-family: "Jersey 15", Bahnschrift, sans-serif; font-weight: 400; line-height: .9; font-variant-numeric: tabular-nums; }
+  h2 { font-size: 46px; } h3 { font-size: 30px; }
+  a { color: var(--viva); text-underline-offset: 3px; }
+  img, canvas { display: block; } canvas { image-rendering: pixelated; }
+  button, input, textarea { font: inherit; color: inherit; } button { cursor: pointer; background: none; border: 0; }
+  :focus-visible { outline: 3px solid var(--viva); outline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .largo { max-width: 1212px; margin: 0 auto; padding: 0 16px; }
+  .sub, .vazio { color: var(--suave); } .v { color: var(--d1); } .d { color: var(--d5); }
+  /* moldura de pixel: quatro sombras formam a borda com os cantos comidos */
+  .moldura { --b: var(--linha); box-shadow: 0 -3px 0 var(--b), 0 3px 0 var(--b), -3px 0 0 var(--b), 3px 0 0 var(--b); margin: 3px; }
 
-  /* ---------- fundo vivo: a arte da skin em uso respirando (zoom lento no rosto), névoa, brasas e o pulso do Réquiem ---------- */
-  .cena { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--fundo); }
-  .cena-arte { position: absolute; inset: -4% -4% -22% -4%; will-change: transform; }
-  .cena .arte { position: absolute; inset: 0; background: var(--splash, none) var(--fx, 60%) var(--fy, 25%) / cover no-repeat;
-    transform-origin: var(--fx, 60%) var(--fy, 25%); animation: respira 38s ease-in-out infinite alternate; filter: saturate(1.06) contrast(1.04);
-    opacity: 0; transition: opacity .45s ease; }
-  .cena .arte.ok { opacity: 1; transition-duration: 1.1s; }
-  @keyframes respira { from { transform: scale(1.03); } to { transform: scale(1.16) translate(-1%, -.6%); } }
-  .nevoa { position: absolute; width: 95vmax; height: 65vmax; border-radius: 50%; filter: blur(70px); opacity: .32; mix-blend-mode: screen; pointer-events: none; }
-  .nevoa.n1 { left: -38vmax; bottom: -36vmax; background: radial-gradient(circle, color-mix(in srgb, var(--acento) 60%, transparent), transparent 66%);
-    animation: deriva1 30s ease-in-out infinite alternate; }
-  .nevoa.n2 { right: -40vmax; top: -30vmax; background: radial-gradient(circle, color-mix(in srgb, var(--borda) 40%, transparent), transparent 66%);
-    animation: deriva2 36s ease-in-out infinite alternate; }
-  @keyframes deriva1 { to { transform: translate(22vmax, -6vmax) scale(1.12); } }
-  @keyframes deriva2 { to { transform: translate(-18vmax, 8vmax) scale(1.18); } }
-  #brasas { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; pointer-events: none; }
-  .cena-veu { position: absolute; inset: 0;
-    background: linear-gradient(90deg, rgba(10, 6, 8, .9) 0%, rgba(10, 6, 8, .62) 38%, rgba(10, 6, 8, .25) 64%, rgba(10, 6, 8, .5) 100%),
-                linear-gradient(180deg, rgba(10, 6, 8, .05) 0%, rgba(10, 6, 8, .45) 48vh, rgba(10, 6, 8, .86) 92vh); }
-  .pulso { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; pointer-events: none;
-    background: radial-gradient(ellipse 45% 55% at var(--fx, 60%) var(--fy, 25%), var(--brilho), transparent 70%); animation: requiem 26s ease-in-out infinite; }
-  @keyframes requiem { 0%, 86% { opacity: 0; } 90% { opacity: .55; } 100% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .cena .arte, .nevoa, .pulso { animation: none; } }
-  a { color: var(--borda); }
-  img { display: block; }
-  button, input, textarea { font: inherit; color: inherit; }
-  button { cursor: pointer; background: none; border: 0; }
-  :focus-visible { outline: 2px solid var(--borda); outline-offset: 2px; }
-  .rot { font: 700 12px "Rajdhani", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--suave); }
-  .vazio { color: var(--suave); }
-  .v { color: #6fe0a0; } .d { color: #ff7d8f; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; background: var(--borda); color: #180f08; font: 700 14px "Rajdhani", sans-serif;
-    letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
-  .btn.sec { background: transparent; color: var(--texto); border: 1px solid var(--linha); }
-  .btn.sec:hover { border-color: var(--borda); }
-  .btn.perigo { background: transparent; color: #ff8f9d; border: 1px solid rgba(224, 64, 90, .45); }
-  .btn.mini { padding: 5px 10px; font-size: 12px; }
-  .btn:disabled { opacity: .5; cursor: default; }
+  /* ---------- topo: a cena viva, com o título na lápide ---------- */
+  #topo { position: relative; height: 608px; overflow: hidden; background: var(--noite2); }
+  #cena { position: absolute; left: 0; top: 0; }
+  .epitafio { position: absolute; left: var(--ex, 130px); top: var(--ey, 88px); width: var(--ew, 464px); height: var(--eh, 424px); padding: calc(var(--eh, 424px) * .16) 24px 0; text-align: center; pointer-events: none; }
+  .epitafio h1 { font-size: calc(var(--ew, 464px) * .224); line-height: .78; margin: 6px 0 22px; text-wrap: balance; }
+  .epitafio .quem { font-size: 21px; font-weight: 600; color: #d8cfd6; }
+  .epitafio .estado { font-size: 23px; line-height: 1.3; font-weight: 600; min-height: 60px; text-wrap: balance; } .epitafio .estado b { color: var(--viva); font-weight: 700; }
+  .epitafio a { pointer-events: auto; }
+  .noar::before { content: ""; display: inline-block; width: 9px; height: 9px; margin: 0 9px 2px 0; background: #ff4b52; animation: pisca 1.4s steps(2) infinite; } @keyframes pisca { 50% { opacity: .25; } }
+  #voce { position: absolute; left: 0; top: 0; transform: var(--eu, translate(-200px, 0)); font-size: 15px; line-height: 1; font-weight: 700; pointer-events: none; }
+  #voce span { display: block; transform: translateX(-50%); text-shadow: 2px 0 #0b0a10, -2px 0 #0b0a10, 0 2px #0b0a10, 0 -2px #0b0a10; }
 
-  /* ---------- cabeçalho fixo no topo desde o início: marca · abas · Twitch (no celular: duas linhas) ---------- */
-  :root { --h-cab: 64px; }
-  html { scroll-padding-top: calc(var(--h-cab) + 14px); }
-  .cabecalho { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: var(--h-cab); display: flex; align-items: center; gap: 16px;
-    padding: 0 max(16px, calc((100vw - 1100px) / 2)); background: rgba(10, 6, 8, .55); backdrop-filter: blur(14px) saturate(1.15);
-    -webkit-backdrop-filter: blur(14px) saturate(1.15); border-bottom: 1px solid rgba(255, 255, 255, .06); transition: background .3s, box-shadow .3s; }
-  .cabecalho:empty { display: none; }
-  .cabecalho.rolou { background: rgba(10, 6, 8, .9); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
-  .cabecalho .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--texto); flex: none; }
-  .cabecalho .marca img { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 2px var(--borda); }
-  .cabecalho .marca span { display: grid; line-height: 1.1; }
-  .cabecalho .marca small { font: 700 11px "Rajdhani", sans-serif; letter-spacing: .26em; text-transform: uppercase; color: var(--borda); }
-  .cabecalho .marca b { font: 900 16px "Cinzel", serif; letter-spacing: .02em; }
-  .abas { flex: 1; display: flex; justify-content: center; align-self: stretch; overflow-x: auto; scrollbar-width: none; }
-  .abas::-webkit-scrollbar { display: none; }
-  .abas a { display: flex; align-items: center; padding: 0 14px; color: var(--suave); text-decoration: none; font: 700 14px "Rajdhani", sans-serif;
-    letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
-  .abas a:hover { color: var(--texto); }
-  .abas a.on { color: var(--borda); border-bottom-color: var(--borda); }
-  /* seletor de tema: a página não segue a skin da live; cada visitante escolhe (padrão: Arcana) */
-  .tema-btn { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 3px; flex: none; border: 1px solid var(--linha);
-    background: rgba(0, 0, 0, .25); color: var(--texto); font: 700 13px "Rajdhani", sans-serif; letter-spacing: .12em; text-transform: uppercase;
-    transition: border-color .2s; }
-  .tema-btn img { width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 0 0 1px var(--borda); }
-  .tema-btn:hover, .tema-btn[aria-expanded="true"] { border-color: var(--borda); }
-  .temas { position: fixed; z-index: 40; top: calc(var(--h-cab) + 8px); right: max(16px, calc((100vw - 1100px) / 2)); width: min(360px, calc(100vw - 24px));
-    padding: 14px; background: color-mix(in srgb, var(--painel2) 96%, transparent); border: 1px solid var(--linha); border-top: 2px solid var(--borda);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, .6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s, transform .18s, visibility 0s .18s; }
-  .temas.aberto { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-  .temas > .rot { display: block; margin-bottom: 10px; }
-  .temas-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-  .temas-lista button { display: flex; align-items: center; gap: 9px; padding: 6px 8px 6px 6px; border: 1px solid transparent; text-align: left;
-    font: 600 14px/1.15 "Rajdhani", sans-serif; color: var(--suave); transition: background .15s, color .15s; }
-  .temas-lista button:hover { background: rgba(255, 255, 255, .04); color: var(--texto); }
-  .temas-lista button.on { border-color: color-mix(in srgb, var(--borda) 60%, transparent); background: color-mix(in srgb, var(--borda) 10%, transparent); color: var(--texto); }
-  .temas-lista img { width: 34px; height: 34px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px var(--tb); }
-  .temas-lista small { display: block; font: 700 10px "Rajdhani", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--borda); }
-  @media (prefers-reduced-motion: reduce) { .temas { transition: none; } }
-  @media (max-width: 760px) {
-    :root { --h-cab: 104px; }
-    .cabecalho { flex-wrap: wrap; height: var(--h-cab); padding: 0 12px; gap: 0 10px; align-content: flex-start; }
-    .cabecalho .marca { height: 58px; }
-    .cabecalho .tema-btn { margin-left: auto; padding-right: 3px; }
-    .tema-btn span { display: none; }
-    .temas { left: 12px; right: 12px; width: auto; }
-    .abas { order: 3; flex: 1 0 100%; justify-content: flex-start; height: 46px; margin: 0 -12px; padding: 0 44px 0 2px; border-top: 1px solid rgba(255, 255, 255, .06);
-      -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); }
-    .abas a { padding: 0 12px; }
+  /* ---------- barra de busca: gruda no alto ao rolar ---------- */
+  #barra { position: sticky; top: 0; z-index: 30; background: var(--noite2); border-bottom: 3px solid var(--linha); }
+  #barra .largo { height: var(--barra); display: flex; align-items: center; gap: 22px; }
+  .procura { position: relative; flex: 1 1 380px; max-width: 560px; }
+  .procura label { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; pointer-events: none; }
+  .procura label svg { width: 20px; height: 20px; display: block; shape-rendering: crispEdges; }
+  .procura input { width: 100%; height: 44px; padding: 0 14px 2px 46px; background: var(--papel); color: var(--letra); border: 0; font-size: 18px; font-weight: 600; outline-offset: 5px; border-radius: 0; -webkit-appearance: none; appearance: none; }
+  .procura input::placeholder { color: var(--letra2); opacity: 1; font-weight: 500; }
+  .procura input::-webkit-search-cancel-button { display: none; }
+  #achados { position: absolute; left: 0; right: 0; top: calc(100% + 10px); max-height: min(420px, 60vh); overflow: auto; list-style: none; background: var(--papel); color: var(--letra); --b: var(--letra); z-index: 5; }
+  #achados[hidden] { display: none; }
+  #achados li { display: flex; align-items: center; gap: 12px; padding: 7px 14px; cursor: pointer; font-weight: 600; } #achados li img { width: 44px; height: 44px; background: #2a2029; }
+  #achados li small { margin-left: auto; font-size: 15px; font-weight: 500; color: var(--letra2); } #achados li[aria-selected="true"], #achados li:hover { background: var(--papel2); } #achados li.nada { cursor: default; color: var(--letra2); font-weight: 500; padding: 14px; }
+  #abas { display: flex; gap: 4px; margin-left: auto; } #abas a { padding: 10px 12px; color: var(--suave); font-weight: 600; text-decoration: none; white-space: nowrap; } #abas a:hover, #abas a.on { color: var(--tinta); } #abas a.on { box-shadow: inset 0 -3px 0 var(--magia); }
+  #tema-btn { flex: none; width: 44px; height: 44px; --b: var(--linha); } #tema-btn:hover, #tema-btn[aria-expanded="true"] { --b: var(--viva); } #tema-btn canvas { width: 44px; height: 44px; }
+  #temas { position: absolute; right: max(16px, calc((100vw - 1180px) / 2)); top: calc(100% + 12px); width: min(430px, calc(100vw - 32px)); padding: 16px; background: var(--chapa); z-index: 6; } #temas[hidden] { display: none; }
+  #temas p { color: var(--suave); margin-bottom: 12px; } .temas-lista { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 10px; }
+  .temas-lista button { font-size: 14px; line-height: 1.15; font-weight: 600; color: var(--suave); } .temas-lista canvas { width: 100%; height: auto; aspect-ratio: 1; margin-bottom: 7px; } .temas-lista button:hover { color: var(--tinta); } .temas-lista button.on { color: var(--tinta); } .temas-lista button.on canvas { outline: 3px solid var(--viva); outline-offset: 2px; }
+
+  main section { padding-top: 54px; } .cab { margin-bottom: 20px; } .cab .sub { margin-top: 8px; max-width: 60ch; } .cab .sub i { display: inline-block; }
+
+  /* ---------- botões e campos ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 7px 15px 8px; background: var(--vivaE); color: #fff; font-weight: 700; font-size: 16px; line-height: 1.2; text-decoration: none; --b: var(--vivaE); box-shadow: 0 -3px 0 var(--b), 0 3px 0 var(--b), -3px 0 0 var(--b), 3px 0 0 var(--b); margin: 3px; }
+  .btn:hover { filter: brightness(1.15); } .btn:active { transform: translateY(2px); } .btn:disabled { opacity: .5; cursor: default; }
+  .btn.sec { background: var(--chapa2); color: var(--tinta); --b: var(--linha); } .btn.perigo { background: transparent; color: var(--d5); --b: color-mix(in srgb, var(--d5) 45%, transparent); } .btn.mini { min-height: 32px; padding: 3px 11px 4px; font-size: 15px; }
+  .campo, .busca { width: 100%; padding: 9px 12px; background: var(--noite2); border: 2px solid var(--linha); border-radius: 0; } textarea.campo { min-height: 160px; resize: vertical; line-height: 1.45; }
+  .rot { font-size: 15px; font-weight: 600; color: var(--suave); }
+  .seg { display: inline-flex; } .seg button { padding: 7px 14px; color: var(--suave); font-weight: 600; background: var(--chapa); } .seg button.on { color: #fff; background: var(--vivaE); }
+
+  /* ---------- partida em andamento ---------- */
+  #agora .painel { display: grid; grid-template-columns: auto 1fr; gap: 14px 64px; align-items: center; } #agora .agora-num { grid-row: span 2; } .agora-num { display: flex; flex-wrap: wrap; gap: 8px 34px; } .agora-num div { font: 400 46px/.9 "Jersey 15", sans-serif; } .agora-num small { display: block; margin-top: 7px; font: 500 15px/1 Barlow, sans-serif; color: var(--suave); }
+  .time { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .time .rot { width: 76px; } .time a, .time > span:not(.rot) { display: block; } .time img { width: 55px; height: 55px; background: var(--noite); } .time a img { outline: 3px solid var(--cor, var(--linha)); }
+
+  /* ---------- matchups: o cemitério e o guia ao lado ---------- */
+  .painel { background: var(--chapa); padding: 22px 24px; }
+  #matchups .cols { display: grid; grid-template-columns: minmax(0, 1fr) 452px; gap: 34px; align-items: start; }
+  .quadra + .quadra { margin-top: 26px; } .quadra .placa { display: flex; align-items: center; gap: 12px; padding-bottom: 2px; } .quadra h3 { color: var(--cor); } .quadra .placa span:last-child { color: var(--suave); font-size: 16px; }
+  .caveiras { display: inline-flex; gap: 2px; } .caveiras i { width: 22px; height: 22px; background: var(--s-cav0) center / 100% 100% no-repeat; image-rendering: pixelated; } .caveiras i.on { background-image: var(--s-cav); }
+  .covas { display: flex; flex-wrap: wrap; gap: 0 calc(var(--p) * 4); padding-left: calc(var(--p) * 1); background: var(--s-chao) 0 0 / calc(var(--p) * 160) calc(var(--p) * 60) repeat; image-rendering: pixelated; }
+  .cova { position: relative; width: calc(var(--p) * 34); height: calc(var(--p) * 60); text-decoration: none; color: var(--tinta); }
+  .cova::before { content: ""; position: absolute; left: 0; bottom: calc(var(--p) * 7); width: 100%; height: calc(var(--p) * 51); background: var(--s-pedra0) 0 0 / 100% 100% no-repeat; image-rendering: pixelated; transition: filter .12s; } .cova.f1::before { background-image: var(--s-pedra1); } .cova.f2::before { background-image: var(--s-pedra2); }
+  .cova canvas { position: absolute; left: calc(var(--p) * 6); top: calc(var(--p) * 13); width: calc(var(--p) * 22); height: calc(var(--p) * 22); background: rgba(0, 0, 0, .35); }
+  .cova b { position: absolute; left: 0; right: 0; top: calc(var(--p) * 37); height: calc(var(--p) * 14); display: grid; place-items: center; padding: 0 calc(var(--p) * 2); text-align: center; font-size: 15px; line-height: 1; font-weight: 700; text-wrap: balance; text-shadow: 0 2px 0 rgba(0, 0, 0, .45); }
+  .cova.guia::after { content: ""; position: absolute; right: calc(var(--p) * -13.5); bottom: calc(var(--p) * 4); width: calc(var(--p) * 24); height: calc(var(--p) * 26); background: var(--s-vela) 0 0 / 400% 100% no-repeat; image-rendering: pixelated; animation: chama .72s steps(4) infinite; animation-delay: var(--at, 0s); pointer-events: none; z-index: 1; }
+  @keyframes chama { to { background-position: 133.333% 0; } }
+  .cova:hover::before, .cova:focus-visible::before { filter: brightness(1.28); } .covas::after { content: ""; width: calc(var(--p) * 56); height: calc(var(--p) * 60); margin-left: auto; display: none; background: var(--s-enf0) center bottom calc(var(--p) * 8) / calc(var(--p) * 56) calc(var(--p) * 54) no-repeat; image-rendering: pixelated; } .covas.sobra::after { display: block; } .quadra:nth-child(3n + 2) .covas::after { background-image: var(--s-enf1); } .quadra:nth-child(3n) .covas::after { background-image: var(--s-enf2); }
+  .cova.on::before { filter: brightness(1.25) drop-shadow(0 0 0 var(--magia)) drop-shadow(var(--p) 0 0 var(--magia)) drop-shadow(calc(var(--p) * -1) 0 0 var(--magia)) drop-shadow(0 calc(var(--p) * -1) 0 var(--magia)); }
+  .velinha { width: 24px; height: 26px; margin: -8px 0 -4px; vertical-align: bottom; background: var(--s-vela) 0 0 / 400% 100% no-repeat; image-rendering: pixelated; }
+
+  /* o guia: papel claro, como o balão de fala da live */
+  #guia { position: sticky; top: calc(var(--barra) + 18px); max-height: calc(100vh - var(--barra) - 36px); overflow: auto; overscroll-behavior: contain; background: var(--papel); color: var(--letra); --b: #0b0a10; padding: 24px 26px 26px; scrollbar-width: thin; scrollbar-color: var(--letra2) transparent; }
+  #guia .topo { display: flex; gap: 18px; align-items: center; } #guia .topo img { width: 88px; height: 88px; flex: none; background: #2a2029; } #guia h3 { font-size: 46px; line-height: .8; margin-bottom: 11px; } #guia .topo .dif-txt { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-weight: 600; } #guia .caveiras { background: #2a2029; padding: 3px 5px; }
+  #guia .fecha { display: none; } #guia h4 { font-size: 16px; font-weight: 700; margin: 24px 0 8px; } #guia .dica { margin-top: 20px; padding: 13px 16px 14px; background: #2a2029; color: #fff; font-size: 18px; line-height: 1.4; font-weight: 600; } #guia .texto { white-space: pre-line; } #guia .topo + .texto { margin-top: 20px; }
+  .lista-ic { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 14px; } .lista-ic li { display: flex; align-items: center; gap: 10px; font-size: 16px; line-height: 1.15; font-weight: 600; min-width: 0; } .lista-ic img { width: 34px; height: 34px; flex: none; background: #1b141b; } .lista-ic .chv { grid-column: 1 / -1; font-size: 19px; } .lista-ic .chv img { width: 50px; height: 50px; }
+  .ordem { counter-reset: n; } .ordem li { counter-increment: n; } .ordem li::before { content: counter(n); font: 400 24px/1 "Jersey 15", sans-serif; width: 13px; color: var(--letra2); } #guia .frag { display: flex; gap: 7px; margin-top: 10px; } #guia .frag img { width: 24px; height: 24px; background: #1b141b; }
+  .rota-mu { display: flex; gap: 16px; align-items: center; } .rota-mu .mapa { width: 160px; flex: none; } .rota-mu ol { list-style: none; display: grid; gap: 3px; font-weight: 600; font-size: 16px; } .rota-mu li b { display: inline-block; width: 20px; }
+  #guia .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px -3px 0; } #guia .acoes .btn.sec { background: var(--papel2); color: var(--letra); --b: #cfc3b8; } #guia .vazio { color: var(--letra2); margin-top: 18px; } #guia a:not(.btn) { color: #8c1d33; }
+
+  /* ---------- runas e build ---------- */
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .duas > * { min-width: 0; } .duas h3 { margin-bottom: 5px; } .duas .lista-ic { margin-top: 20px; } .duas .lista-ic li { font-size: 17px; } .duas .lista-ic .chv { font-size: 21px; } .duas .lista-ic img { background: var(--noite); width: 40px; height: 40px; } .duas .lista-ic .chv img { width: 62px; height: 62px; } .duas .ordem li::before { color: var(--suave); } .duas .lista-ic small { display: block; font-size: 14px; font-weight: 500; color: var(--suave); }
+  .duas .frag { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 20px; padding-top: 16px; border-top: 3px solid var(--linha); font-size: 15px; color: var(--suave); } .duas .frag span { display: inline-flex; align-items: center; gap: 7px; } .duas .frag img { width: 24px; height: 24px; }
+
+  /* ---------- elo e partidas ---------- */
+  .elo-num { font-size: 84px; } .elo-num small { font-size: 34px; color: var(--suave); } .elo-nome { font-size: 34px; color: var(--viva); } .linha-num { margin-top: 16px; } .fila-velas { display: flex; flex-wrap: wrap; margin: 6px 0 12px -8px; } .fila-velas i { width: 36px; height: 48px; margin-right: -6px; background: var(--s-vela0) center bottom / 48px 52px no-repeat; image-rendering: pixelated; } .fila-velas i.on { background: var(--s-vela) 0 bottom / 192px 52px no-repeat; animation: chama4 .72s steps(4) infinite; animation-delay: var(--at); } @keyframes chama4 { to { background-position: -192px bottom; } }
+  .ultimas { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 44px; background: var(--s-chao) 0 100% / 480px 180px repeat-x; image-rendering: pixelated; padding-bottom: 20px; } .ultimas li { text-align: center; } .ultimas canvas { width: 88px; height: 100px; margin: 0 auto; } .ultimas .px { font-size: 32px; } .ultimas small { display: block; font-size: 15px; line-height: 1.25; } .ultimas small:not(.v):not(.d) { color: var(--suave); }
+
+  /* ---------- referências ---------- */
+  .refs { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); } .ref { background: var(--chapa); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; } .ref-topo { display: flex; align-items: flex-end; gap: 14px; } .ref-topo canvas { width: 66px; height: 75px; margin: -6px 0 -4px; flex: none; } .ref-topo span { color: var(--suave); } .ref-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; } .ref-links a { font-weight: 600; } .ref-acoes { display: flex; gap: 8px; }
+
+  footer { margin-top: 70px; padding: 28px 0 60px; border-top: 3px solid var(--linha); color: var(--suave); font-size: 16px; } footer .largo { display: grid; gap: 12px; } footer b { color: var(--tinta); font-weight: 600; } footer button { text-decoration: underline; text-underline-offset: 3px; }
+  #visitas { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 20px; } #visitas:empty { display: none; } .barras { display: flex; align-items: flex-end; gap: 4px; height: 30px; } .barras i { width: 9px; background: var(--magia); }
+  #espera { padding: 60px 0; color: var(--suave); }
+
+  /* ---------- edição ---------- */
+  .barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .cab .barra { margin-top: 14px; } .busca { flex: 1; min-width: 180px; width: auto; }
+  .rapido { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 10px; margin-top: 14px; } .rapido .c { display: flex; align-items: center; gap: 10px; padding: 8px; background: var(--noite2); } .rapido .c img { width: 42px; height: 42px; } .rapido .c .n { font-weight: 600; font-size: 15px; line-height: 1.1; } .notas { display: flex; gap: 3px; margin-top: 5px; } .notas button { width: 22px; height: 22px; font-size: 14px; line-height: 1; font-weight: 700; color: var(--cor); box-shadow: inset 0 0 0 2px var(--cor); } .notas button.on { background: var(--cor); color: #140c08; }
+  dialog { color: var(--tinta); background: var(--chapa); border: 3px solid var(--linha); } dialog::backdrop { background: rgba(8, 5, 8, .75); }
+  .gaveta { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; width: min(580px, 100vw); max-width: 100vw; border-width: 0 0 0 3px; } .gaveta[open] { display: flex; flex-direction: column; } .g-topo { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 3px solid var(--linha); } .g-topo img { width: 56px; height: 56px; } .g-corpo { flex: 1; overflow: auto; padding: 20px 20px 30px; } .g-rodape { display: flex; gap: 10px; align-items: center; padding: 12px 20px; border-top: 3px solid var(--linha); } .g-rodape .esp { flex: 1; }
+  .fechar { font-size: 28px; line-height: 1; color: var(--suave); padding: 6px 10px; margin-left: auto; } .bloco { margin-bottom: 24px; } .bloco > .rot { display: block; margin-bottom: 8px; }
+  .dif { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; } .dif button { padding: 9px 0 7px; background: var(--noite2); font-size: 14px; font-weight: 600; color: var(--suave); } .dif button b { display: block; font: 400 28px/.9 "Jersey 15", sans-serif; color: var(--tinta); } .dif button.on, .dif button.on b { background: var(--cor); color: #140c08; }
+  .campos-ini { display: flex; flex-wrap: wrap; gap: 6px; } .campos-ini button { padding: 6px 13px; background: var(--noite2); font-weight: 600; color: var(--suave); } .campos-ini button.on { color: #140c08; background: var(--cc); }
+  .ed-rota { display: flex; gap: 16px; align-items: flex-start; margin-top: 10px; flex-wrap: wrap; } .ed-rota .mapa { width: 260px; flex: none; cursor: crosshair; } .ed-rota .lado { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 8px; }
+  .esc { display: flex; flex-wrap: wrap; gap: 6px; } .esc button { width: 40px; height: 40px; opacity: .45; } .esc button img { width: 100%; height: 100%; } .esc button:hover { opacity: .85; } .esc button.on { opacity: 1; box-shadow: 0 0 0 3px var(--viva); } .esc.grande button { width: 52px; height: 52px; } .esc.peq button { width: 30px; height: 30px; }
+  .linha-runa { display: flex; align-items: center; gap: 10px; margin-top: 10px; } .linha-runa .rot { width: 68px; flex: none; } .escolhido { font-size: 15px; color: var(--suave); margin-top: 8px; min-height: 18px; } .conta-car { text-align: right; font-size: 14px; color: var(--suave); margin-top: 4px; }
+  .build-sel { display: flex; flex-wrap: wrap; gap: 10px; min-height: 58px; padding: 10px; background: var(--noite2); } .build-sel .it { position: relative; } .build-sel .it img { width: 46px; height: 46px; } .build-sel .ord { position: absolute; left: -4px; top: -6px; background: var(--vivaE); color: #fff; font-size: 13px; line-height: 1.2; font-weight: 700; padding: 0 5px; } .build-sel .ctl { display: flex; justify-content: space-between; margin-top: 3px; } .build-sel .ctl button { font-size: 15px; line-height: 1; padding: 2px 3px; color: var(--suave); }
+  .resultados { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; margin-top: 8px; max-height: 260px; overflow: auto; } .resultados button { display: flex; align-items: center; gap: 8px; padding: 5px; text-align: left; background: var(--noite2); font-size: 15px; line-height: 1.15; } .resultados button:hover { background: var(--chapa2); } .resultados img { width: 32px; height: 32px; flex: none; }
+  .janela { width: min(580px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 24px; margin: auto; } .janela h3 { margin-bottom: 14px; } .janela p, .janela ol { color: var(--suave); margin-bottom: 10px; } .janela code { background: var(--noite2); color: var(--tinta); padding: 1px 6px; font-size: 15px; } .linha-form { display: flex; gap: 10px; margin-top: 12px; align-items: center; } .codigo { font: 400 48px/1 "Jersey 15", sans-serif; letter-spacing: .08em; text-align: center; padding: 14px; background: var(--noite2); margin: 10px 0; } .erro { color: var(--d5) !important; margin-top: 8px; }
+  .redes-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .redes-form label { display: grid; gap: 3px; } .redes-form label span { font-size: 15px; font-weight: 600; color: var(--suave); }
+  .escolher { width: min(880px, calc(100vw - 24px)); height: min(80vh, 760px); margin: auto; } .escolher[open] { display: flex; flex-direction: column; } .escolher .barra { padding: 14px 16px 0; } .escolher .grade { flex: 1; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; padding: 14px 16px 20px; align-content: start; } .escolher .grade button { padding: 9px 4px; background: var(--noite2); font-size: 15px; line-height: 1.15; position: relative; } .escolher .grade button:hover { background: var(--chapa2); } .escolher .grade img { width: 52px; height: 52px; margin: 0 auto 6px; } .escolher .marca { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--cor); }
+  .secao-config { padding: 16px 0; border-top: 3px solid var(--linha); } .secao-config:first-of-type { border-top: 0; padding-top: 0; } .secao-config h4 { font-size: 18px; margin-bottom: 6px; }
+  .aviso { position: fixed; left: 50%; bottom: 40px; transform: translate(-50%, 20px); opacity: 0; transition: .2s; z-index: 80; padding: 11px 18px; background: var(--papel); color: var(--letra); font-weight: 700; pointer-events: none; } .aviso.ver { opacity: 1; transform: translate(-50%, 0); }
+  .modo { position: fixed; right: 16px; bottom: 16px; z-index: 20; padding: 7px 14px; background: var(--vivaE); color: #fff; font-weight: 700; font-size: 15px; } .modo[hidden] { display: none; }
+
+  /* ---------- telas menores ---------- */
+  @media (max-width: 1130px) { #matchups .cols { grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; } #guia { padding: 20px; } #guia h3 { font-size: 40px; } #abas a { padding: 10px 8px; } }
+  @media (max-width: 960px) {
+    :root { --barra: 64px; } #topo { height: 456px; }  .epitafio .quem { font-size: 18px; } .epitafio .estado { font-size: 18px; min-height: 48px; } .epitafio h1 { margin-bottom: 14px; }
+    #matchups .cols { display: block; } #abas { display: none; } #barra .largo { gap: 14px; } .procura { max-width: none; } .duas { grid-template-columns: 1fr; } #agora .painel { grid-template-columns: 1fr; gap: 18px; } #agora .agora-num { grid-row: auto; }
+    /* o guia abre por cima da lista */
+    #guia { position: fixed; inset: auto 0 0 0; top: auto; z-index: 50; margin: 0; max-height: 88vh; max-height: 88dvh; padding: 22px 18px 30px; box-shadow: 0 -6px 0 #0b0a10; transform: translateY(105%); visibility: hidden; transition: transform .24s steps(8), visibility 0s .24s; }
+    body.lendo #guia { transform: none; visibility: visible; transition-delay: 0s; } body.lendo { overflow: hidden; } #sombra { position: fixed; inset: 0; z-index: 49; background: rgba(8, 5, 8, .72); display: none; } body.lendo #sombra { display: block; }
+    #guia .fecha { display: grid; place-items: center; position: sticky; float: right; top: -8px; z-index: 2; width: 48px; height: 48px; margin: -8px -4px 0 8px; background: #2a2029; color: #fff; font-size: 28px; line-height: 1; }
   }
-  .hero { position: relative; max-width: 960px; margin: 0 auto; padding: calc(var(--h-cab) + 48px) 18px 34px; min-height: min(56vh, 520px);
-    display: flex; flex-direction: column; justify-content: flex-end; }
-  .hero .sobre { font: 700 13px "Rajdhani", sans-serif; letter-spacing: .26em; text-transform: uppercase; color: var(--acento); margin-bottom: 10px; }
-  .hero .lead { max-width: 560px; margin-top: 14px; font-size: 16.5px; line-height: 1.6; color: color-mix(in srgb, var(--texto) 88%, transparent); }
-  .twitch { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; background: #9146ff; color: #fff; font: 700 14px "Rajdhani", sans-serif;
-    letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
-  .hero h1 { font: 900 clamp(38px, 8.5vw, 62px)/1 "Cinzel", serif; letter-spacing: .02em;
-    background: linear-gradient(100deg, var(--nome1), var(--nome3) 30%, var(--nome2) 45%, var(--nome3) 60%, var(--nome1)); -webkit-background-clip: text;
-    background-clip: text; color: transparent; filter: drop-shadow(0 0 18px var(--brilho)); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .chip { padding: 5px 12px; background: rgba(0, 0, 0, .5); border: 1px solid color-mix(in srgb, var(--borda) 45%, transparent);
-    font: 600 14.5px "Rajdhani", sans-serif; letter-spacing: .03em; backdrop-filter: blur(6px); }
-  .chip b { color: var(--nome2); }
-  .aovivo { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; background: #c4122f; color: #fff; font-weight: 700;
-    letter-spacing: .12em; text-transform: uppercase; font-size: 14px; }
-  .aovivo i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pisca 1.2s ease-in-out infinite; }
-  @keyframes pisca { 50% { opacity: .25; } }
-  .runa, .item, .frag, .aovivo, .jogo .res, .time .rot, .rapido .c .n { font-family: "Rajdhani", sans-serif; }
-  .modo { position: fixed; right: 14px; bottom: 14px; z-index: 20; display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: var(--painel2);
-    border: 1px solid var(--borda); box-shadow: 0 10px 30px rgba(0, 0, 0, .5); font-weight: 700; font-size: 14px; }
-  .modo i { width: 8px; height: 8px; border-radius: 50%; background: var(--d1); box-shadow: 0 0 8px var(--d1); }
-
-  /* começo da partida, nota da build e referências */
-  .campo-ini { display: inline-block; padding: 1px 9px; margin-right: 6px; font: 700 12px "Rajdhani", sans-serif; letter-spacing: .12em; text-transform: uppercase;
-    border: 1px solid var(--cc, var(--borda)); color: var(--cc, var(--borda)); }
-  .campos-ini { display: flex; flex-wrap: wrap; gap: 6px; }
-  .campos-ini button { padding: 6px 12px; border: 1px solid var(--linha); font: 700 13px "Rajdhani", sans-serif; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--suave); transition: color .12s, border-color .12s; }
-  .campos-ini button:hover { color: var(--texto); }
-  .campos-ini button.on { border-color: var(--cc); color: var(--cc); background: color-mix(in srgb, var(--cc) 14%, transparent); }
-  .nota-build { margin-top: 6px; font-size: 14.5px; color: color-mix(in srgb, var(--texto) 80%, transparent); }
-  .bloco-mu { margin-top: 14px; }
-  .bloco-mu > .rot { display: block; margin-bottom: 4px; }
-  /* rota do clear: mini mapa + a ordem dos campos */
-  .rota-mu { display: flex; gap: 16px; align-items: center; margin: 4px 0 8px; }
-  .rota-mu .mapa { width: 150px; flex: none; border: 1px solid var(--linha); }
-  .rota-mu ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; font: 700 13px "Rajdhani", sans-serif;
-    letter-spacing: .08em; text-transform: uppercase; }
-  .rota-mu li { display: flex; align-items: center; gap: 6px; color: var(--cc); }
-  .rota-mu li + li::before { content: "›"; color: var(--suave); }
-  .rota-mu li b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--cc); font-size: 11px; color: var(--texto); }
-  .ed-rota { display: flex; gap: 16px; align-items: flex-start; margin-top: 10px; flex-wrap: wrap; }
-  .ed-rota .mapa { width: 260px; flex: none; border: 1px solid var(--linha); cursor: crosshair; }
-  .ed-rota .mapa .ms-campo:hover rect { stroke: #fff; stroke-width: .8; }
-  .ed-rota .lado { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 8px; }
-  @media (max-width: 560px) { .rota-mu { flex-direction: column; align-items: flex-start; } .ed-rota .mapa { width: 100%; } }
-  .refs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
-  .ref { padding: 16px 18px; background: color-mix(in srgb, var(--painel) 88%, transparent); border: 1px solid var(--linha); border-top: 3px solid var(--borda);
-    backdrop-filter: blur(8px); display: flex; flex-direction: column; gap: 8px; }
-  .ref-topo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .ref-topo b { font: 900 18px "Cinzel", serif; }
-  .ref p { color: color-mix(in srgb, var(--texto) 85%, transparent); font-size: 14.5px; }
-  .ref-links { display: flex; gap: 6px; align-items: center; margin-top: auto; flex-wrap: wrap; }
-  .rede { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border: 1px solid var(--linha); background: rgba(0, 0, 0, .2);
-    color: var(--texto); font: 700 13px "Rajdhani", sans-serif; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: border-color .15s, background .15s; }
-  .rede::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--rc, var(--borda)); box-shadow: 0 0 8px var(--rc, var(--borda)); }
-  .rede:hover { border-color: var(--rc, var(--borda)); background: color-mix(in srgb, var(--rc, var(--borda)) 12%, transparent); }
-  .ref.no-ar { border-top-color: #eb0400; box-shadow: 0 0 0 1px rgba(235, 4, 0, .3), 0 12px 34px rgba(235, 4, 0, .14); }
-  .vivo-ref { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 3px 9px; background: #c4122f; color: #fff;
-    font: 700 11px "Rajdhani", sans-serif; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
-  .vivo-ref:hover { background: #e0173a; }
-  .vivo-ref i { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pisca 1.2s ease-in-out infinite; }
-  .visitas { gap: 6px 18px; }
-  .visitas .num { font-size: 14px; color: var(--suave); }
-  .visitas .num b { font-size: 20px; margin-right: 4px; }
-  .barras { margin-left: auto; display: flex; align-items: flex-end; gap: 4px; height: 30px; }
-  .barras i { width: 9px; background: var(--borda); opacity: .85; }
-  .ref-acoes { display: flex; justify-content: flex-end; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--linha); }
-  .redes-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .redes-form label { display: grid; gap: 3px; }
-  .redes-form label span { font: 700 12px "Rajdhani", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--rc); }
-  @media (max-width: 520px) { .redes-form { grid-template-columns: 1fr; } }
-
-  main { max-width: 960px; margin: 0 auto; padding: 0 16px 60px; overflow-wrap: anywhere; }
-  section { padding-top: 34px; }
-  .cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-  h2 { font: 900 24px "Cinzel", serif; color: var(--texto); }
-  .sub { color: var(--suave); font-size: 15px; }
-  .painel { background: linear-gradient(180deg, var(--fundo1), var(--fundo2)); border: 1px solid color-mix(in srgb, var(--borda) 40%, transparent); padding: 18px;
-    backdrop-filter: blur(8px); }
-  h2 + .sub, .cab .sub { max-width: 620px; }
-
-  .runas { display: grid; grid-template-columns: 1fr; gap: 18px; }
-  @media (min-width: 640px) { .runas { grid-template-columns: 1.3fr 1fr; } }
-  .arvore { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font: 700 16px "Rajdhani", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--borda); }
-  .arvore img { width: 28px; height: 28px; }
-  .chave { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
-  .chave img { width: 80px; height: 80px; filter: drop-shadow(0 0 12px var(--brilho)); }
-  .chave b { font: 900 21px/1.15 "Cinzel", serif; color: var(--nome2); }
-  .runa { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-weight: 600; font-size: 17px; }
-  .runa img { width: 38px; height: 38px; border-radius: 50%; background: #000; box-shadow: 0 0 0 1px color-mix(in srgb, var(--borda) 40%, transparent); }
-  .frag { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--linha); font-size: 14px; color: var(--suave); }
-  .frag span { display: inline-flex; align-items: center; gap: 6px; }
-  .frag img { width: 22px; height: 22px; border-radius: 50%; background: #000; }
-
-  .itens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 12px; }
-  .item { display: flex; align-items: center; gap: 10px; font-weight: 600; line-height: 1.2; min-width: 0; }
-  .item img { width: 48px; height: 48px; border-radius: 6px; flex: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--borda) 50%, transparent); }
-  .item small { display: block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--acento); }
-
-  /* matchups */
-  .barra { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-  .seg { display: inline-flex; border: 1px solid var(--linha); }
-  .seg button { padding: 7px 14px; color: var(--suave); font: 700 14px "Rajdhani", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
-  .seg button.on { color: var(--borda); background: var(--painel2); }
-  .busca { flex: 1; min-width: 180px; padding: 9px 14px; background: var(--painel); border: 1px solid var(--linha); }
-  .nivel { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--linha); }
-  .nivel:last-child { border-bottom: 0; }
-  .nivel .nome { width: 104px; flex: none; padding-top: 8px; font: 700 14px "Rajdhani", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--cor); }
-  .nivel .nome small { margin-left: 6px; font-size: 12px; color: var(--fraco); letter-spacing: .05em; }
-  .nivel .camps { display: flex; flex-wrap: wrap; gap: 6px; }
-  .nivel a { position: relative; display: block; }
-  .nivel a img { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px var(--cor); transition: transform .15s; }
-  .nivel a:hover img { transform: scale(1.08); }
-  .nivel a.guia::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%;
-    background: var(--borda); box-shadow: 0 0 0 2px var(--painel), 0 0 8px var(--borda); }   /* tem guia escrito */
-  .legenda { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--suave); }
-  .legenda i { width: 10px; height: 10px; border-radius: 50%; background: var(--borda); box-shadow: 0 0 8px var(--borda); }
-  @media (max-width: 560px) {
-    .nivel { flex-direction: column; gap: 6px; }
-    .nivel .nome { width: auto; padding-top: 0; }
-    .nivel a img { width: 40px; height: 40px; }
+  @media (max-width: 619px) {
+    :root { --p: 2.3333px; } body { font-size: 16.5px; } h2 { font-size: 40px; } #topo { height: 394px; } .epitafio { padding-left: 8px; padding-right: 8px; } .epitafio h1 { font-size: calc(var(--ew, 202px) * .27); margin: 3px 0 10px; } .epitafio .quem { font-size: 16px; } .epitafio .estado { font-size: 16px; line-height: 1.25; }
+    main section { padding-top: 40px; } .painel, .ref { padding: 18px; } .cova b { font-size: 13px; padding: 0 2px; } .covas { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--p) * 35), 1fr)); gap: 0; } .covas::after { grid-column: span 2; } .cova.guia::after { right: calc(var(--p) * -11); } .time { gap: 9px; } .time .rot { width: 100%; } .time img { width: 48px; height: 48px; } .agora-num { gap: 8px 24px; } .agora-num div { font-size: 38px; } .elo-num { font-size: 68px; } .ultimas { gap: 4px; background-size: 426px 160px; } .ultimas canvas { width: 62px; height: 70px; } .ultimas .px { font-size: 21px; } .ultimas small { font-size: 13.5px; } .redes-form { grid-template-columns: 1fr; } .rota-mu .mapa { width: 130px; } .lista-ic { gap: 9px 10px; } .lista-ic li { font-size: 15px; } #temas { right: 16px; }
+    .temas-lista { grid-template-columns: repeat(3, 1fr); }
   }
-  /* matchups só com a dificuldade: grade compacta no fim da lista (os guias completos vêm antes) */
-  .sem-guia { margin-top: 22px; }
-  .sem-guia > .rot { display: block; margin-bottom: 10px; }
-  .minis { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
-  @media (max-width: 560px) { .minis { grid-template-columns: 1fr 1fr; } .mu-mini { padding: 7px 8px; gap: 8px; } .mu-mini b { font-size: 13.5px; } }
-  .mu-mini { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: color-mix(in srgb, var(--painel) 88%, transparent);
-    border: 1px solid var(--linha); border-left: 3px solid var(--cor); color: var(--texto); text-decoration: none; text-align: left; }
-  .mu-mini img { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 2px var(--cor); flex: none; }
-  .mu-mini b { display: block; font: 900 15px/1.2 "Cinzel", serif; }
-  .mu-mini small { font: 700 11px "Rajdhani", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--cor); }
-  .mu-mini.alvo { box-shadow: 0 0 0 2px var(--borda), 0 0 24px var(--brilho); }
-  button.mu-mini { width: 100%; cursor: pointer; }
-  button.mu-mini:hover { border-color: var(--borda); }
-  .mus { display: grid; gap: 12px; margin-top: 14px; }
-  .mu { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 18px; background: color-mix(in srgb, var(--painel) 88%, transparent);
-    border: 1px solid var(--linha); border-left: 4px solid var(--cor); backdrop-filter: blur(8px); }
-  .mu.alvo { box-shadow: 0 0 0 2px var(--borda), 0 0 30px var(--brilho); }
-  .mu > img { width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 0 2px var(--cor); }
-  .mu.curto { grid-template-columns: 44px 1fr; align-items: center; padding: 12px 18px; }   /* só a dificuldade, guia ainda não escrito */
-  .mu.curto > img { width: 44px; height: 44px; }
-  .mu.curto h3 { font-size: 18px; }
-  .mu .em-breve { font-size: 14px; margin-top: 2px; }
-  .mu .topo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .mu h3 { font: 900 20px "Cinzel", serif; }
-  .tag { padding: 1px 8px; font: 700 12px "Rajdhani", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-  .tag.nv { background: var(--cor); color: #140c08; }
-  .tag.jg { border: 1px solid var(--linha); color: var(--suave); }
-  .mu .acoes { margin-left: auto; display: flex; gap: 6px; }
-  .grupo { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; }
-  .grupo > div { display: grid; gap: 6px; }
-  .icones { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .icones img { width: 34px; height: 34px; border-radius: 6px; }
-  .icones .r { border-radius: 50%; background: #000; }
-  .icones .p { width: 26px; height: 26px; }
-  .icones .chv { width: 40px; height: 40px; }
-  .icones .sep { width: 1px; height: 24px; background: var(--linha); margin: 0 3px; }
-  .icones .seta { color: var(--fraco); font-weight: 700; }
-  .plano { margin-top: 14px; white-space: pre-line; color: var(--texto); }
-  .plano .rot { display: block; margin-bottom: 4px; }
-  .dica { margin-top: 12px; padding: 8px 12px; border-left: 3px solid var(--acento); background: rgba(0, 0, 0, .25); }
-
-  .agora-num { display: flex; flex-wrap: wrap; gap: 10px 26px; }
-  .agora-num div { font: 900 24px/1.1 "Cinzel", serif; color: var(--nome2); }
-  .agora-num small { display: block; font: 700 11px "Rajdhani", sans-serif; letter-spacing: .2em; color: var(--suave); text-transform: uppercase; }
-  .times { display: grid; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linha); }
-  .time { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .time .rot { width: 76px; }
-  .time img { width: 42px; height: 42px; border-radius: 50%; box-shadow: 0 0 0 2px var(--cor, var(--linha)); }
-  .time button { border-radius: 50%; }
-  .oponente { margin-top: 14px; }
-  .oponente > .rot { color: var(--acento); margin-bottom: 8px; display: block; }
-
-  .stats { display: grid; gap: 12px; grid-template-columns: 1fr; align-items: start; }   /* cada cartão na sua altura (sem caixa vazia) */
-  @media (min-width: 640px) { .stats { grid-template-columns: 1fr 1fr; } }
-  .conta { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--linha); }   /* nome da conta em cima, elo embaixo */
-  .conta > span:first-child a { font: 700 13px "Rajdhani", sans-serif; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; }
-  .conta > span:first-child a:hover { text-decoration: underline; }
-  .conta:last-child { border-bottom: 0; }
-  .conta b { font: 900 18px "Cinzel", serif; color: var(--nome2); }
-  .wr { display: flex; align-items: center; gap: 18px; }
-  .wr svg { width: 110px; height: 110px; flex: none; transform: rotate(-90deg); }
-  .pct { font: 900 46px/1 "Cinzel", serif; color: var(--nome2); }
-  .jogo { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--linha); }
-  .jogo:last-child { border-bottom: 0; }
-  .jogo img { width: 38px; height: 38px; border-radius: 50%; }
-  .jogo .kda { font: 900 18px "Cinzel", serif; min-width: 92px; }
-  .jogo .res { margin-left: auto; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 14px; }
-  footer { max-width: 960px; margin: 0 auto; padding: 24px 16px 70px; color: var(--suave); font-size: 14px; border-top: 1px solid var(--linha);
-    display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
-  footer button { color: var(--suave); text-decoration: underline; }
-  .patch { flex: 1 0 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 6px; padding: 12px 16px;
-    background: color-mix(in srgb, var(--painel) 85%, transparent); border: 1px solid var(--linha); border-left: 3px solid var(--borda); }
-  .patch:empty { display: none; }
-  .patch b { font: 900 22px/1 "Cinzel", serif; color: var(--nome2); }
-  .patch a { margin-left: auto; font: 700 13px "Rajdhani", sans-serif; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
-  .patch a:hover { text-decoration: underline; }
-  .carregando { padding: 80px 16px; text-align: center; color: var(--suave); }
-
-  /* edição */
-  .rapido { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
-  .rapido .c { display: flex; align-items: center; gap: 8px; padding: 8px; background: var(--painel); border: 1px solid var(--linha); }
-  .rapido .c img { width: 36px; height: 36px; border-radius: 50%; flex: none; }
-  .rapido .c .n { font-weight: 600; font-size: 14px; line-height: 1.1; min-width: 0; }
-  .notas { display: flex; gap: 3px; margin-top: 4px; }
-  .notas button { width: 20px; height: 20px; font: 700 12px "Rajdhani", sans-serif; border: 1px solid var(--cor); color: var(--cor); }
-  .notas button.on { background: var(--cor); color: #140c08; }
-  dialog { color: var(--texto); background: var(--painel); border: 1px solid var(--linha); }
-  dialog::backdrop { background: rgba(0, 0, 0, .6); }
-  .gaveta { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; width: min(560px, 100vw); padding: 0; border-width: 0 0 0 1px; }
-  .gaveta[open] { display: flex; flex-direction: column; }
-  .gaveta .g-topo { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--linha); }
-  .gaveta .g-topo img { width: 56px; height: 56px; border-radius: 50%; }
-  .gaveta .g-topo h3 { font: 900 22px "Cinzel", serif; line-height: 1.1; }
-  .gaveta .g-corpo { flex: 1; overflow: auto; padding: 18px 20px 30px; }
-  .gaveta .g-rodape { display: flex; gap: 10px; align-items: center; padding: 14px 20px; border-top: 1px solid var(--linha); background: var(--painel2); }
-  .gaveta .g-rodape .esp { flex: 1; }
-  .fechar { font-size: 26px; line-height: 1; color: var(--suave); padding: 4px 8px; margin-left: auto; }
-  .bloco { margin-bottom: 22px; }
-  .bloco > .rot { display: block; margin-bottom: 8px; }
-  .dif { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .dif button { padding: 8px 0 6px; background: var(--painel2); border: 1px solid var(--linha); font: 700 12px "Rajdhani", sans-serif; letter-spacing: .06em;
-    text-transform: uppercase; color: var(--suave); }
-  .dif button b { display: block; font: 900 18px "Cinzel", serif; color: var(--texto); }
-  .dif button.on { background: var(--cor); border-color: transparent; color: #140c08; }
-  .dif button.on b { color: #140c08; }
-  .esc { display: flex; flex-wrap: wrap; gap: 6px; }
-  .esc button { width: 40px; height: 40px; padding: 0; border: 2px solid transparent; opacity: .45; transition: opacity .12s; }
-  .esc button img { width: 100%; height: 100%; }
-  .esc button:hover { opacity: .85; }
-  .esc button.on { opacity: 1; border-color: var(--borda); }
-  .esc.redondo button, .esc.redondo img { border-radius: 50%; }
-  .esc.grande button { width: 52px; height: 52px; }
-  .esc.peq button { width: 30px; height: 30px; }
-  .linha-runa { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-  .linha-runa .rot { width: 64px; flex: none; }
-  .escolhido { font-size: 14px; color: var(--suave); margin-top: 6px; min-height: 18px; }
-  .campo { width: 100%; padding: 9px 12px; background: var(--painel2); border: 1px solid var(--linha); }
-  textarea.campo { min-height: 160px; resize: vertical; line-height: 1.45; }
-  .conta-car { text-align: right; font-size: 12px; color: var(--fraco); margin-top: 4px; }
-  .build-sel { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; padding: 8px; background: var(--painel2); border: 1px dashed var(--linha); }
-  .build-sel .it { position: relative; }
-  .build-sel .it img { width: 46px; height: 46px; border-radius: 6px; }
-  .build-sel .it .ord { position: absolute; left: -4px; top: -6px; background: var(--borda); color: #140c08; font: 700 11px "Rajdhani"; padding: 0 4px; }
-  .build-sel .it .ctl { display: flex; justify-content: space-between; margin-top: 2px; }
-  .build-sel .it .ctl button { font-size: 12px; color: var(--suave); padding: 0 3px; }
-  .resultados { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 8px; max-height: 260px; overflow: auto; }
-  .resultados button { display: flex; align-items: center; gap: 8px; padding: 5px; text-align: left; background: var(--painel2); border: 1px solid transparent; font-size: 13px; line-height: 1.15; }
-  .resultados button:hover { border-color: var(--borda); }
-  .resultados img { width: 32px; height: 32px; border-radius: 4px; flex: none; }
-  .janela { width: min(560px, calc(100vw - 24px)); padding: 22px; margin: auto; }
-  .janela h3 { font: 900 20px "Cinzel", serif; color: var(--borda); margin-bottom: 10px; }
-  .janela p, .janela ol { color: var(--suave); margin-bottom: 10px; }
-  .janela ol { padding-left: 20px; }
-  .janela code { background: var(--painel2); color: var(--texto); padding: 1px 6px; }
-  .janela .linha-form { display: flex; gap: 8px; margin-top: 10px; }
-  .codigo { font: 900 32px "Cinzel", serif; letter-spacing: .12em; text-align: center; padding: 12px; background: var(--painel2); margin: 10px 0; }
-  .erro { color: #ff8f9d; margin-top: 8px; }
-  .escolher { width: min(860px, calc(100vw - 24px)); height: min(80vh, 760px); padding: 0; margin: auto; }
-  .escolher[open] { display: flex; flex-direction: column; }
-  .escolher .barra { padding: 14px 16px 0; }
-  .escolher .grade { flex: 1; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; padding: 14px 16px 20px; align-content: start; }
-  .escolher .grade button { padding: 8px 4px; background: var(--painel2); border: 1px solid transparent; text-align: center; font-size: 13px; position: relative; }
-  .escolher .grade button:hover { border-color: var(--borda); }
-  .escolher .grade img { width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 4px; }
-  .escolher .grade .marca { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--cor); }
-  .secao-config { padding: 14px 0; border-top: 1px solid var(--linha); }
-  .secao-config:first-of-type { border-top: 0; }
-  .secao-config h4 { font: 700 15px "Rajdhani", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--texto); margin-bottom: 6px; }
-  .aviso { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%) translateY(20px); opacity: 0; transition: .25s; z-index: 50; padding: 10px 16px;
-    background: var(--painel2); border: 1px solid var(--borda); font-weight: 700; pointer-events: none; }
-  .aviso.ver { opacity: 1; transform: translateX(-50%); }
-  @media (max-width: 560px) {
-    .mu { grid-template-columns: 48px 1fr; padding: 14px; }
-    .mu > img { width: 48px; height: 48px; }
-    .mu .acoes { margin-left: 0; width: 100%; }
-  }
+  @media (max-width: 359px) { .epitafio .quem, .epitafio .estado { font-size: 13.5px; } .procura input { font-size: 16px; padding-left: 40px; padding-right: 6px; } .cova b { font-size: 11.5px; } .time img { width: 42px; height: 42px; } .time { gap: 8px; } .agora-num { gap: 8px 17px; } .agora-num div { font-size: 32px; } .epitafio { padding-top: calc(var(--eh) * .14); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="cena" aria-hidden="true">
-  <div class="cena-arte" id="cena-arte"><div class="arte" id="arte"></div></div>
-  <div class="nevoa n1"></div><div class="nevoa n2"></div>
-  <div class="pulso"></div>
-  <canvas id="brasas"></canvas>
-  <div class="cena-veu"></div>
-</div>
-<header class="cabecalho" id="cabecalho"></header>
-<div class="temas" id="temas" role="dialog" aria-label="Tema da página"></div>
-<div id="app" class="carregando">carregando…</div>
-
+<header id="topo">
+  <canvas id="cena" aria-hidden="true"></canvas>
+  <div class="epitafio"><p class="quem">polgarlol</p><h1>Guia do Karthus</h1><p class="estado" id="estado"></p></div>
+  <div id="voce" aria-hidden="true"><span>você</span></div>
+</header>
+<div id="barra"><div class="largo">
+  <div class="procura" role="search"><label for="busca"><svg viewBox="0 0 10 10" fill="#5b4d58" aria-hidden="true"><path d="M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v4H0zM7 2h1v4H7zM1 6h1v1H1zM6 6h1v1H6zM2 7h4v1H2zM7 7h1v1H7zM8 8h2v2H8z"/></svg><span class="sr">Contra quem você vai jogar?</span></label>
+    <input id="busca" type="search" placeholder="Contra quem você vai jogar?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="false" aria-controls="achados" aria-autocomplete="list">
+    <ul id="achados" class="moldura" role="listbox" aria-label="Campeões" hidden></ul></div>
+  <nav id="abas" aria-label="Seções"><a href="#matchups">Matchups</a><a href="#runas">Runas e build</a><a href="#stats">Partidas</a><a href="#referencias">Referências</a></nav>
+  <button id="tema-btn" class="moldura" aria-haspopup="true" aria-expanded="false" aria-controls="temas" title="Trocar as cores" hidden><canvas width="44" height="44" aria-hidden="true"></canvas><span class="sr">Trocar as cores da página</span></button>
+</div><div id="temas" class="moldura" role="dialog" aria-label="Cores da página" hidden></div></div>
+<main class="largo" id="principal">
+  <p id="espera">Carregando os guias…</p>
+  <section id="agora" hidden></section>
+  <section id="matchups" hidden><div class="cab" id="cab-mu"></div><div id="rapido-caixa"></div><div class="cols"><div id="cemiterio"></div><aside id="guia" class="moldura" aria-label="Guia da matchup" tabindex="-1"></aside></div></section>
+  <section id="runas" hidden></section>
+  <section id="stats" hidden></section>
+  <section id="referencias" hidden></section>
+</main>
+<footer id="rodape" hidden></footer>
+<div id="sombra"></div>
+<div class="modo moldura" id="modo" hidden></div>
 <dialog id="dlg-editor" class="gaveta" aria-label="Editar matchup"></dialog>
 <dialog id="dlg-ref" class="janela" aria-label="Referência"></dialog>
 <dialog id="dlg-escolher" class="escolher" aria-label="Escolher campeão"></dialog>
 <dialog id="dlg-entrar" class="janela" aria-label="Entrar no modo de edição"></dialog>
 <dialog id="dlg-config" class="janela" aria-label="Configurações"></dialog>
-<div class="aviso" id="aviso" role="status"></div>
+<div class="aviso moldura" id="aviso" role="status"></div>
 
+<script src="pixel.js"></script>
+<script src="cena.js"></script>
 <script src="mapa.js"></script>
 <script>
   // ============================================================ ambiente e utilidades
@@ -490,62 +271,262 @@
     throw new Error("Outro salvamento aconteceu ao mesmo tempo. Tente de novo.");
   }
 
+
   // ============================================================ estado
-  let D = null, MU = {}, JG = new Set(), filtroMu = null, rapido = false;
+  let D = null, MU = {}, JG = new Set(), filtroMu = "todos", rapido = false, aberto = 0;
   const matchups = () => Object.entries(MU).filter(([, m]) => m && !m.apagado && m.campeao).map(([id, m]) => ({ id: +id, ...m }));
   const ehJungler = id => JG.has(+id);
   const referencias = () => (MU._referencias && MU._referencias.lista) || [];
+  const conhecidos = () => (MU._conhecidos && MU._conhecidos.lista) || [];
   const CAMPOS = { azul: ["Azul", "#5aa9ff", "no Azul"], vermelho: ["Vermelho", "#ff6a5a", "no Vermelho"], sapo: ["Sapo", "#7fd17a", "no Sapo"],
                    lobos: ["Lobos", "#b8c2cc", "nos Lobos"], galinhas: ["Galinhas", "#e7b75e", "nas Galinhas"], golens: ["Golens", "#c9a27e", "nos Golens"] };
   const REGIOES = ["br", "na", "euw", "eune", "kr", "jp", "lan", "las", "oce", "tr", "ru", "me", "sg", "tw", "vn"];
+  const estreita = matchMedia("(max-width: 960px)");      // nas telas menores o guia abre por cima da lista
 
   // ============================================================ visualização
+  const maiuscula = s => s ? s[0].toUpperCase() + s.slice(1) : "";
+  // troca o miolo só quando muda: a cada atualização dos dados nada pisca, nem perde o foco
+  function por(el, html) { if (typeof el === "string") el = $(el); if (!el || el._html === html) return false; el._html = html; el.innerHTML = html; el.querySelectorAll("canvas[data-c]").forEach(c => Cena.retrato(c, iconeCampeao(c.dataset.c))); el.querySelectorAll("canvas[data-alma]").forEach(pintarAlma); return true; }
+  const pintarAlma = c => Cena.alma(c, c.dataset.alma, c.dataset.op ? JSON.parse(c.dataset.op) : {});
+  const retrato = id => `<canvas width="22" height="22" data-c="${id}" aria-hidden="true"></canvas>`;
+  const rosto = id => `<img src="${iconeCampeao(id)}" alt="" onerror="this.style.visibility='hidden'">`;
+  const caveiras = n => `<span class="caveiras" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
   function soDificuldade(m) {   // matchup ainda sem guia escrito (só a nota de 1 a 5)
     const r = m.runas || {}, ini = m.inicio || {};
-    return !m.sem_nota && !(m.feiticos || []).length && !r.chave && !(m.itens || []).length && !m.plano && !m.dica && !m.build_nota && !ini.campo && !ini.texto
-      && !(ini.rota || []).length;
+    return !m.sem_nota && !(m.feiticos || []).length && !r.chave && !(m.itens || []).length && !m.plano && !m.dica && !m.build_nota && !ini.campo && !ini.texto && !(ini.rota || []).length;
   }
-  function miniMu(m) {          // quadradinho da grade "só a dificuldade" (no modo de edição, abre o editor)
-    const c = m.campeao, attrs = `id="vs-${c.id}" data-nome="${esc(semAcento(c.nome))}" style="--cor:${COR[m.dificuldade] || "var(--borda)"}"`;
-    const miolo = `<img src="${iconeCampeao(c.id)}" alt="" loading="lazy"><span><b>${esc(c.nome)}</b><small>${NIVEL[m.dificuldade] || ""}</small></span>`;
-    return EDITAR ? `<button class="mu-mini" ${attrs} data-editar="${c.id}" title="Escrever o guia">${miolo}</button>` : `<div class="mu-mini" ${attrs}>${miolo}</div>`;
+  const temGuia = m => !m.sem_nota && !soDificuldade(m);
+  const icone = (x, cls = "") => `<li${cls ? ` class="${cls}"` : ""}>${img(x)}<span>${esc(x.nome)}${x.botas ? "<small>botas</small>" : ""}</span></li>`;
+
+  // ---------- cemitério: uma lápide por campeão, dos piores para os mais fáceis; vela acesa = tem guia ----------
+  function cova(m) {
+    const g = temGuia(m), n = m.campeao.nome;
+    return `<a class="cova f${m.id % 3}${g ? " guia" : ""}${m.id === aberto ? " on" : ""}" href="#vs-${m.id}" data-id="${m.id}" style="--at:-${(m.id * 37 % 72) / 100}s" aria-label="${esc(n)}, ${NIVEL[m.dificuldade] || "sem nota"}${g ? ", tem guia" : ""}">${retrato(m.id)}<b>${esc(n)}</b></a>`;
   }
-  function cartaoMu(m, semId) {
-    const c = m.campeao, r = m.runas || {}, id = c.id;
-    const runas = r.chave ? `<div><span class="rot">runas</span><div class="icones">${img(r.chave, "r chv")}${(r.primarias || []).map(x => img(x, "r p")).join("")}
-      ${r.secundaria ? `<span class="sep"></span>${img(r.secundaria, "r p")}${(r.secundarias || []).map(x => img(x, "r p")).join("")}` : ""}
-      ${(r.fragmentos || []).length ? `<span class="sep"></span>${r.fragmentos.map(x => img(x, "r p", 'style="width:18px;height:18px"')).join("")}` : ""}</div></div>` : "";
-    const nomeR = r.chave ? `${esc(r.chave.nome)}${r.secundaria ? ` + ${esc(r.secundaria.nome)}` : ""}` : "";
-    const soNota = soDificuldade(m);
-    return `<article class="mu${soNota ? " curto" : ""}" ${semId ? "" : `id="vs-${id}"`} data-nome="${esc(semAcento(c.nome))}" style="--cor:${COR[m.dificuldade] || "var(--borda)"}">
-      <img src="${iconeCampeao(id)}" alt="" loading="lazy"><div>
-        <div class="topo"><h3>${esc(c.nome)}</h3>${m.dificuldade ? `<span class="tag nv">${NIVEL[m.dificuldade]}</span>` : ""}
-          ${ehJungler(id) && filtroMu !== "junglers" ? `<span class="tag jg">jungler</span>` : ""}
-          <span class="acoes">${semId || soNota ? "" : `<button class="btn sec mini" data-copiar="${id}" title="Copiar o link deste guia">link</button>`}
-          ${EDITAR ? `<button class="btn mini" data-editar="${id}">${m.sem_nota || soNota ? "escrever guia" : "editar"}</button>` : ""}</span></div>
-        ${m.sem_nota ? `<p class="vazio" style="margin-top:6px">O guia dessa matchup ainda não foi escrito.</p>` : ""}
-        ${soNota ? `<p class="vazio em-breve">${EDITAR ? "Só a dificuldade por enquanto." : "Guia completo em breve."}</p>` : ""}
-        ${blocoInicio(m.inicio)}
-        ${(m.feiticos || []).length || runas ? `<div class="grupo">
-          ${(m.feiticos || []).length ? `<div><span class="rot">feitiços</span><div class="icones">${m.feiticos.map(f => img(f)).join("")}</div></div>` : ""}${runas}</div>` : ""}
-        ${nomeR ? `<div class="vazio" style="font-size:14px;margin-top:4px">${nomeR}</div>` : ""}
-        ${(m.itens || []).length || m.build_nota ? `<div class="bloco-mu"><span class="rot">build para essa matchup</span>
-          ${(m.itens || []).length ? `<div class="icones">${m.itens.map(i => img(i)).join('<span class="seta">›</span>')}</div>` : ""}
-          ${m.build_nota ? `<div class="nota-build">${esc(m.build_nota)}</div>` : ""}</div>` : ""}
-        ${m.plano ? `<div class="plano"><span class="rot">o que fazer</span>${esc(m.plano)}</div>` : ""}
-        ${m.dica ? `<div class="dica">${esc(m.dica)}</div>` : ""}
-      </div></article>`;
+  function pintarMatchups() {
+    const todas = matchups(), jg = todas.filter(m => ehJungler(m.id)), misto = jg.length && jg.length < todas.length;      // o filtro só aparece se houver alguém fora da selva
+    const lista = (misto && filtroMu === "junglers" ? jg : todas).sort((a, b) => a.campeao.nome.localeCompare(b.campeao.nome, "pt")), guias = todas.filter(temGuia).length;
+    por("#cab-mu", `<h2>Matchups</h2><p class="sub">Da pior para a mais fácil.${guias ? ` Vela acesa <i class="velinha" aria-hidden="true"></i> quer dizer que tem guia escrito.` : ""}</p>
+      ${misto || EDITAR ? `<div class="barra">${misto ? `<div class="seg" id="filtro-mu"><button data-f="todos" class="${filtroMu === "todos" ? "on" : ""}">Todos</button><button data-f="junglers" class="${filtroMu === "junglers" ? "on" : ""}">Junglers</button></div>` : ""}
+        ${EDITAR ? `<button class="btn" id="novo">Escrever guia</button><button class="btn sec" id="rapido">${rapido ? "Fechar notas" : "Dar notas rápido"}</button><button class="btn sec" id="conhecidos">Pros e streamers da live</button>` : ""}</div>` : ""}`);
+    if (por("#rapido-caixa", rapido ? secRapido() : "")) ligarRapido();
+    if (!todas.length) { por("#cemiterio", `<p class="vazio">${EDITAR ? "Nenhuma matchup ainda. Comece em Dar notas rápido e depois escreva os guias." : "Os guias ainda estão sendo escritos."}</p>`); $("#guia").hidden = true; return; }
+    $("#guia").hidden = false;
+    por("#cemiterio", [5, 4, 3, 2, 1, 0].map(n => { const cs = lista.filter(m => (m.dificuldade || 0) === n); return cs.length ? `<div class="quadra" style="--cor:${COR[n] || "var(--suave)"}"><div class="placa"><h3>${n ? maiuscula(NIVEL[n]) : "Sem nota"}</h3>${n ? caveiras(n) : ""}<span>${cs.length}</span></div><div class="covas">${cs.map(cova).join("")}</div></div>` : ""; }).join(""));
+    enfeitar(); pintarGuia();
   }
-  function blocoInicio(ini) {   // "começo da partida": campo onde começar + rota do clear (mini mapa)
-    const rota = ((ini && ini.rota) || []).filter(k => window.MapaSelva && MapaSelva.CAMPOS[k]);
-    if (!ini || (!ini.campo && !ini.texto && !rota.length)) return "";
-    const c = CAMPOS[ini.campo];
-    const mapa = rota.length ? `<div class="rota-mu"><div class="mapa">${MapaSelva.svg(rota, { lado: "azul", zoom: true })}</div>
-      <ol aria-label="Rota do clear">${rota.map((k, i) => `<li style="--cc:${MapaSelva.COR[k]}"><b>${i + 1}</b>${esc(MapaSelva.CAMPOS[k])}</li>`).join("")}</ol></div>` : "";
-    return `<div class="bloco-mu"><span class="rot">começo da partida${rota.length ? " · rota do clear (lado azul; no vermelho é espelhado)" : ""}</span>${mapa}
-      ${c && !rota.length ? `<span class="campo-ini" style="--cc:${c[1]}">começar ${c[2]}</span>` : ""}${esc(ini.texto || "")}</div>`;
+  function enfeitar() {      // árvore ou cruz no fim da fileira, só quando cabe
+    document.querySelectorAll(".covas").forEach(c => { const u = c.lastElementChild; if (u) c.classList.toggle("sobra", c.clientWidth - u.offsetLeft + c.offsetLeft - u.offsetWidth > c.offsetHeight / Math.max(1, Math.round(c.offsetHeight / u.offsetHeight)) * 1.12); });
+  }
+  new ResizeObserver(enfeitar).observe($("#cemiterio"));
+  // no PC o lado direito nunca fica vazio: o oponente da partida, o último guia aberto ou o primeiro que tem guia
+  function padrao() {
+    const op = D && D.vivo && D.partida && D.partida.oponente, u = +guardar.ler("karthus.guia"), todas = matchups().sort((a, b) => b.dificuldade - a.dificuldade || a.campeao.nome.localeCompare(b.campeao.nome, "pt"));
+    if (op && dados(op.campeao.id)) return op.campeao.id; if (todas.some(m => m.id === u)) return u; const g = todas.find(temGuia) || todas[0]; return g ? g.id : 0;
+  }
+  const dados = id => MU[id] && !MU[id].apagado && MU[id].campeao ? { id, ...MU[id] } : null;
+  function pintarGuia() {
+    const id = aberto || padrao(), el = $("#guia"), novo = el._id !== id; let m = dados(id);
+    if (!m) { const op = D && D.partida && D.partida.oponente; m = op && op.campeao.id === id ? { id, campeao: op.campeao, sem_nota: true } : { id, campeao: { id, nome: nomeDe(id) }, sem_nota: true }; }
+    const r = m.runas || {}, ini = m.inicio || {}, rota = (ini.rota || []).filter(k => MapaSelva.CAMPOS[k]), comeco = rota.length || ini.campo || m.plano, soNota = !temGuia(m), n = m.dificuldade;
+    const bloco = (t, c) => c ? `<h4>${t}</h4>${c}` : "";
+    por(el, `<button class="fecha" id="guia-fecha" aria-label="Fechar o guia">×</button>
+      <div class="topo">${rosto(id)}<div><h3 id="guia-nome">${esc(m.campeao.nome)}</h3>${n ? `<p class="dif-txt">${caveiras(n)}${maiuscula(NIVEL[n])}</p>` : ""}</div></div>
+      ${m.dica ? `<p class="dica">${esc(m.dica)}</p>` : ""}
+      ${soNota ? `<p class="vazio">${n ? "Por enquanto só tem a nota. O guia ainda não foi escrito." : "Essa matchup ainda não foi escrita."} Enquanto isso, vale o de sempre em <a href="#runas">Runas e build</a>.</p>` : ""}
+      ${comeco ? bloco("Começo da partida", (rota.length ? `<div class="rota-mu"><div class="mapa">${MapaSelva.svg(rota, { lado: "azul", zoom: true })}</div><ol aria-label="Rota do clear">${rota.map((k, i) => `<li><b>${i + 1}</b>${esc(MapaSelva.CAMPOS[k])}</li>`).join("")}</ol></div>` : ini.campo && CAMPOS[ini.campo] ? `<p><b>Começar ${CAMPOS[ini.campo][2]}.</b></p>` : "") + (ini.texto ? `<p class="texto">${esc(ini.texto)}</p>` : "")) : ini.texto ? bloco("Como jogar", `<p class="texto">${esc(ini.texto)}</p>`) : ""}
+      ${bloco("O que fazer", m.plano ? `<p class="texto">${esc(m.plano)}</p>` : "")}
+      ${bloco("Feitiços", (m.feiticos || []).length ? `<ul class="lista-ic">${m.feiticos.map(f => icone(f)).join("")}</ul>` : "")}
+      ${bloco("Runas", r.chave ? `<ul class="lista-ic">${icone(r.chave, "chv")}${[...(r.primarias || []), ...(r.secundarias || [])].map(x => icone(x)).join("")}</ul>${(r.fragmentos || []).length ? `<div class="frag">${r.fragmentos.map(x => img(x)).join("")}</div>` : ""}` : "")}
+      ${bloco("Itens, em ordem", (m.itens || []).length ? `<ol class="lista-ic ordem">${m.itens.map(i => icone(i)).join("")}</ol>` : "")}
+      ${m.build_nota ? `${(m.itens || []).length ? "" : "<h4>Itens</h4>"}<p class="texto" style="margin-top:10px">${esc(m.build_nota)}</p>` : ""}
+      <div class="acoes">${soNota ? "" : `<button class="btn sec mini" data-copiar="${id}">Copiar link</button>`}${EDITAR ? `<button class="btn mini" data-editar="${id}">${soNota ? "Escrever guia" : "Editar"}</button>` : ""}</div>`);
+    el._id = id; if (novo) el.scrollTop = 0;
+    document.querySelectorAll(".cova").forEach(c => { const on = +c.dataset.id === id && (aberto || !estreita.matches); c.classList.toggle("on", !!on); if (on) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current"); });
+  }
+  const nomeDe = id => { const j = D && D.partida, x = [...((j && j.inimigos) || []), ...((j && j.aliados) || []), ...((D && D.selecao && D.selecao.inimigos) || [])].find(c => c.id === id); return x ? x.nome : "Campeão"; };
+
+  // ---------- abrir e fechar um guia (o endereço #vs-ID continua valendo) ----------
+  let voltarPara = null, entrou = false;
+  function abrirGuia(id, foco) {
+    aberto = id; guardar.gravar("karthus.guia", id); pintarGuia(); fecharAchados();
+    if (estreita.matches) { document.body.classList.add("lendo"); ["#topo", "#barra", "#cemiterio", "#runas", "#stats", "#referencias", "#rodape", "#agora", "#cab-mu"].forEach(s => { $(s).inert = true; }); const g = $("#guia"); g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "guia-nome"); setTimeout(() => g.focus({ preventScroll: true }), 30); }
+    else if (foco) { const s = $("#matchups").getBoundingClientRect(); if (s.top > innerHeight * .4 || s.bottom < innerHeight * .5) $("#matchups").scrollIntoView(); }
+  }
+  function fecharGuia() {
+    if (!document.body.classList.contains("lendo")) return;
+    document.body.classList.remove("lendo"); document.querySelectorAll("[inert]").forEach(e => { e.inert = false; }); const g = $("#guia"); g.removeAttribute("role"); g.removeAttribute("aria-modal");
+    if (voltarPara && voltarPara.isConnected) voltarPara.focus({ preventScroll: true }); voltarPara = null;
+  }
+  function pedirFechar() { if (entrou) { entrou = false; history.back(); } else { history.replaceState(null, "", location.pathname + location.search); aberto = 0; fecharGuia(); } }
+  function focar(primeira) {
+    const m = location.hash.match(/^#vs-(\d+)$/);
+    if (m) return abrirGuia(+m[1], true);
+    fecharGuia(); if (primeira && location.hash.length > 1) { const s = document.getElementById(location.hash.slice(1)); if (s) s.scrollIntoView({ behavior: "instant" }); }
+  }
+  addEventListener("hashchange", () => focar(false));
+  estreita.addEventListener("change", () => { fecharGuia(); if (D) pintarGuia(); });
+  function ir(id, de) { voltarPara = de || document.activeElement; if (location.hash === "#vs-" + id) return abrirGuia(id, true); entrou = true; location.hash = "vs-" + id; }
+
+  // ---------- busca ----------
+  const APELIDOS = { j4: "jarvaniv", ww: "warwick", yi: "masteryi", mestreyi: "masteryi", monkeyking: "wukong", kha: "khazix", heca: "hecarim", reksai: "reksai", mundo: "drmundo", xin: "xinzhao", lee: "leesin", eve: "evelynn" };
+  let achou = [], marcado = 0;
+  function procurar(t) {
+    const q = semAcento(t), a = APELIDOS[q]; if (!q) return [];
+    return matchups().map(m => { const n = semAcento(m.campeao.nome); return { m, p: n === q || n === a ? 0 : n.startsWith(q) ? 1 : n.includes(q) || (a && n.includes(a)) ? 2 : 9 }; }).filter(x => x.p < 9).sort((x, y) => x.p - y.p || x.m.campeao.nome.localeCompare(y.m.campeao.nome, "pt")).map(x => x.m).slice(0, 8);
+  }
+  function mostrarAchados() {
+    const t = $("#busca").value; if (!semAcento(t)) return fecharAchados();
+    abrirEspaco(440); achou = procurar(t); marcado = 0; const u = $("#achados"); u.hidden = false; $("#busca").setAttribute("aria-expanded", "true");
+    por(u, achou.length ? achou.map((m, i) => `<li role="option" id="ach-${i}" data-ir="${m.id}">${rosto(m.id)}${esc(m.campeao.nome)}<small>${maiuscula(NIVEL[m.dificuldade] || "")}${temGuia(m) ? " · tem guia" : ""}</small></li>`).join("") : `<li class="nada">Nenhuma matchup com esse nome ainda.</li>`); marcar(0);
+  }
+  function marcar(i) { marcado = i; $("#achados").querySelectorAll("[role=option]").forEach((l, k) => { l.setAttribute("aria-selected", k === i); if (k === i) { l.scrollIntoView({ block: "nearest" }); $("#busca").setAttribute("aria-activedescendant", l.id); } }); }
+  function fecharAchados() { $("#achados").hidden = true; $("#busca").setAttribute("aria-expanded", "false"); $("#busca").removeAttribute("aria-activedescendant"); }
+  function escolher(id) { const b = $("#busca"); b.value = ""; b.blur(); fecharAchados(); ir(id, b); }
+  $("#busca").addEventListener("input", mostrarAchados);
+  // a lista abre para baixo: se a barra está no meio da tela, ela sobe primeiro (no celular o teclado cobre metade)
+  const abrirEspaco = alt => { const y = $("#barra").getBoundingClientRect(); if (y.top > 8 && innerHeight - y.bottom < alt) scrollTo({ top: $("#topo").offsetHeight, behavior: "instant" }); };
+  $("#busca").addEventListener("focus", () => { if (estreita.matches) abrirEspaco(1e4); mostrarAchados(); });
+  $("#busca").addEventListener("keydown", ev => {
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); if (achou.length) marcar((marcado + (ev.key === "ArrowDown" ? 1 : achou.length - 1)) % achou.length); }
+    else if (ev.key === "Enter" && !$("#achados").hidden && achou[marcado]) { ev.preventDefault(); escolher(achou[marcado].id); }
+    else if (ev.key === "Escape") { if ($("#achados").hidden) $("#busca").value = ""; fecharAchados(); }
+  });
+  $("#achados").addEventListener("mousedown", ev => ev.preventDefault());
+  $("#achados").addEventListener("click", ev => { const l = ev.target.closest("[data-ir]"); if (l) escolher(+l.dataset.ir); });
+
+  // ---------- partida em andamento ou seleção ----------
+  function linhaTime(lista, rot) {
+    return `<div class="time"><span class="rot">${rot}</span>${lista.map(c => c.anotado ? `<a href="#vs-${c.id}" style="--cor:${COR[c.dificuldade] || "var(--linha)"}" title="${esc(c.nome)}" aria-label="${esc(c.nome)}, ${NIVEL[c.dificuldade] || "ver guia"}">${rosto(c.id)}</a>` : `<span title="${esc(c.nome)}">${img(c)}</span>`).join("")}</div>`;
+  }
+  const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  function secAgora(p) {
+    return `<div class="cab"><h2>Em partida</h2><p class="sub">${p.oponente ? `Contra <a href="#vs-${p.oponente.campeao.id}">${esc(p.oponente.campeao.nome)}</a>, ` : ""}visto ${haQuanto(D.atualizado)}.</p></div>
+      <div class="painel moldura"><div class="agora-num"><div>${esc(p.kda)}<small>KDA</small></div><div>${p.cs}<small>CS</small></div><div>${p.nivel}<small>nível</small></div><div>${mmss(p.tempo)}<small>de jogo</small></div></div>
+      ${linhaTime(p.inimigos, "Inimigos")}${linhaTime(p.aliados, "Aliados")}</div>`;
   }
 
+  // ---------- runas, build, elo e referências ----------
+  const semDe = (t, corta) => esc(String(t || "").replace(corta, ""));
+  function secRunas(d, b) {
+    const r = (d && d.runas) || [], itens = (b && b.itens) || [], agora = !!((d && d.ao_vivo) || (b && b.ao_vivo)), de = c => c && c !== "Karthus" ? `, de ${esc(c)}` : "", quem = b && b.ao_vivo ? (b.titulo.split(" · ")[1] || "") : "";
+    return `<div class="cab"><h2>Runas e build</h2><p class="sub">${agora ? "O que está em uso na partida de agora." : "O de sempre, para quando a matchup não pede nada especial."}</p></div><div class="duas">
+      <div class="painel moldura"><h3>Runas</h3>${r.length ? `<p class="sub">${d.titulo.startsWith("Runas · ") ? `Página “${semDe(d.titulo, "Runas · ")}”` : maiuscula(semDe(d.titulo, "Runas ")) + de(d.campeao || (d.ao_vivo && quem))}, ${esc(d.primaria.nome)} com ${esc(d.secundaria.nome)}</p>
+        <ul class="lista-ic">${r.map((x, i) => icone(x, i ? "" : "chv")).join("")}</ul><div class="frag">${(d.fragmentos || []).map(x => `<span>${img(x)}${esc(x.nome)}</span>`).join("")}</div>` : `<p class="sub">Aparecem aqui quando o LoL abrir durante a live.</p>`}</div>
+      <div class="painel moldura"><h3>Build</h3>${itens.length ? `<p class="sub">${b.ao_vivo ? "Desta partida" + de(quem) : maiuscula(semDe(b.titulo, "Build ")).replace(" · últimas", " nas últimas") + " partidas"}</p><ol class="lista-ic${b.ao_vivo ? "" : " ordem"}">${itens.map(i => icone(i)).join("")}</ol>` : `<p class="sub">${b && b.ao_vivo ? "Nenhum item comprado ainda nesta partida." : "Aparece aqui quando o LoL abrir durante a live."}</p>`}</div></div>`;
+  }
+  function secStats(d) {
+    const k = d.karthus, e = (d.elo || []).find(x => x.elo), u = d.ultimas || [], [, nome, pdl] = (e && e.elo.match(/^(.*?)\s*(\d+)\s*PDL$/)) || [];
+    if (!e && !k && !u.length) return "";
+    return `<div class="cab"><h2>Elo e partidas</h2></div><div class="duas">
+      ${e ? `<div class="painel moldura"><p class="px elo-nome">${esc(nome || e.elo)}</p>${pdl ? `<p class="px elo-num">${pdl} <small>PDL</small></p>` : ""}
+        <p class="linha-num">${e.v} vitórias e ${e.d} derrotas na temporada, ${pct(e.v, e.v + e.d)}%${e.de ? `. Dados de ${esc(e.de)}` : ""}.</p><p><a href="${esc(e.opgg)}" target="_blank" rel="noopener">${esc(e.conta)} no op.gg</a></p></div>` : ""}
+      ${k ? `<div class="painel moldura"><h3>${k.v} ${k.v === 1 ? "vitória" : "vitórias"} em ${k.jogos} de Karthus</h3><div class="fila-velas" role="img" aria-label="${pct(k.v, k.jogos)}% de vitórias">${Array.from({ length: k.jogos }, (_, i) => `<i class="${i < k.v ? "on" : ""}" style="--at:-${(i * 23 % 72) / 100}s"></i>`).join("")}</div>
+        <p>${pct(k.v, k.jogos)}% nas últimas ${k.jogos}. Média de ${String(k.k).replace(".", ",")} / ${String(k.d).replace(".", ",")} / ${String(k.a).replace(".", ",")}, melhor partida ${esc(k.melhor.replaceAll("/", " / "))}.</p></div>` : ""}</div>
+      ${u.length ? `<ul class="ultimas" aria-label="Últimas partidas">${u.map((j, i) => `<li><span class="px">${j.k}/${j.d}/${j.a}</span><small>${esc(j.campeao.nome)}</small><small class="${j.remake ? "" : j.v ? "v" : "d"}">${j.remake ? "remake" : j.v ? "vitória" : "derrota"}</small>
+        <canvas width="28" height="32" aria-hidden="true" data-alma="partida${i}" data-op='${JSON.stringify({ humor: j.remake ? "dorme" : j.v ? "feliz" : "triste", apagada: !j.v && !j.remake })}'></canvas></li>`).join("")}</ul>` : ""}`;
+  }
+  function secReferencias() {
+    const refs = referencias(), noAr = r => VIVO[((r.redes || {}).twitch || "").toLowerCase()]; if (!refs.length && !EDITAR) return "";
+    const ordem = refs.map((r, i) => [r, i]).sort((a, b) => !!noAr(b[0]) - !!noAr(a[0]));   // quem está ao vivo aparece primeiro
+    return `<div class="cab"><h2>Referências</h2><p class="sub">Monos de Karthus que vale a pena acompanhar para aprender.</p>${EDITAR ? `<div class="barra"><button class="btn" id="ref-nova">Adicionar referência</button></div>` : ""}</div>
+      <div class="refs">${ordem.map(([r, i]) => { const [nome, tag] = r.nick.split("#"), redes = r.redes || {}, vivo = noAr(r);
+        return `<article class="ref moldura"><div class="ref-topo"><canvas width="28" height="32" aria-hidden="true" data-alma="${esc(r.nick)}"></canvas><div><h3>${esc(nome)}</h3><span>${tag ? "#" + esc(tag) + ", " : ""}${esc(r.regiao.toUpperCase())}</span></div></div>
+          ${vivo ? `<p class="noar"><a href="${esc(REDES.twitch.url(redes.twitch))}" target="_blank" rel="noopener">Ao vivo há ${esc(vivo)}</a></p>` : ""}${r.nota ? `<p>${esc(r.nota)}</p>` : ""}
+          <div class="ref-links"><a href="${esc(opgg(r))}" target="_blank" rel="noopener">op.gg</a>${Object.keys(REDES).filter(k => redes[k]).map(k => linkRede(k, redes[k])).join("")}${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">link</a>` : ""}</div>
+          ${EDITAR ? `<div class="ref-acoes"><button class="btn sec mini" data-ref="${i}">Editar</button>${i ? `<button class="btn sec mini" data-ref-subir="${i}">Subir</button>` : ""}</div>` : ""}</article>`; }).join("")}</div>`;
+  }
+
+  function desenhar() {
+    const d = D || {}; JG = new Set(d.junglers || []);
+    // dados "ao vivo" só valem se o bot mandou há pouco (se o PC desligou no meio de uma partida, ela não fica "em andamento" para sempre)
+    const fresco = !!d.atualizado && Date.now() / 1000 - d.atualizado < 600 && d.online !== false; d.vivo = fresco;
+    const p = fresco ? d.partida : null, sel = fresco ? d.selecao : null, build = d.build && d.build.ao_vivo && !fresco ? null : d.build, solo = (d.elo || []).find(e => e.elo);
+    const op = p && p.oponente && p.oponente.campeao.nome;
+    por("#estado", (fresco && d.ao_vivo ? `<span class="noar">Ao vivo agora</span><br>` : "") + (p ? `Jogando${op ? ` contra <b>${esc(op)}</b>` : ""}, ${esc(p.kda.replaceAll("/", " / "))}` : sel ? "Escolhendo campeão" : solo ? esc(solo.elo) : ""));
+    Cena.agora(!!p);
+    const mostrar = (s, html) => { const e = $(s); e.hidden = !html; por(e, html); };
+    mostrar("#agora", p ? secAgora(p) : sel && sel.inimigos.length ? `<div class="cab"><h2>Escolhendo campeão</h2><p class="sub">Quem já apareceu do outro lado.</p></div><div class="painel moldura">${linhaTime(sel.inimigos, "Inimigos")}</div>` : "");
+    $("#espera").hidden = true; $("#matchups").hidden = false; pintarMatchups();
+    mostrar("#runas", secRunas(d.runas, build)); mostrar("#stats", secStats(d)); redesenharReferencias();
+    $("#rodape").hidden = false;
+    por("#rodape", `<div class="largo">${EDITAR ? `<div id="visitas">${blocoVisitas()}</div>` : ""}<p id="patch">${blocoPatch()}</p><p>No chat da live: <b>!vs campeão</b>, <b>!matchup</b>, <b>!runas</b>, <b>!build</b>, <b>!tierlist</b>, <b>!referencias</b>.</p>
+      <p>${d.atualizado ? `Atualizado ${haQuanto(d.atualizado)}. ` : ""}Site de fã, sem ligação com a Riot Games. ${LOCAL ? `<button id="abrir-config">Configurações do bot</button>` : EDITAR ? `<button id="sair-edicao">Sair do modo de edição</button>` : `<button id="entrar">Editar</button>`}</p></div>`);
+    $("#modo").hidden = !EDITAR; $("#modo").textContent = LOCAL ? "Editando no PC" : "Modo de edição";
+    document.querySelectorAll("#abas a").forEach(a => { a.hidden = $(a.getAttribute("href")).hidden; });
+    if (!desenhar.feito) { desenhar.feito = true; focar(true); }
+    marcarAba();
+  }
+  const redesenharMatchups = () => { pintarMatchups(); };
+  const redesenharReferencias = () => { const h = secReferencias(), s = $("#referencias"); s.hidden = !h; por(s, h); };
+
+  // ============================================================ cores da página (escolha de quem visita; padrão: Karthus Arcana)
+  let TEMAS = null, TEMA = null;
+  const nomeTema = t => t.nome.replace(/^Karthus (?=[A-ZÀ-Ý])/, "").replace(/^da /, "");
+  const coresDe = t => ({ faixa: t.cores.faixa || "#1c1416", viva: t.cores.viva || t.cores.acento });
+  async function carregarTemas() {
+    try { const r = await fetch("temas/temas.json", { cache: "no-cache" }); if (r.ok) TEMAS = await r.json(); } catch (e) {}
+    if (TEMAS) { const n = +guardar.ler("karthus.tema") || TEMAS.padrao; aplicarTema(n); $("#tema-btn").hidden = false; }
+  }
+  function aplicarTema(n) {
+    TEMA = TEMAS.temas.find(x => x.n === n) || TEMAS.temas.find(x => x.n === TEMAS.padrao) || TEMAS.temas[0]; Cena.vestir(coresDe(TEMA)); Cena.lich($("#tema-btn canvas"), coresDe(TEMA));
+    document.querySelectorAll("canvas[data-alma]").forEach(pintarAlma);
+    document.querySelectorAll("[data-tema]").forEach(b => { b.classList.toggle("on", +b.dataset.tema === TEMA.n); b.setAttribute("aria-pressed", +b.dataset.tema === TEMA.n); });
+  }
+  function abrirTemas(abrir) {
+    const p = $("#temas"); p.hidden = !abrir; $("#tema-btn").setAttribute("aria-expanded", abrir); if (!abrir) return; abrirEspaco(540);
+    if (!p.innerHTML) { p.innerHTML = `<p>As cores saem das skins do Karthus.</p><div class="temas-lista">${TEMAS.temas.map(t => `<button data-tema="${t.n}" aria-pressed="${t.n === TEMA.n}" class="${t.n === TEMA.n ? "on" : ""}"><canvas width="44" height="44" aria-hidden="true"></canvas>${esc(nomeTema(t))}</button>`).join("")}</div>`;
+      p.querySelectorAll("[data-tema]").forEach(b => Cena.lich(b.querySelector("canvas"), coresDe(TEMAS.temas.find(t => t.n === +b.dataset.tema)))); }
+    (p.querySelector("button.on") || p.querySelector("button")).focus({ preventScroll: true });
+  }
+
+  // ============================================================ cliques e teclado
+  document.addEventListener("click", ev => {
+    const em = s => ev.target.closest(s), t = em("[data-tema]");
+    if (em("#tema-btn")) return abrirTemas($("#temas").hidden);
+    if (t) { aplicarTema(+t.dataset.tema); guardar.gravar("karthus.tema", t.dataset.tema); return; }
+    if (!$("#temas").hidden && !em("#temas")) abrirTemas(false);
+    if (!$("#achados").hidden && !em(".procura")) fecharAchados();
+    if (em("#guia-fecha") || em("#sombra")) return pedirFechar();
+    const ed = em("[data-editar]"); if (ed && EDITAR) { ev.preventDefault(); abrirEditor(+ed.dataset.editar); return; }
+    const vs = em('a[href^="#vs-"]'); if (vs) { ev.preventDefault(); ir(+vs.getAttribute("href").slice(4), vs); return; }
+    const f = em("#filtro-mu button"); if (f) { filtroMu = f.dataset.f; redesenharMatchups(); return; }
+    if (em("#novo")) return void escolherCampeao(id => abrirEditor(id));
+    if (em("#rapido")) { rapido = !rapido; redesenharMatchups(); if (rapido) prepararRapido(); return; }
+    if (em("#conhecidos")) return editarConhecidos();
+    if (em("#entrar")) return abrirEntrar();
+    if (em("#sair-edicao")) { token = null; guardar.gravar("karthus.token", null); EDITAR = false; rapido = false; desenhar(); avisar("Você saiu do modo de edição."); return; }
+    if (em("#abrir-config")) return void abrirConfig();
+    const rf = em("[data-ref], #ref-nova"); if (rf && EDITAR) { editarReferencia(rf.id === "ref-nova" ? null : +rf.dataset.ref); return; }
+    const sb = em("[data-ref-subir]");
+    if (sb && EDITAR) { const i = +sb.dataset.refSubir, l = referencias().map(r => ({ ...r })); [l[i - 1], l[i]] = [l[i], l[i - 1]]; sb.disabled = true; gravarReferencias(l).catch(err => { sb.disabled = false; alert(err.message || "Não consegui salvar."); }); return; }
+    const cp = em("[data-copiar]");
+    if (cp) { const url = location.origin + location.pathname.replace(/index\.html$/, "") + "#vs-" + cp.dataset.copiar; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => avisar("Link copiado."), () => prompt("Link do guia:", url)); return; }
+    const sec = em('a[href^="#"]'); if (sec && document.body.classList.contains("lendo")) { ev.preventDefault(); const alvo = sec.getAttribute("href"); entrou = false; aberto = 0; history.replaceState(null, "", alvo); fecharGuia(); $(alvo).scrollIntoView(); }      // link de dentro do guia, no celular
+  });
+  addEventListener("keydown", ev => { if (ev.key !== "Escape") return; if (!$("#temas").hidden) { abrirTemas(false); $("#tema-btn").focus(); } else if (document.body.classList.contains("lendo") && !document.querySelector("dialog[open]")) pedirFechar(); });
+  function marcarAba() {      // a seção que está logo abaixo da barra (no fim da página, a última)
+    const s = [...document.querySelectorAll("main section:not([hidden])")], fim = innerHeight + scrollY >= document.documentElement.scrollHeight - 4, a = fim ? s[s.length - 1] : s.filter(x => x.getBoundingClientRect().top < innerHeight * .4).pop();
+    document.querySelectorAll("#abas a").forEach(l => l.classList.toggle("on", !!a && l.getAttribute("href") === "#" + a.id));
+  }
+  addEventListener("scroll", marcarAba, { passive: true });
+
+  // ============================================================ quem mais vira lápide na live (além da lista de pros do Brasil que o PC baixa sozinho)
+  function editarConhecidos() {
+    const dlg = $("#dlg-ref");
+    dlg.innerHTML = `<h3>Pros e streamers da live</h3><p>Quando você mata um pro ou streamer, a lápide dessa pessoa aparece no cemitério da live. Os pros do Brasil já vêm de uma lista pública. Aqui você inclui quem faltar, um por linha:</p>
+      <p><code>Nick#TAG = nome na lápide</code></p><textarea class="campo" id="con-lista" maxlength="6000" placeholder="ex.: MeuRival#BR1 = Rival" spellcheck="false">${esc(conhecidos().map(c => `${c.nick} = ${c.nome}`).join("\n"))}</textarea>
+      <p class="vazio" style="margin:8px 0 0">Essa lista fica no arquivo público do site: só coloque nicks que a pessoa já mostra por aí.</p><div class="erro" id="con-erro"></div>
+      <div class="linha-form" style="justify-content:flex-end"><button class="btn sec" id="con-cancelar">Cancelar</button><button class="btn" id="con-salvar">Salvar</button></div>`;
+    dlg.showModal(); $("#con-cancelar").onclick = () => dlg.close();
+    $("#con-salvar").onclick = async () => {
+      const lista = [], linhas = $("#con-lista").value.split("\n").map(l => l.trim()).filter(Boolean);
+      for (const l of linhas) { const m = l.match(/^([^#=]{3,16}#[^#=\s]{2,5})\s*(?:=\s*(.{1,24}))?$/); if (!m) return ($("#con-erro").textContent = `Não entendi a linha “${l.slice(0, 40)}”. Use Nick#TAG = nome.`); lista.push({ nick: m[1].trim(), nome: (m[2] || m[1].split("#")[0]).trim() }); }
+      try { MU = await salvarMatchups({ _conhecidos: { lista } }); dlg.close(); avisar("Lista salva."); } catch (err) { $("#con-erro").textContent = err.message || "Não consegui salvar."; }
+    };
+  }
+
+  // ============================================================ referências: redes e edição
   function opgg(r) {
     const [nome, tag] = r.nick.split("#");
     return `https://op.gg/lol/summoners/${r.regiao}/${encodeURIComponent(nome.trim())}-${encodeURIComponent((tag || r.regiao.toUpperCase() + "1").trim())}`;
@@ -565,25 +546,7 @@
     v = (m ? m[1] : v).replace(/^@/, "");
     return REDES[rede].ok.test(v) ? v : null;
   }
-  const linkRede = (rede, h, extra = "") => `<a class="rede" href="${esc(REDES[rede].url(h))}" target="_blank" rel="noopener" style="--rc:${REDES[rede].cor}" ${extra}>${REDES[rede].nome}</a>`;
-  function secReferencias() {
-    const refs = referencias();
-    const novo = EDITAR ? `<div class="barra"><button class="btn" id="ref-nova">+ adicionar referência</button></div>` : "";
-    if (!refs.length) return novo + `<div class="painel vazio">${EDITAR ? "Adicione os monos de Karthus que você recomenda: nick com a tag, região, por que vale a pena assistir e as redes de cada um."
-                                                                     : "Em breve: os monos de Karthus que o polgarlol recomenda acompanhar."}</div>`;
-    const noAr = r => VIVO[((r.redes || {}).twitch || "").toLowerCase()];
-    const ordem = refs.map((r, i) => [r, i]).sort((a, b) => !!noAr(b[0]) - !!noAr(a[0]));   // quem está ao vivo aparece primeiro
-    return novo + `<div class="refs">${ordem.map(([r, i]) => { const [nome, tag] = r.nick.split("#"), redes = r.redes || {}, vivo = noAr(r);
-      return `<article class="ref${vivo ? " no-ar" : ""}">
-        <div class="ref-topo"><b>${esc(nome)}</b>${tag ? `<span class="vazio">#${esc(tag)}</span>` : ""}<span class="tag jg">${esc(r.regiao.toUpperCase())}</span>
-          ${vivo ? `<a class="vivo-ref" href="${esc(REDES.twitch.url(redes.twitch))}" target="_blank" rel="noopener" title="Assistir agora na Twitch"><i></i>ao vivo · ${esc(vivo)}</a>` : ""}</div>
-        ${r.nota ? `<p>${esc(r.nota)}</p>` : ""}
-        <div class="ref-links"><a class="rede" href="${esc(opgg(r))}" target="_blank" rel="noopener" style="--rc:#5383e8" title="Perfil e partidas no op.gg">op.gg</a>
-          ${Object.keys(REDES).filter(k => redes[k]).map(k => linkRede(k, redes[k])).join("")}
-          ${r.link ? `<a class="rede" href="${esc(r.link)}" target="_blank" rel="noopener">link</a>` : ""}</div>
-        ${EDITAR ? `<div class="ref-acoes">${i ? `<button class="btn sec mini" data-ref-subir="${i}" title="Mostrar antes">↑ subir</button>` : ""}
-          <button class="btn sec mini" data-ref="${i}">editar</button></div>` : ""}</article>`; }).join("")}</div>`;
-  }
+  const linkRede = (rede, h, extra = "") => `<a href="${esc(REDES[rede].url(h))}" target="_blank" rel="noopener" ${extra}>${REDES[rede].nome}</a>`;
   async function gravarReferencias(lista) {
     MU = await salvarMatchups({ _referencias: { lista } }); redesenharReferencias();
   }
@@ -594,15 +557,15 @@
     const dlg = $("#dlg-ref");
     dlg.innerHTML = `<h3>${i == null ? "Nova referência" : "Editar referência"}</h3>
       <div class="bloco"><span class="rot">Nick com a tag (Riot ID)</span><input class="campo" id="ref-nick" maxlength="40" placeholder="ex.: NomeDoJogador#BR1" value="${esc(r.nick)}" autocomplete="off">
-        <div class="vazio" style="font-size:13px;margin-top:4px">Com a tag certa o op.gg abre direto no perfil dele.</div></div>
+        <div class="vazio" style="font-size:15px;margin-top:4px">Com a tag certa o op.gg abre direto no perfil dele.</div></div>
       <div class="bloco"><span class="rot">Região</span><div class="seg" id="ref-regiao" style="flex-wrap:wrap">${REGIOES.map(g => `<button data-g="${g}" class="${r.regiao === g ? "on" : ""}">${g}</button>`).join("")}</div></div>
       <div class="bloco"><span class="rot">Por que acompanhar (opcional)</span><textarea class="campo" id="ref-nota" maxlength="300" style="min-height:80px" placeholder="ex.: ótimo clear, sabe a hora certa do R">${esc(r.nota)}</textarea></div>
       <div class="bloco"><span class="rot">Redes (opcional: o @ ou o link)</span><div class="redes-form">
         ${Object.entries(REDES).map(([k, d]) => `<label style="--rc:${d.cor}"><span>${d.nome}</span><input class="campo" data-rede="${k}" maxlength="120" autocomplete="off"
           placeholder="${k === "twitch" ? "ex.: meito" : "@ ou link"}" value="${esc(redes[k] || "")}"></label>`).join("")}</div></div>
       <div class="erro" id="ref-erro"></div>
-      <div class="linha-form" style="justify-content:flex-end">${i == null ? "" : `<button class="btn perigo" id="ref-apagar" style="margin-right:auto">apagar</button>`}
-        <button class="btn sec" id="ref-cancelar">cancelar</button><button class="btn" id="ref-salvar">salvar</button></div>`;
+      <div class="linha-form" style="justify-content:flex-end">${i == null ? "" : `<button class="btn perigo" id="ref-apagar" style="margin-right:auto">Apagar</button>`}
+        <button class="btn sec" id="ref-cancelar">Cancelar</button><button class="btn" id="ref-salvar">Salvar</button></div>`;
     dlg.showModal();
     let regiao = r.regiao;
     $("#ref-regiao").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; regiao = b.dataset.g;
@@ -628,196 +591,6 @@
     };
   }
 
-  function secMatchups() {
-    const todas = matchups();
-    const temJg = todas.some(m => ehJungler(m.id));
-    if (filtroMu === null) filtroMu = temJg || !todas.length ? "junglers" : "todos";   // o Karthus dele é de selva: começa pelos junglers
-    const lista = (filtroMu === "junglers" ? todas.filter(m => ehJungler(m.id)) : todas)
-      .sort((a, b) => (b.dificuldade || 0) - (a.dificuldade || 0) || a.campeao.nome.localeCompare(b.campeao.nome, "pt"));
-    const niveis = [1, 2, 3, 4, 5].map(n => ({ n, cs: lista.filter(m => m.dificuldade === n) })).filter(x => x.cs.length);
-    const edicao = EDITAR ? `<button class="btn" id="novo">+ escrever guia</button><button class="btn sec" id="rapido">${rapido ? "fechar classificação" : "classificar rápido"}</button>` : "";
-    let html = `<div class="barra"><div class="seg" id="filtro-mu"><button data-f="junglers" class="${filtroMu === "junglers" ? "on" : ""}">Junglers</button>
-      <button data-f="todos" class="${filtroMu === "todos" ? "on" : ""}">Todos</button></div>${edicao}</div>`;
-    if (rapido) html += secRapido();
-    if (!todas.length) return html + `<div class="painel vazio">${EDITAR
-      ? "Nenhum guia ainda. Comece por <b>classificar rápido</b> para dar a dificuldade de cada jungler; depois escreva os guias completos em <b>+ escrever guia</b>."
-      : "Os guias estão sendo escritos. Enquanto isso, pergunte no chat: <b>!vs</b> e o nome do campeão."}</div>`;
-    const completos = lista.filter(m => !soDificuldade(m)), curtos = lista.filter(soDificuldade);
-    if (niveis.length) html += `<div class="painel">${niveis.map(x => `<div class="nivel" style="--cor:${COR[x.n]}"><span class="nome">${NIVEL[x.n]}<small>${x.cs.length}</small></span>
-      <div class="camps">${x.cs.map(m => { const g = !soDificuldade(m);
-        return `<a href="#vs-${m.id}" class="${g ? "guia" : ""}" title="${esc(m.campeao.nome)}${g ? " · guia completo" : ""}"><img src="${iconeCampeao(m.id)}" alt="${esc(m.campeao.nome)}" loading="lazy"></a>`; }).join("")}</div></div>`).join("")}
-      ${completos.length ? `<div class="legenda"><i></i>guia completo escrito (${completos.length}) · toque num campeão para ver</div>` : ""}</div>`;
-    html += `<div class="barra" style="margin-top:14px"><input class="busca" id="busca-mu" placeholder="Buscar campeão…" autocomplete="off"></div>
-      <div id="mus"><div class="mus">${completos.map(m => cartaoMu(m)).join("") || (curtos.length ? "" : `<p class="vazio">Nenhum guia neste filtro.</p>`)}</div>
-        ${curtos.length ? `<div class="sem-guia"><span class="rot">${EDITAR ? "Só a dificuldade por enquanto: clique para escrever o guia" : "Guia completo em breve"} (${curtos.length})</span>
-          <div class="minis">${curtos.map(miniMu).join("")}</div></div>` : ""}</div>`;
-    return html;
-  }
-
-  function secRunas(d) {
-    if (!d) return `<div class="painel vazio">As runas aparecem aqui assim que o LoL abrir durante a live.</div>`;
-    const r = d.runas || [];
-    return `<div class="painel runas"><div>
-        <div class="arvore">${img(d.primaria)}${esc(d.primaria.nome)}</div>
-        <div class="chave">${img(r[0])}<b>${esc(r[0] && r[0].nome)}</b></div>
-        ${r.slice(1, 4).map(x => `<div class="runa">${img(x)}${esc(x.nome)}</div>`).join("")}
-      </div><div>
-        <div class="arvore">${img(d.secundaria)}${esc(d.secundaria.nome)}</div>
-        ${r.slice(4, 6).map(x => `<div class="runa">${img(x)}${esc(x.nome)}</div>`).join("")}
-        <div class="frag">${(d.fragmentos || []).map(x => `<span>${img(x)}${esc(x.nome)}</span>`).join("")}</div>
-      </div></div>`;
-  }
-  function secBuild(d) {
-    if (!d) return `<div class="painel vazio">A build mais usada aparece aqui assim que o LoL abrir durante a live.</div>`;
-    if (!(d.itens || []).length) return `<div class="painel vazio">${d.ao_vivo ? "Nenhum item comprado ainda nesta partida." : "Sem itens para mostrar."}</div>`;
-    return `<div class="painel itens">${(d.itens || []).map(i => `<div class="item">${img(i)}<div>${i.botas ? "<small>botas</small>" : ""}${esc(i.nome)}</div></div>`).join("")}</div>`;
-  }
-  function anel(p) {
-    const c = 2 * Math.PI * 46;
-    return `<svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="var(--linha)" stroke-width="9"/>
-      <circle cx="55" cy="55" r="46" fill="none" stroke="var(--borda)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p / 100)}"/></svg>`;
-  }
-  function secStats(d) {
-    const k = d.karthus, r = d.ranqueada;
-    const contas = (d.elo || []).map(e => `<div class="conta"><span><a href="${esc(e.opgg)}" target="_blank" rel="noopener">${esc(e.conta)}</a></span>
-      <span>${e.elo ? `<b>${esc(e.elo)}</b> · ${pct(e.v, e.v + e.d)}% (${e.v}V ${e.d}D)${e.de ? ` · em ${esc(e.de)}` : ""}` : `<span class="vazio">sem dados ainda</span>`}</span></div>`).join("");
-    const wr = k ? `<div class="painel"><div class="rot">Karthus · últimas ${k.jogos}</div><div class="wr" style="margin-top:10px">${anel(pct(k.v, k.jogos))}
-        <div><div class="pct">${pct(k.v, k.jogos)}%</div><div><span class="v">${k.v}V</span> · <span class="d">${k.jogos - k.v}D</span></div>
-        <div class="vazio">KDA ${k.k} / ${k.d} / ${k.a} · melhor ${esc(k.melhor)}</div></div></div></div>` : "";
-    const temporada = r ? `<div class="painel"><div class="rot">${esc(r.fila)} na temporada</div><div class="wr" style="margin-top:10px">${anel(pct(r.v, r.v + r.d))}
-        <div><div class="pct">${pct(r.v, r.v + r.d)}%</div><div><span class="v">${r.v}V</span> · <span class="d">${r.d}D</span></div></div></div></div>` : "";
-    const ult = (d.ultimas || []).map(j => `<div class="jogo">${img(j.campeao)}<span class="kda">${j.k}/${j.d}/${j.a}</span><span class="vazio">${esc(j.f)}</span>
-        <span class="res ${j.remake ? "" : j.v ? "v" : "d"}">${j.remake ? "remake" : j.v ? "vitória" : "derrota"}</span></div>`).join("");
-    return `<div class="stats"><div class="painel"><div class="rot">Elo Solo/Duo</div>${contas}</div>${wr}${temporada}
-      ${ult ? `<div class="painel"><div class="rot">Últimas partidas</div>${ult}</div>` : ""}</div>`;
-  }
-  function mmss(s) { return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
-  function linhaTime(lista, rot) {
-    return `<div class="time"><span class="rot">${rot}</span>${lista.map(c => c.anotado || EDITAR
-      ? `<a href="#vs-${c.id}" ${EDITAR && !c.anotado ? `data-editar="${c.id}"` : ""} style="--cor:${COR[c.dificuldade] || "var(--linha)"}" title="${esc(c.nome)}">${img(c)}</a>` : img(c)).join("")}</div>`;
-  }
-  function secAgora(p) {
-    return `<div class="painel"><div class="agora-num"><div>${esc(p.kda)}<small>KDA</small></div><div>${p.cs}<small>CS</small></div>
-        <div>${p.nivel}<small>nível</small></div><div>${mmss(p.tempo)}<small>tempo de jogo</small></div></div>
-        ${p.itens.length ? `<div class="itens" style="margin-top:16px">${p.itens.map(i => `<div class="item">${img(i)}<div>${esc(i.nome)}</div></div>`).join("")}</div>` : ""}
-        <div class="times">${linhaTime(p.aliados, "aliados")}${linhaTime(p.inimigos, "inimigos")}</div></div>
-      ${p.oponente ? `<div class="oponente"><span class="rot">${esc(p.oponente.quem || "oponente direto")}</span>${cartaoMu(MU[p.oponente.campeao.id] && !MU[p.oponente.campeao.id].apagado
-          ? { ...MU[p.oponente.campeao.id], campeao: p.oponente.campeao } : p.oponente, true)}</div>` : ""}`;
-  }
-
-  const CAB_MATCHUPS = `<div class="cab"><div><h2>Matchups</h2><div class="sub">O quanto cada campeão complica a vida do Karthus na selva, e o que fazer
-    em cada confronto: feitiços, runas, itens e plano de jogo. Toque num campeão da lista para abrir o guia.</div></div></div>`;
-  function fraseDe(x) { return x && x.de ? ` · dados de ${esc(x.de)}` : ""; }
-
-  function desenhar() {
-    const d = D || {};
-    JG = new Set(d.junglers || []);
-    // dados "ao vivo" só valem se o bot mandou há pouco (se o PC desligou no meio de uma partida, ela não fica "em andamento" para sempre)
-    const fresco = !!d.atualizado && Date.now() / 1000 - d.atualizado < 600 && d.online !== false;
-    const aoVivo = fresco && d.ao_vivo, p = fresco ? d.partida : null, sel = fresco ? d.selecao : null;
-    const build = d.build && d.build.ao_vivo && !fresco ? null : d.build;
-    const k = d.karthus, solo = (d.elo || []).find(e => e.elo), canal = esc(d.canal || "polgarlol");
-    const tier = solo ? solo.elo.replace(/\s*\d+\s*PDL$/, "") : "";
-    const y = scrollY;
-    // o cabeçalho fica fora do #app e só é refeito quando muda: a cada atualização dos dados ele não pisca nem perde o estado
-    const cab = `<a class="marca" href="#topo" aria-label="Voltar ao topo"><img src="${iconeCampeao(30)}" alt=""><span><small>${canal}</small><b>Guia do Karthus</b></span></a>
-      <nav class="abas" id="abas" aria-label="Seções">${p ? `<a href="#agora">Partida</a>` : sel ? `<a href="#agora">Seleção</a>` : ""}<a href="#matchups">Matchups</a><a href="#referencias">Referências</a>
-        <a href="#runas">Runas</a><a href="#build">Build</a><a href="#stats">Stats</a></nav>
-      ${TEMAS ? `<button class="tema-btn" id="tema-btn" aria-haspopup="true" aria-expanded="${$("#temas").classList.contains("aberto")}" aria-controls="temas"
-        title="Trocar o tema da página"><img src="${arquivoTema(TEMA, "rosto")}" alt=""><span>Tema</span></button>` : ""}`;
-    if (cab !== desenhar.cab) { $("#cabecalho").innerHTML = desenhar.cab = cab; }
-    $("#app").className = "";
-    $("#app").innerHTML = `
-      <div class="hero" id="topo">
-        <div class="sobre">${tier ? esc(tier) + " · " : ""}one-trick de Karthus jungle</div>
-        <h1>Guia do Karthus</h1>
-        <p class="lead">Como jogar de Karthus na selva contra cada campeão: por onde começar, feitiços, runas, itens e plano de jogo.
-          Runas, build e estatísticas se atualizam sozinhas durante a live.</p>
-        <div class="chips">${aoVivo ? `<span class="aovivo"><i></i>ao vivo agora</span>` : ""}${solo ? `<span class="chip"><b>${esc(solo.elo)}</b></span>` : ""}${k ? `<span class="chip">Karthus <b>${pct(k.v, k.jogos)}%</b> nas últimas ${k.jogos}</span>` : ""}
-          ${d.atualizado ? `<span class="chip">atualizado ${haQuanto(d.atualizado)}</span>` : ""}</div>
-      </div>
-      <main>
-        ${p ? `<section id="agora"><div class="cab"><div><h2>Partida em andamento</h2><div class="sub">${esc(p.campeao)} · atualizado ${haQuanto(d.atualizado)}. Toque num inimigo para ver o guia.</div></div></div>${secAgora(p)}</section>`
-            : sel && sel.inimigos.length ? `<section id="agora"><div class="cab"><div><h2>Seleção de campeões</h2><div class="sub">Inimigos que já apareceram. Toque num deles para ver o guia.</div></div></div>
-                <div class="painel">${linhaTime(sel.inimigos, "inimigos")}</div></section>` : ""}
-        <section id="matchups">${CAB_MATCHUPS}${secMatchups()}</section>
-        <section id="referencias">${CAB_REFS}${secReferencias()}</section>
-        <section id="runas"><div class="cab"><div><h2>Runas</h2><div class="sub">${esc(d.runas ? d.runas.titulo : "")}${fraseDe(d.runas)}</div></div></div>${secRunas(d.runas)}</section>
-        <section id="build"><div class="cab"><div><h2>Build</h2><div class="sub">${esc(build ? build.titulo : "")}${fraseDe(build)}</div></div></div>${secBuild(build)}</section>
-        <section id="stats"><div class="cab"><div><h2>Stats</h2><div class="sub">Elo da conta judit polgár#chess e o desempenho recente de Karthus.</div></div></div>${secStats(d)}</section>
-      </main>
-      <footer>${EDITAR ? `<div class="patch visitas" id="visitas">${blocoVisitas()}</div>` : ""}<div class="patch" id="patch">${blocoPatch()}</div><span>Os dados se atualizam sozinhos durante a live. No chat: <b>!matchup</b> · <b>!vs campeão</b> · <b>!clear campeão</b> · <b>!runas</b> · <b>!build</b> · <b>!tierlist</b> · <b>!referencias</b></span>
-        <span>${LOCAL ? `<button id="abrir-config">configurações do bot</button>` : EDITAR ? `<button id="sair-edicao">sair do modo de edição</button>` : `<button id="entrar">editar</button>`}</span></footer>
-      ${EDITAR ? `<div class="modo"><i></i>modo de edição${LOCAL ? " · no PC" : ""}</div>` : ""}`;
-    ligarEventos();
-    if (desenhar.feito) scrollTo({ top: y, behavior: "instant" }); else { desenhar.feito = true; focar(); }
-    marcarAba(); cabecalhoRolou();
-  }
-  function redesenharMatchups() {
-    const s = $("#matchups");
-    if (!s) return desenhar();
-    s.innerHTML = CAB_MATCHUPS + secMatchups();
-    ligarEventos();
-  }
-  const CAB_REFS = `<div class="cab"><div><h2>Referências</h2><div class="sub">Monos de Karthus que vale a pena acompanhar para aprender:
-    clear, rotações e a hora certa do Réquiem.</div></div></div>`;
-  function redesenharReferencias() {
-    const s = $("#referencias");
-    if (!s) return desenhar();
-    s.innerHTML = CAB_REFS + secReferencias();
-    ligarEventos();
-  }
-  function cabecalhoRolou() { const c = $("#cabecalho"); if (c) c.classList.toggle("rolou", scrollY > 24); }
-
-  // ============================================================ fundo vivo
-  let cenaSkin = null;
-  function vestirCena(s) {   // troca a arte do fundo (só quando a skin muda) e centra o zoom no rosto do Karthus
-    if (!s.splash || s.splash === cenaSkin) return;
-    cenaSkin = s.splash;
-    const r = document.documentElement.style, arte = $("#arte");
-    const imgArte = new Image();
-    imgArte.onload = () => { if (cenaSkin !== s.splash) return;   // já trocaram de tema de novo
-      const vestir = () => { if (cenaSkin !== s.splash) return;
-        r.setProperty("--fx", (s.rosto ? s.rosto[0] : 60) + "%"); r.setProperty("--fy", (s.rosto ? s.rosto[1] : 25) + "%");
-        r.setProperty("--splash", `url("${s.splash}")`); arte.classList.add("ok"); };
-      if (arte.classList.contains("ok")) { arte.classList.remove("ok"); setTimeout(vestir, 450); } else vestir(); };
-    imgArte.onerror = () => { if (s.reserva && cenaSkin === s.splash) vestirCena({ ...s, splash: s.reserva, reserva: null }); };
-    imgArte.src = s.splash;
-  }
-
-  // ============================================================ tema da página (escolha de quem visita; padrão: Karthus Arcana)
-  let TEMAS = null, TEMA = { n: 35, nome: "Karthus Arcana", rosto: [52.7, 20.9], cores: {} };
-  const arquivoTema = (t, tipo) => new URL(`temas/${tipo}-${t.n}.jpg`, location.href).href;
-  const nomeTema = t => t.nome.replace(/^Karthus (?=[A-ZÀ-Ý])/, "");
-  async function carregarTemas() {
-    try { const r = await fetch("temas/temas.json", { cache: "no-cache" }); if (r.ok) TEMAS = await r.json(); } catch (e) {}
-    aplicarTema(+guardar.ler("karthus.tema") || (TEMAS ? TEMAS.padrao : 35));
-  }
-  function aplicarTema(n) {
-    const t = TEMAS ? TEMAS.temas.find(x => x.n === n) || TEMAS.temas.find(x => x.n === TEMAS.padrao) || TEMAS.temas[0] : TEMA;
-    TEMA = t;
-    Object.entries(t.cores).forEach(([k, v]) => document.documentElement.style.setProperty("--" + k, v));
-    vestirCena({ splash: arquivoTema(t, "karthus"), rosto: t.rosto, reserva: `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Karthus_${t.n}.jpg` });
-    const img = $("#tema-btn img"); if (img) img.src = arquivoTema(t, "rosto");
-    document.querySelectorAll("[data-tema]").forEach(b => { b.classList.toggle("on", +b.dataset.tema === t.n); b.setAttribute("aria-pressed", +b.dataset.tema === t.n); });
-  }
-  function abrirTemas(abrir) {
-    const p = $("#temas");
-    if (abrir && !p.innerHTML) p.innerHTML = `<span class="rot">tema da página</span><div class="temas-lista">${TEMAS.temas.map(t =>
-      `<button data-tema="${t.n}" aria-pressed="${t.n === TEMA.n}" class="${t.n === TEMA.n ? "on" : ""}" style="--tb:${esc(t.cores.borda)}">
-        <img src="${arquivoTema(t, "rosto")}" alt="" loading="lazy"><span>${esc(nomeTema(t))}${t.n === TEMAS.padrao ? "<small>padrão</small>" : ""}</span></button>`).join("")}</div>`;
-    p.classList.toggle("aberto", abrir);
-    const b = $("#tema-btn"); if (b) b.setAttribute("aria-expanded", abrir);
-    if (abrir) (p.querySelector("button.on") || p.querySelector("button")).focus({ preventScroll: true });
-  }
-  document.addEventListener("click", ev => {
-    if (ev.target.closest("#tema-btn")) return abrirTemas(!$("#temas").classList.contains("aberto"));
-    const op = ev.target.closest("[data-tema]");
-    if (op) { aplicarTema(+op.dataset.tema); guardar.gravar("karthus.tema", op.dataset.tema); return; }
-    if ($("#temas").classList.contains("aberto") && !ev.target.closest("#temas")) abrirTemas(false);
-  });
-  addEventListener("keydown", ev => { if (ev.key === "Escape" && $("#temas").classList.contains("aberto")) { abrirTemas(false); $("#tema-btn").focus(); } });
-
   // ============================================================ patch atual do LoL (versão 16.20 do jogo = "patch 26.20")
   let PATCH = null;
   async function carregarPatch() {
@@ -836,8 +609,7 @@
     }
     const el = $("#patch"); if (el) el.innerHTML = blocoPatch();
   }
-  const blocoPatch = () => PATCH ? `<span class="rot">patch atual do LoL</span><b>${esc(PATCH.nome)}</b>
-    <a href="${esc(PATCH.link)}" target="_blank" rel="noopener">notas do patch ↗</a>` : "";
+  const blocoPatch = () => PATCH ? `Patch atual do LoL: <b>${esc(PATCH.nome)}</b>, <a href="${esc(PATCH.link)}" target="_blank" rel="noopener">ver as notas</a>` : "";
 
   // ============================================================ contador de visitas (Abacus: só números, sem cookies e sem dados de quem visita)
   // conta 1 visita por sessão do navegador (e 1 "pessoa" por aparelho); você não conta. Os números só aparecem no modo de edição.
@@ -864,7 +636,7 @@
     if (!VISITAS) return "";
     const v = VISITAS, hoje = v.dias[6][1], semana = v.dias.reduce((s, [, n]) => s + n, 0), max = Math.max(1, ...v.dias.map(([, n]) => n));
     const nomeDia = d => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "short", day: "numeric" });
-    return `<span class="rot">visitas no site · só você vê</span>
+    return `<span>Visitas no site, só você vê:</span>
       <span class="num"><b>${hoje}</b> hoje</span><span class="num"><b>${semana}</b> em 7 dias</span><span class="num"><b>${v.total}</b> no total</span>
       <span class="num"><b>${v.pessoas}</b> pessoas</span>
       <span class="barras" aria-hidden="true">${v.dias.map(([d, n]) => `<i style="height:${Math.max(6, n / max * 100)}%" title="${esc(nomeDia(d))}: ${n}"></i>`).join("")}</span>`;
@@ -890,103 +662,8 @@
     }));
     const mudou = JSON.stringify(novo) !== JSON.stringify(VIVO);
     VIVO = novo;
-    if (mudou && $("#referencias")) redesenharReferencias();
+    if (mudou) redesenharReferencias();
   }
-  (function animarCena() {
-    const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches, cenaArte = $("#cena-arte");
-    // parallax: a arte anda mais devagar que a página; no PC, acompanha um pouco o mouse
-    let alvoX = 0, alvoY = 0, x = 0, y = 0;
-    if (!calmo) addEventListener("mousemove", ev => { alvoX = (ev.clientX / innerWidth - .5) * -14; alvoY = (ev.clientY / innerHeight - .5) * -8; }, { passive: true });
-    // brasas subindo nas cores da skin (desenhadas a partir de um brilho pré-pronto: leve até no celular)
-    const cv = $("#brasas"), ctx = cv.getContext("2d");
-    let W = 0, H = 0, dpr = 1, brasas = [], sprites = {}, ult = performance.now();
-    const rgb = v => { const h = getComputedStyle(document.documentElement).getPropertyValue(v).trim().replace("#", "");
-      return h.length === 6 ? [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)) : [241, 194, 122]; };
-    const sprite = c => { const k = c.join(); if (!sprites[k]) { const s = document.createElement("canvas"); s.width = s.height = 32; const g = s.getContext("2d"),
-      gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, `rgba(${k},1)`); gr.addColorStop(1, `rgba(${k},0)`); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); sprites[k] = s; } return sprites[k]; };
-    const nova = (inicio) => { const cores = [rgb("--acento"), rgb("--borda"), rgb("--nome2")];
-      return { x: Math.random() * W, y: inicio ? Math.random() * H : H + 20 * dpr, vy: (14 + Math.random() * 30) * dpr, fase: Math.random() * 6.3,
-               amp: (6 + Math.random() * 24) * dpr, r: (1 + Math.random() * 2.2) * dpr, pisca: 1.5 + Math.random() * 3, spr: sprite(cores[Math.random() < .25 ? 0 : Math.random() < .7 ? 1 : 2]) }; };
-    const redim = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
-      const n = calmo ? 0 : innerWidth < 640 ? 24 : 54; brasas = Array.from({ length: n }, () => nova(true)); };
-    redim(); addEventListener("resize", redim);
-    let tempo = 0;
-    function quadro(agora) {
-      const dt = Math.min(.05, (agora - ult) / 1000); ult = agora; tempo += dt;
-      x += (alvoX - x) * .05; y += (alvoY - y) * .05;
-      const rolagem = Math.min(scrollY * .12, innerHeight * .18);
-      cenaArte.style.transform = `translate3d(${x.toFixed(1)}px, ${(y - rolagem).toFixed(1)}px, 0)`;
-      ctx.clearRect(0, 0, W, H);
-      for (const b of brasas) {
-        b.y -= b.vy * dt; b.fase += dt * .8;
-        if (b.y < -20) Object.assign(b, nova(false));
-        const a = (.35 + .65 * Math.abs(Math.sin(tempo * b.pisca + b.fase))) * Math.min(1, b.y / (H * .35));
-        ctx.globalAlpha = Math.max(0, a); const R = b.r * 4;
-        ctx.drawImage(b.spr, b.x + Math.sin(b.fase) * b.amp - R, b.y - R, R * 2, R * 2);
-      }
-      ctx.globalAlpha = 1;
-      if (!document.hidden) requestAnimationFrame(quadro);
-    }
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) { ult = performance.now(); requestAnimationFrame(quadro); } });
-    requestAnimationFrame(quadro);
-    addEventListener("resize", () => { sprites = {}; });
-  })();
-
-  function ligarEventos() {
-    document.querySelectorAll("#filtro-mu button").forEach(b => b.onclick = () => { filtroMu = b.dataset.f; redesenharMatchups(); });
-    const busca = $("#busca-mu");
-    if (busca) busca.oninput = () => {
-      const t = semAcento(busca.value);
-      document.querySelectorAll("#mus [data-nome]").forEach(m => { m.style.display = !t || m.dataset.nome.includes(t) ? "" : "none"; });
-      const sg = $("#mus .sem-guia");   // esconde o título da grade quando nenhum dela bate com a busca
-      if (sg) sg.style.display = [...sg.querySelectorAll("[data-nome]")].some(m => m.style.display !== "none") ? "" : "none";
-    };
-    if ($("#novo")) $("#novo").onclick = () => escolherCampeao(id => abrirEditor(id));
-    if ($("#rapido")) $("#rapido").onclick = () => { rapido = !rapido; redesenharMatchups(); if (rapido) prepararRapido(); };
-    if ($("#entrar")) $("#entrar").onclick = abrirEntrar;
-    if ($("#sair-edicao")) $("#sair-edicao").onclick = () => { token = null; guardar.gravar("karthus.token", null); EDITAR = false; rapido = false; desenhar(); avisar("Você saiu do modo de edição."); };
-    if ($("#abrir-config")) $("#abrir-config").onclick = abrirConfig;
-    ligarRapido();
-  }
-  document.addEventListener("click", ev => {
-    const ed = ev.target.closest("[data-editar]");
-    if (ed && EDITAR) { ev.preventDefault(); abrirEditor(+ed.dataset.editar); return; }
-    const rf = ev.target.closest("[data-ref], #ref-nova");
-    if (rf && EDITAR) { editarReferencia(rf.id === "ref-nova" ? null : +rf.dataset.ref); return; }
-    const sb = ev.target.closest("[data-ref-subir]");
-    if (sb && EDITAR) {
-      const i = +sb.dataset.refSubir, l = referencias().map(r => ({ ...r }));
-      [l[i - 1], l[i]] = [l[i], l[i - 1]];
-      sb.disabled = true;
-      gravarReferencias(l).catch(err => { sb.disabled = false; alert(err.message || "Não consegui salvar."); });
-      return;
-    }
-    const cp = ev.target.closest("[data-copiar]");
-    if (cp) {
-      const url = location.origin + location.pathname.replace(/index\.html$/, "") + "#vs-" + cp.dataset.copiar;
-      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => avisar("Link copiado."), () => prompt("Link do guia:", url));
-    }
-  });
-  function focar() {
-    document.querySelectorAll(".alvo").forEach(m => m.classList.remove("alvo"));
-    const alvo = location.hash.startsWith("#vs-") && document.querySelector(location.hash);
-    if (alvo) { alvo.classList.add("alvo"); alvo.scrollIntoView({ block: "center" }); }
-    else if (location.hash.startsWith("#vs-")) { const s = $("#matchups"); if (s) s.scrollIntoView(); }
-    else if (location.hash && location.hash.length > 1) { const s = document.querySelector(location.hash); if (s) s.scrollIntoView(); }
-  }
-  function marcarAba() {   // aba da seção que está logo abaixo do cabeçalho (no fim da página, a última)
-    const secoes = [...document.querySelectorAll("main section")], hCab = $("#cabecalho").offsetHeight;
-    const noFim = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-    const atual = noFim ? secoes[secoes.length - 1] : secoes.filter(s => s.getBoundingClientRect().top < hCab + innerHeight * .3).pop();
-    document.querySelectorAll(".abas a").forEach(a => a.classList.toggle("on", !!atual && a.getAttribute("href") === "#" + atual.id));
-    const ativa = document.querySelector(".abas a.on"), abas = $("#abas");   // no celular as abas rolam: mantém a ativa à vista
-    if (ativa && abas && abas.scrollWidth > abas.clientWidth && ativa !== marcarAba.ultima) {
-      abas.scrollTo({ left: ativa.offsetLeft - (abas.clientWidth - ativa.offsetWidth) / 2, behavior: "smooth" });
-    }
-    marcarAba.ultima = ativa;
-  }
-  addEventListener("scroll", () => { marcarAba(); cabecalhoRolou(); }, { passive: true });
-  addEventListener("hashchange", focar);
 
   // ============================================================ dados fixos do jogo (só no modo de edição)
   let EST = null;
@@ -1090,7 +767,7 @@
           <div class="ed-rota"><div class="mapa" id="ed-mapa" title="Clique nos campos na ordem do clear">${MapaSelva.svg(e.inicio_rota, { lado: "azul", clicavel: true, zoom: true })}</div>
             <div class="lado"><span class="rot">Rota do clear · clique nos campos na ordem (até 8). Clique de novo para tirar.</span>
               <div class="sub">${e.inicio_rota.length ? e.inicio_rota.map((k, i) => `${i + 1}. ${esc(MapaSelva.CAMPOS[k])}`).join(" › ") : "Sem rota ainda. O 1º campo vira o campo inicial."}</div>
-              <div style="display:flex;gap:6px">${e.inicio_rota.length ? `<button class="btn sec mini" id="ed-rota-volta">desfazer</button><button class="btn sec mini" id="ed-rota-limpa">limpar rota</button>` : ""}</div>
+              <div style="display:flex;gap:6px">${e.inicio_rota.length ? `<button class="btn sec mini" id="ed-rota-volta">Desfazer</button><button class="btn sec mini" id="ed-rota-limpa">Limpar rota</button>` : ""}</div>
               <div class="sub" style="opacity:.7">Desenhe pelo lado azul; no lado vermelho a live espelha sozinha.</div></div></div>
           <textarea class="campo" id="ed-ini-texto" maxlength="400" style="margin-top:8px;min-height:70px"
             placeholder="Rota e prioridades. ex.: azul → sapo → lobos e para no vermelho; não comece do lado dele, ele invade nível 1; priorize o caranguejo do topo no 3:30">${esc(e.inicio_texto)}</textarea>
@@ -1110,7 +787,7 @@
         <div class="bloco"><span class="rot">Fragmentos</span>${fragsBase.map((l, i) => `<div class="linha-runa"><span class="rot">${["ataque", "flex", "defesa"][i] || ""}</span>
           <div class="esc redondo peq" data-linha="f${i}">${linhaEscolha(l.perks, [e.fragmentos[i]])}</div></div>`).join("")}
           <div class="escolhido">${esc(e.fragmentos.map(nomeP).filter(Boolean).join(" · "))}</div>
-          ${e.chave ? `<button class="btn sec mini" id="ed-limpar-runas" style="margin-top:8px">limpar runas</button>` : ""}</div>` : ""}
+          ${e.chave ? `<button class="btn sec mini" id="ed-limpar-runas" style="margin-top:12px">Limpar runas</button>` : ""}</div>` : ""}
         <div class="bloco"><span class="rot">Itens · build em ordem (até 7)</span>
           <div class="build-sel" id="ed-build">${e.itens.length ? e.itens.map((i, n) => { const it = E.itens.find(x => x.id === i) || { nome: String(i), icone: "" };
             return `<div class="it"><span class="ord">${n + 1}</span><img src="${esc(it.icone)}" alt="${esc(it.nome)}" title="${esc(it.nome)}">
@@ -1129,8 +806,8 @@
           <input class="campo" id="ed-dica" maxlength="160" value="${esc(e.dica)}" placeholder="ex.: guarde o W para quando ele te pular">
           <div class="conta-car"><span id="ed-dica-n">${e.dica.length}</span>/160</div></div>
       </div>
-      <div class="g-rodape">${e.existia ? `<button class="btn perigo" id="ed-apagar">apagar guia</button>` : ""}<span class="esp"></span><span class="sub" id="ed-status"></span>
-        <button class="btn sec" id="ed-cancelar">cancelar</button><button class="btn" id="ed-salvar">salvar</button></div>`;
+      <div class="g-rodape">${e.existia ? `<button class="btn perigo" id="ed-apagar">Apagar guia</button>` : ""}<span class="esp"></span><span class="sub" id="ed-status"></span>
+        <button class="btn sec" id="ed-cancelar">Cancelar</button><button class="btn" id="ed-salvar">Salvar</button></div>`;
     ligarEditor();
     pintarItens();
   }
@@ -1199,7 +876,7 @@
       const btn = $("#ed-salvar"); btn.disabled = true; $("#ed-status").textContent = "salvando…";
       try {
         MU = await salvarMatchups({ [e.id]: vazio(e) ? null : paraSalvar(e) });
-        dlg.close(); redesenharMatchups(); avisar(vazio(e) ? "Guia apagado." : `Guia de ${e.nome} salvo.`);
+        dlg.close(); if (!vazio(e)) aberto = e.id; redesenharMatchups(); avisar(vazio(e) ? "Guia apagado." : `Guia de ${e.nome} salvo.`);
       } catch (err) { $("#ed-status").textContent = ""; btn.disabled = false; alert(err.message || "Não consegui salvar."); }
     };
     if ($("#ed-apagar")) $("#ed-apagar").onclick = async () => {
@@ -1212,9 +889,9 @@
   // ============================================================ classificar rápido (notas de 1 a 5 direto na grade)
   let pendentes = {}, tPend = null;
   function secRapido() {
-    if (!EST) return `<div class="painel" style="margin-bottom:12px"><p class="vazio">carregando campeões…</p></div>`;
-    const lista = EST.campeoes.filter(c => filtroMu === "todos" || ehJungler(c.id));
-    return `<div class="painel" style="margin-bottom:12px"><div class="sub">Clique no número para dar a dificuldade (1 fácil … 5 pesadelo); clique de novo para tirar. Salva sozinho.
+    if (!EST) return `<div class="painel" style="margin-bottom:24px"><p class="vazio">Carregando campeões…</p></div>`;
+    const lista = EST.campeoes.filter(c => ehJungler(c.id));
+    return `<div class="painel" style="margin-bottom:24px"><div class="sub">Clique no número para dar a dificuldade (1 fácil … 5 pesadelo); clique de novo para tirar. Salva sozinho.
       <b id="rap-conta">${contaRapido(lista)}</b><span id="rap-status"></span></div><div class="rapido" id="rap-grade">${lista.map(c => {
         const m = MU[c.id], n = m && !m.apagado ? m.dificuldade || 0 : 0;
         return `<div class="c"><img src="${iconeCampeao(c.id)}" alt="" loading="lazy"><div style="min-width:0"><div class="n">${esc(c.nome)}</div>
@@ -1223,7 +900,7 @@
   }
   function contaRapido(lista) {
     const n = lista.filter(c => MU[c.id] && !MU[c.id].apagado && MU[c.id].dificuldade).length;
-    return ` ${n} de ${lista.length} ${filtroMu === "todos" ? "campeões" : "junglers"} classificados.`;
+    return ` ${n} de ${lista.length} junglers com nota.`;
   }
   async function prepararRapido() { await estaticos(); if (rapido) redesenharMatchups(); }
   function ligarRapido() {
@@ -1242,12 +919,12 @@
       pendentes[id] = semNada ? null : entrada;
       MU[id] = semNada ? { apagado: true } : entrada;
       b.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("on", +x.dataset.n === nova));
-      $("#rap-conta").textContent = contaRapido(EST.campeoes.filter(c => filtroMu === "todos" || ehJungler(c.id)));
+      $("#rap-conta").textContent = contaRapido(EST.campeoes.filter(c => ehJungler(c.id)));
       $("#rap-status").textContent = " · salvando…";
       clearTimeout(tPend);
       tPend = setTimeout(async () => {
         const lote = pendentes; pendentes = {};
-        try { MU = await salvarMatchups(lote); if ($("#rap-status")) $("#rap-status").textContent = " · salvo ✓"; }
+        try { MU = await salvarMatchups(lote); $("#rapido-caixa")._html = secRapido(); redesenharMatchups(); if ($("#rap-status")) $("#rap-status").textContent = " · salvo ✓"; }
         catch (err) { Object.assign(pendentes, lote); if ($("#rap-status")) $("#rap-status").textContent = " · não salvou: " + (err.message || "erro"); }
       }, 1500);
     };
@@ -1259,9 +936,9 @@
     dlg.innerHTML = `<h3>Editar a página</h3>
       <p>Só o dono da página consegue editar. Cole a sua chave do GitHub (a mesma que o bot usa). Ela fica guardada só neste aparelho.</p>
       <p>Para pegar a chave: no PC, abra o editor (<code>http://127.0.0.1:7730</code>) → <b>configurações do bot</b> → <b>copiar minha chave</b>.</p>
-      <div class="linha-form"><input class="campo" id="ent-chave" type="password" placeholder="github_pat_…" autocomplete="off"><button class="btn" id="ent-ok">entrar</button></div>
+      <div class="linha-form"><input class="campo" id="ent-chave" type="password" placeholder="github_pat_…" autocomplete="off"><button class="btn" id="ent-ok">Entrar</button></div>
       <div class="erro" id="ent-erro"></div>
-      <div class="linha-form" style="justify-content:flex-end"><button class="btn sec" id="ent-fechar">fechar</button></div>`;
+      <div class="linha-form" style="justify-content:flex-end"><button class="btn sec" id="ent-fechar">Fechar</button></div>`;
     dlg.showModal();
     $("#ent-fechar").onclick = () => dlg.close();
     $("#ent-ok").onclick = async () => {
@@ -1283,7 +960,7 @@
   async function abrirConfig() {
     const dlg = $("#dlg-config");
     dlg.innerHTML = `<h3>Configurações</h3><div id="cfg-corpo"><p class="vazio">carregando…</p></div>
-      <div class="linha-form" style="justify-content:flex-end"><button class="btn sec" id="cfg-fechar">fechar</button></div>`;
+      <div class="linha-form" style="justify-content:flex-end"><button class="btn sec" id="cfg-fechar">Fechar</button></div>`;
     dlg.showModal();
     $("#cfg-fechar").onclick = () => { dlg.close(); clearInterval(abrirConfig.t); };
     const pintar = async () => {
@@ -1299,7 +976,7 @@
       html += `<div class="secao-config"><h4>Página na internet</h4>`;
       if (g.ok) html += `<p>No ar em <a href="${esc(g.link)}" target="_blank">${esc(g.link)}</a>${g.ultimo_envio ? ` · dados enviados às ${esc(g.ultimo_envio)}` : ""}.</p>
         ${g.pages_manual ? `<p class="erro">Falta ligar o GitHub Pages: Settings → Pages → Branch <b>main</b> / <b>(root)</b> → Save.</p>` : ""}
-        <p>Para editar pelo celular ou outro PC: copie a chave, abra a página, clique em <b>editar</b> (no rodapé) e cole.</p>
+        <p>Para editar pelo celular ou outro PC: copie a chave, abra a página, clique em <b>Editar</b> (no rodapé) e cole.</p>
         <div class="linha-form"><button class="btn" id="gh-chave">copiar minha chave</button><button class="btn perigo mini" id="gh-sair">desligar a página</button></div>`;
       else html += `<p>Crie um repositório público <code>karthus</code> e uma chave (fine-grained) com <b>Contents</b> e <b>Pages</b> = Read and write só nesse repositório, e cole aqui:</p>
         <div class="linha-form"><input class="campo" id="gh-token" type="password" placeholder="github_pat_…"><input class="campo" id="gh-repo" value="${esc(g.repo || "karthus")}" style="max-width:130px"><button class="btn" id="gh-ok">ligar</button></div>`;
@@ -1337,10 +1014,12 @@
       if (!editando) desenhar();
       checarAoVivo();
     } catch (e) {
-      if (primeira) $("#app").textContent = "Não consegui carregar os dados agora. Tente de novo em instantes.";
+      console.error(e); if (primeira) $("#espera").textContent = "Não consegui carregar os guias agora. Tente de novo em instantes.";
     }
   }
   (async () => {
+    Cena.vestir({ faixa: "#270e10", viva: "#d3233a" });
+    Cena.iniciar($("#topo"), $("#cena"));
     carregarPatch();
     await carregarTemas();
     if (!LOCAL && token) {   // chave guardada neste aparelho: confere se ainda vale
