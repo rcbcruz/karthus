@@ -70,6 +70,8 @@ body[data-aba="kite"] #quem { grid-template-columns: repeat(3, minmax(0, 1fr)); 
 @media (min-width: 960px) and (min-height: 780px) { #quem canvas { width: 92px; height: 92px; } }
 @media (max-height: 640px) { #quem span { padding: 3px 2px; } #ensina { min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .grito { animation-timing-function: steps(1); } #sr.pronto { animation: none; } }
+#menu { gap: 16px; } #social { gap: 12px; } #social h2 { font-size: 24px; line-height: 1.15; } #social small { display: block; font-size: 16px; font-weight: 500; color: var(--suave); } #slista { list-style: none; padding: 0; display: grid; gap: 4px; } #slista li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 12px; background: #341b26; } #slista span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #slista .eu { background: #5c3344; } #sconta { display: grid; gap: 8px; } #saviso:empty { display: none; }
+@media (min-width: 1100px) and (min-height: 600px) { #menu { grid-template-columns: 560px 340px; justify-content: space-between; padding-right: 5vw; } #social { width: 340px; } }
 </style>
 </head>
 <body>
@@ -107,6 +109,16 @@ body[data-aba="kite"] #quem { grid-template-columns: repeat(3, minmax(0, 1fr)); 
     <button class="fraco" id="andar" hidden></button>
     <p class="miudo"><a href="../">Guia do Karthus</a> · <a href="https://www.twitch.tv/polgarlol">polgarlol na Twitch</a> · Jogo de fã, sem ligação com a Riot Games.</p>
   </div>
+  <div class="chapa" id="social" hidden>
+    <h2>Ranking da live<small id="stitulo"></small></h2>
+    <ol id="slista"></ol>
+    <p class="miudo" id="svazio">Ninguém pontuou aqui ainda.</p>
+    <p class="miudo" id="sjogando" hidden></p>
+    <button class="forte" id="sentrar" hidden>Entrar com a Twitch</button>
+    <p class="miudo" id="snota" hidden>Serve para mandar seu recorde pelo chat da live, só quando você apertar o botão. Seu nick aparece neste ranking.</p>
+    <div id="sconta" hidden><p>Você é <b id="snome"></b></p><button class="fraco" id="savisar">Avisar na live que estou jogando</button><button class="fraco" id="ssair">Sair da Twitch</button></div>
+    <p class="miudo" id="saviso" aria-live="polite"></p>
+  </div>
 </div>
 
 <div class="tela" id="pausa" hidden>
@@ -120,6 +132,8 @@ body[data-aba="kite"] #quem { grid-template-columns: repeat(3, minmax(0, 1fr)); 
     <div class="erros" id="ferros"></div>
     <p id="dica"></p>
     <div id="evo"><div></div><p class="miudo"></p></div>
+    <button class="forte" id="enviar" hidden></button>
+    <p class="miudo" id="offline" hidden>O ranking só recebe com a live aberta. Copie o resultado e cole no chat quando ela começar.</p>
     <div class="acoes"><button class="forte" id="denovo">Jogar de novo</button><button class="fraco" id="copiar">Copiar resultado</button></div>
     <button class="fraco" id="trocar">Voltar ao menu</button>
   </div>
@@ -773,7 +787,8 @@ body[data-aba="kite"] #quem { grid-template-columns: repeat(3, minmax(0, 1fr)); 
     R(c, 0, 0, 20, 20, [38, 14, 24]); for (let i = 0; i < 8; i++) { const h = i % 7 ? 8 + (i % 3) * 2 : 16; R(c, 2 + i * 2, 18 - h, 2, h, i % 7 ? P.magiaS : P.magia); R(c, 2 + i * 2, 18 - h, 1, 3, P.magiaC); } }
 
   // ---------- telas ----------
-  function abrir(id) { ["menu", "pausa", "fim"].forEach(i => { $(i).hidden = i !== id; }); $("hud").hidden = id === "menu" || id === "fim"; document.body.classList.toggle("jogando", !id); }
+  function abrir(id) { ["menu", "pausa", "fim"].forEach(i => { $(i).hidden = i !== id; }); $("hud").hidden = id === "menu" || id === "fim"; document.body.classList.toggle("jogando", !id); if (pronto) Social.tela(id); }
+  let pronto = false;
   let rotina = null;
   function comecar(modo) { acordarSom(); zerar(modo); $("livre").hidden = modo !== "livre"; $("manche").hidden = !TOQUE || !luta(); $("sw").hidden = !luta(); $("sr").hidden = false; mira.tem = false; abrir(null); document.activeElement && document.activeElement.blur(); }
   function menu() { if (rotina) { ({ aba, quem } = rotina.volta); rotina = null; } zerar("menu"); escolha(); abrir("menu"); }
@@ -866,7 +881,65 @@ body[data-aba="kite"] #quem { grid-template-columns: repeat(3, minmax(0, 1fr)); 
   addEventListener("blur", () => { const g = foiGesto(); setTimeout(() => { if (vivo() && !document.hasFocus()) { pausar(true); if (g) $("gesto").hidden = false; } }, 150); }); document.addEventListener("visibilitychange", () => document.hidden && vivo() && pausar(true));
   let espera = 0; addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(() => { montar(); J.bichos.forEach(b => { b.x = prende(b.x, campo.x0, campo.x1); b.z = prende(b.z, 0, campo.zf); b.est ? (b.sx = b.x, b.sz = b.z, sossegar(b)) : rumo(b); }); J.k.x = prende(J.k.x, 24, W - 24); J.k.z = prende(J.k.z, 0, campo.zf); }, 120); });
 
-  montar(); menu();
+  // ---------- ranking e conta da Twitch ----------
+  // Não há servidor: o ranking vem do data.json que o bot da live publica, e o recorde vai pelo chat da Twitch na conta de quem jogou
+  // (é a Twitch que garante o nome). A chave da pessoa fica só no navegador dela e só permite escrever no chat; "Sair" cancela a chave.
+  // O login aparece para todos com LOGIN = true; antes disso, só para quem abre a página com ?login=1. O endereço em VOLTA precisa
+  // estar cadastrado em dev.twitch.tv/console, no app do bot, em "OAuth Redirect URLs".
+  const LOGIN = false, VOLTA = "https://rcbcruz.github.io/karthus/treino/", CANAL = "polgarlol", ID = "https://id.twitch.tv/oauth2/";
+  const Social = (() => {
+    let dados = null, conta = null, cliente = "", canalId = "", ocupado = false; const ler = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }, por = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    const q = new URLSearchParams(location.search), teste = q.get("login") === "1" || ler("treino-q.login-teste"); if (q.get("login") === "1") por("treino-q.login-teste", true);
+    const aviso = t => { $("saviso").textContent = t || ""; }, pode = () => !!cliente && (LOGIN || teste), form = (u, d) => fetch(ID + u, { method: "POST", body: new URLSearchParams(d) });
+    function ver() {
+      const ch = chaveDe(), l = dados && dados.ranking && dados.ranking[ch] || [], j = dados && dados.jogando || [];
+      $("social").hidden = !dados; $("stitulo").textContent = `${aba === "kite" ? "Kite, " : ""}${OPONENTES[quem].nome}, ${N().nome.toLowerCase()}`;
+      $("slista").replaceChildren(...l.slice(0, 5).map(p => { const li = document.createElement("li"), n = document.createElement("span"), v = document.createElement("b"); n.textContent = p.nome; v.textContent = p.pontos; li.append(n, v); if (conta && p.nome.toLowerCase() === conta.nome.toLowerCase()) li.className = "eu"; return li; }));
+      $("svazio").hidden = l.length > 0; $("sjogando").hidden = !j.length; $("sjogando").textContent = `Jogando agora: ${j.join(", ")}`;
+      $("sentrar").hidden = !pode() || !!conta; $("snota").hidden = $("sentrar").hidden; $("sconta").hidden = !conta; if (conta) $("snome").textContent = conta.nome; $("savisar").hidden = !conta || !dados || !dados.online;
+    }
+    async function carregar() {
+      for (const u of ["https://api.github.com/repos/rcbcruz/karthus/contents/data.json?ref=dados", `https://raw.githubusercontent.com/rcbcruz/karthus/dados/data.json?t=${Math.floor(Date.now() / 60000)}`]) try {
+        const r = await fetch(u, { headers: u.includes("api.") ? { Accept: "application/vnd.github.raw+json" } : {}, cache: "no-cache" }); if (!r.ok) continue; const d = await r.json(); if (!d.treino) break; dados = { ...d.treino, online: !!d.online }; cliente = /^[a-z0-9]{20,40}$/.test(dados.cliente || "") ? dados.cliente : ""; break;
+      } catch (e) {}
+      ver();
+    }
+    // entrar: autorização com PKCE, a que a Twitch pede para página sem servidor
+    const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), acaso = () => b64(crypto.getRandomValues(new Uint8Array(48)));
+    async function entrar() {
+      const v = acaso(), s = acaso(), c = b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v))); por("treino-q.ida", { v, s, cliente });
+      location.href = `${ID}authorize?${new URLSearchParams({ client_id: cliente, redirect_uri: VOLTA, response_type: "code", scope: "user:write:chat", state: s, code_challenge: c, code_challenge_method: "S256" })}`;
+    }
+    async function voltar() {
+      const ida = ler("treino-q.ida"), code = q.get("code"), s = q.get("state"); if (!s && !q.get("error")) return; history.replaceState(null, "", location.pathname); por("treino-q.ida", null);
+      if (!code || !ida || ida.s !== s) return aviso(q.get("error") === "access_denied" ? "Você não autorizou. Dá para jogar assim mesmo." : "O login não terminou. Tente de novo.");
+      try { const r = await form("token", { client_id: ida.cliente, code, code_verifier: ida.v, grant_type: "authorization_code", redirect_uri: VOLTA }), j = await r.json(); if (!r.ok) throw 0; por("treino-q.conta", { a: j.access_token, r: j.refresh_token, cliente: ida.cliente }); } catch (e) { aviso("A Twitch não concluiu o login. Tente de novo."); }
+    }
+    async function validar(renovou) {      // confere a chave guardada; vencida, renova uma vez
+      const c = ler("treino-q.conta"); if (!c) return;
+      try {
+        const r = await fetch(ID + "validate", { headers: { Authorization: `OAuth ${c.a}` } });
+        if (r.ok) { const j = await r.json(); conta = { nome: j.login, id: j.user_id, ...c }; try { const u = await (await helix(`users?login=${CANAL}&id=${j.user_id}`)).json(); for (const x of u.data || []) { if (x.login === CANAL) canalId = x.id; if (x.id === j.user_id) conta.nome = x.display_name; } } catch (e) {} }
+        else if (r.status === 401 && !renovou && c.r) { const n = await form("token", { client_id: c.cliente, grant_type: "refresh_token", refresh_token: c.r }), j = await n.json(); if (!n.ok) { conta = null; por("treino-q.conta", null); } else { por("treino-q.conta", { a: j.access_token, r: j.refresh_token || c.r, cliente: c.cliente }); return validar(true); } }
+        else if (r.status === 401) { conta = null; por("treino-q.conta", null); }
+      } catch (e) {}
+      ver();
+    }
+    const helix = (u, corpo) => fetch("https://api.twitch.tv/helix/" + u, { method: corpo ? "POST" : "GET", headers: { Authorization: `Bearer ${conta.a}`, "Client-Id": conta.cliente, ...(corpo ? { "Content-Type": "application/json" } : {}) }, body: corpo && JSON.stringify(corpo) });
+    async function mandar(texto) {      // escreve no chat da live com a conta da pessoa; só quando ela aperta o botão
+      const vai = () => helix("chat/messages", { broadcaster_id: canalId, sender_id: conta.id, message: texto });
+      try { let r = await vai(); if (r.status === 401) { await validar(); if (!conta) return "Seu login venceu. Entre de novo."; r = await vai(); } const j = await r.json(), d = j.data && j.data[0]; return r.ok && d && d.is_sent ? "" : d && d.drop_reason && d.drop_reason.message || "A Twitch não aceitou a mensagem."; } catch (e) { return "Sem conexão com a Twitch."; }
+    }
+    $("sentrar").onclick = entrar;
+    $("ssair").onclick = () => { const c = conta; conta = null; por("treino-q.conta", null); ver(); if (c) form("revoke", { client_id: c.cliente, token: c.a }).catch(() => {}); };
+    $("savisar").onclick = async () => { if (ocupado) return; ocupado = true; aviso(await mandar("!jogando entrei") || "Avisado no chat da live."); ocupado = false; };
+    $("enviar").onclick = async () => { if (ocupado || !conta) return; ocupado = true; $("enviar").textContent = "Enviando"; const e = await mandar(resultado); $("enviar").textContent = e || "Enviado, veja o chat da live"; ocupado = !e; if (!e) setTimeout(carregar, 90000); };
+    $("menu").addEventListener("change", ver);
+    voltar().then(() => validar()); carregar(); setInterval(() => $("menu").hidden || document.hidden || carregar(), 180000);
+    return { tela(id) { if (id === "menu") ver(); if (id === "fim") { ocupado = false; $("enviar").hidden = !conta || !canalId || !dados || !dados.online || !/^!recorde [1-9]/.test(resultado); $("enviar").textContent = "Enviar para o ranking"; $("offline").hidden = !conta || !dados || dados.online || !/^!recorde [1-9]/.test(resultado); } } };
+  })();
+
+  montar(); menu(); pronto = true; Social.tela("menu");
   let antes = performance.now();
   function quadro(agora) { const dt = Math.min(.05, Math.max(0, (agora - antes) / 1000)); antes = agora; if (!J.pausa && J.modo !== "fim" && J.modo !== "entre") passo(dt); desenhar(agora / 1000, dt); placar(); requestAnimationFrame(quadro); }
   requestAnimationFrame(quadro);
