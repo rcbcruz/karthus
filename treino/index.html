@@ -104,12 +104,13 @@ body[data-aba="kite"] #quem { grid-template-columns: repeat(3, minmax(0, 1fr)); 
     <button class="fraco" id="aquecer">Aquecer antes da ranqueada<small>3 minutos: Q e kite</small></button>
     <p id="fraco" hidden></p>
     <p class="miudo" id="como"></p>
+    <button class="fraco" id="andar" hidden></button>
     <p class="miudo"><a href="../">Guia do Karthus</a> · <a href="https://www.twitch.tv/polgarlol">polgarlol na Twitch</a> · Jogo de fã, sem ligação com a Riot Games.</p>
   </div>
 </div>
 
 <div class="tela" id="pausa" hidden>
-  <div class="chapa"><h1>Pausado</h1><div class="acoes"><button class="forte" id="voltar">Continuar</button><button class="fraco" id="sair">Sair</button></div></div>
+  <div class="chapa"><h1>Pausado</h1><p id="gesto" hidden>Seu navegador usa o botão direito para fechar ou voltar a página. Ande com o esquerdo e solte o Q no teclado.</p><button class="fraco" id="andar2" hidden></button><div class="acoes"><button class="forte" id="voltar">Continuar</button><button class="fraco" id="sair">Sair</button></div></div>
 </div>
 
 <div class="tela" id="fim" hidden>
@@ -792,7 +793,7 @@ body[data-aba="kite"] #quem { grid-template-columns: repeat(3, minmax(0, 1fr)); 
     $("evo").children[1].textContent = n < 2 ? "Jogue de novo para ver sua evolução aqui." : n < 6 ? `Acerto nas últimas ${n} partidas. Antes ${l[n - 2].m}%, agora ${l[n - 1].m}%.` : `Suas 3 primeiras partidas: ${mediaDe(l.slice(0, 3))}%. As 3 últimas: ${mediaDe(l.slice(-3))}%.`;
   }
   const emJogo = () => J.modo === "jogo" || J.modo === "livre";
-  function pausar(sim) { if (!emJogo()) return; J.pausa = sim; abrir(sim ? "pausa" : null); }
+  function pausar(sim) { if (!emJogo()) return; if (!sim) $("gesto").hidden = true; J.pausa = sim; abrir(sim ? "pausa" : null); }
   let resultado = "";
   const NOMES = { atras: "Caiu atrás", frente: "Caiu na frente", virou: "Mudou de rumo", lado: "Caiu do lado", cedo: "Cedo demais", tarde: "Tarde demais", longe: "Lugar errado" }, mediaTempo = s => { const l = J.tempos.filter(v => v * s > 0); return l.length < 2 ? "" : ` Em média foram ${Math.max(.1, Math.abs(l.reduce((a, b) => a + b, 0) / l.length)).toFixed(1).replace(".", ",")} s ${s > 0 ? "cedo" : "tarde"}.`; };
   const DICAS = {
@@ -828,11 +829,18 @@ body[data-aba="kite"] #quem { grid-template-columns: repeat(3, minmax(0, 1fr)); 
   });
   $("niveis").insertAdjacentHTML("beforeend", Object.entries(NIVEIS).map(([k, n]) => `<label><input type="radio" name="nivel" id="n-${k}" value="${k}"${k === nivel ? " checked" : ""}><span>${n.nome}<small></small></span></label>`).join(""));
   $("aba").insertAdjacentHTML("beforeend", Object.entries(ABAS).map(([k, n]) => `<label><input type="radio" name="aba" id="a-${k}" value="${k}"><span>${n}</span></label>`).join(""));
+  // andar com o botão esquerdo: para quem usa navegador com gesto de mouse (Opera, Edge, extensões), em que segurar o direito e arrastar
+  // fecha a aba ou volta a página. Nesse modo o Q sai só pela tecla.
+  let ESQ = false, direito = 0; try { ESQ = localStorage.getItem("treino-q.andar") === "esquerdo"; } catch (e) {}
+  const verAndar = () => { for (const i of ["andar", "andar2"]) { $(i).hidden = TOQUE || !luta(); $(i).textContent = `Andar com o botão ${ESQ ? "direito" : "esquerdo"}`; } };
+  const trocarAndar = () => { ESQ = !ESQ; guardar("treino-q.andar", ESQ ? "esquerdo" : "direito"); $("gesto").hidden = true; escolha(); }; $("andar").onclick = $("andar2").onclick = trocarAndar;
+  // o navegador tomou a tela logo depois de um clique direito: pausa e explica
+  const foiGesto = () => !TOQUE && !ESQ && luta() && performance.now() - direito < 900;
   function escolha() {
-    if (aba === "kite" && !/hecarim|zed|todos/.test(quem)) quem = "hecarim"; document.body.dataset.aba = aba; $("a-" + aba).checked = true; $("q-" + quem).checked = true; $("jogar").textContent = "Jogar 60 segundos";
+    if (aba === "kite" && !/hecarim|zed|todos/.test(quem)) quem = "hecarim"; verAndar(); document.body.dataset.aba = aba; $("a-" + aba).checked = true; $("q-" + quem).checked = true; $("jogar").textContent = "Jogar 60 segundos";
     const g = {}; hist.forEach(h => { const c = h.c.replace(/-[^-]+$/, ""); (g[c] = g[c] || []).push(h); }); const l = Object.entries(g).filter(e => e[1].length > 1).map(([c, h]) => [c, mediaDe(h.slice(-3))]).sort((a, b) => a[1] - b[1]); $("fraco").hidden = l.length < 2; if (l.length > 1) $("fraco").textContent = `Seu ponto mais fraco: ${nomeDe(l[0][0])}, ${l[0][1]}% de acerto.`;
-    $("ensina").innerHTML = aba === "kite" ? (TOQUE ? ENSINA_KITE.replace("com o botão direito", "pelo círculo da esquerda") : ENSINA_KITE) : OPONENTES[quem].ensina; document.querySelectorAll("#niveis small").forEach((e, i) => { e.textContent = Object.values(NIVEIS)[i][luta() ? "notaC" : "nota"]; });
-    $("como").innerHTML = TOQUE ? `Toque no chão para soltar o Q. ${luta() ? "Ande pelo círculo da esquerda. O W ergue a parede." : "Acertar um só vale o dobro."} Com 8 acertos, toque no R.` : `${luta() ? "<kbd>Botão direito</kbd> anda." : "Mire com o mouse."} <kbd>Q</kbd> ou clique solta o Q. ${luta() ? "<kbd>W</kbd> ergue a parede. " : "Acertar um só vale o dobro. "}Com 8 acertos, <kbd>R</kbd> solta o Réquiem. <kbd>Esc</kbd> pausa.`;
+    $("ensina").innerHTML = aba === "kite" ? (TOQUE ? ENSINA_KITE.replace("com o botão direito", "pelo círculo da esquerda") : ESQ ? ENSINA_KITE.replace("botão direito", "botão esquerdo") : ENSINA_KITE) : OPONENTES[quem].ensina; document.querySelectorAll("#niveis small").forEach((e, i) => { e.textContent = Object.values(NIVEIS)[i][luta() ? "notaC" : "nota"]; });
+    $("como").innerHTML = TOQUE ? `Toque no chão para soltar o Q. ${luta() ? "Ande pelo círculo da esquerda. O W ergue a parede." : "Acertar um só vale o dobro."} Com 8 acertos, toque no R.` : `${luta() ? `<kbd>Botão ${ESQ ? "esquerdo" : "direito"}</kbd> anda.` : "Mire com o mouse."} <kbd>Q</kbd>${ESQ && luta() ? "" : " ou clique"} solta o Q. ${luta() ? "<kbd>W</kbd> ergue a parede. " : "Acertar um só vale o dobro. "}Com 8 acertos, <kbd>R</kbd> solta o Réquiem. <kbd>Esc</kbd> pausa.`;
   }
   $("aba").addEventListener("change", e => { aba = e.target.value; guardar("treino-q.aba", aba); escolha(); zerar("menu"); });
   $("quem").addEventListener("change", e => { quem = e.target.value; guardar("treino-q.quem", quem); escolha(); zerar("menu"); });
@@ -844,15 +852,18 @@ body[data-aba="kite"] #quem { grid-template-columns: repeat(3, minmax(0, 1fr)); 
 
   const apontar = e => { mira.x = e.clientX / S; mira.z = (e.clientY / S - campo.y0) / K; mira.tem = e.pointerType !== "touch"; }, vivo = () => emJogo() && !J.pausa;
   const irPara = marca => { const k = J.k; k.manual = true; J.vai = null; k.alvo = { x: prende(mira.x, campo.x0, campo.x1), z: prende(mira.z, 0, campo.zf) }; if (marca) J.marca = { ...k.alvo, t: 0 }; };
-  addEventListener("pointermove", e => { if (!campo || e.target.closest && e.target.closest("#manche")) return; apontar(e); if (e.pointerType === "mouse" && e.buttons & 2 && vivo()) irPara(false); });
+  addEventListener("pointermove", e => { if (!campo || e.target.closest && e.target.closest("#manche")) return; apontar(e); if (e.pointerType === "mouse" && e.buttons & (ESQ && luta() ? 3 : 2) && vivo()) irPara(false); });
   cv.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") return; e.preventDefault(); if (!vivo()) return; acordarSom(); apontar(e); soltaQ(mira.x, mira.z); });
-  cv.addEventListener("mousedown", e => { e.preventDefault(); if (!vivo()) return; acordarSom(); apontar(e); if (e.button === 2) irPara(true); else if (e.button === 0) soltaQ(mira.x, mira.z); });      // mousedown vê o clique mesmo com o outro botão apertado
+  cv.addEventListener("mousedown", e => { e.preventDefault(); if (!vivo()) return; acordarSom(); apontar(e); if (e.button === 2 || e.button === 0 && ESQ && luta()) irPara(true); else if (e.button === 0) soltaQ(mira.x, mira.z); });      // mousedown vê o clique mesmo com o outro botão apertado
   { const m = $("manche"), pino = m.firstElementChild, solta = () => { J.k.rumo = null; pino.style.transform = ""; };      // andar no celular
     const puxa = e => { const r = m.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y), q = Math.min(1, 34 / (d || 1)); pino.style.transform = `translate(${x * q}px, ${y * q}px)`; const z = y / K, n = Math.hypot(x, z); J.k.rumo = d > 9 && vivo() ? { x: x / n, z: z / n } : null; };
     m.addEventListener("pointerdown", e => { e.preventDefault(); m.setPointerCapture(e.pointerId); puxa(e); }); m.addEventListener("pointermove", e => { if (m.hasPointerCapture(e.pointerId)) puxa(e); }); ["pointerup", "pointercancel", "lostpointercapture"].forEach(n => m.addEventListener(n, solta)); }
   addEventListener("contextmenu", e => e.preventDefault());
+  for (const n of ["mousedown", "mouseup", "mousemove"]) addEventListener(n, e => { if (e.button === 2 || e.buttons & 2) direito = performance.now(); }, true);
+  // fechar, voltar ou recarregar no meio da partida pede confirmação; quem fica encontra o jogo pausado
+  addEventListener("beforeunload", e => { if (!emJogo()) return; const g = foiGesto(); if (vivo()) pausar(true); if (g) $("gesto").hidden = false; e.preventDefault(); e.returnValue = ""; });
   addEventListener("keydown", e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === "escape" && emJogo()) return pausar(!J.pausa); if (!vivo() || e.repeat) return; if (k === "q") soltaQ(mira.x, mira.z); else if (k === "w") parede(mira.x, mira.z); else if (k === "r") requiem(); });
-  addEventListener("blur", () => vivo() && pausar(true)); document.addEventListener("visibilitychange", () => document.hidden && vivo() && pausar(true));
+  addEventListener("blur", () => { const g = foiGesto(); setTimeout(() => { if (vivo() && !document.hasFocus()) { pausar(true); if (g) $("gesto").hidden = false; } }, 150); }); document.addEventListener("visibilitychange", () => document.hidden && vivo() && pausar(true));
   let espera = 0; addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(() => { montar(); J.bichos.forEach(b => { b.x = prende(b.x, campo.x0, campo.x1); b.z = prende(b.z, 0, campo.zf); b.est ? (b.sx = b.x, b.sz = b.z, sossegar(b)) : rumo(b); }); J.k.x = prende(J.k.x, 24, W - 24); J.k.z = prende(J.k.z, 0, campo.zf); }, 120); });
 
   montar(); menu();
