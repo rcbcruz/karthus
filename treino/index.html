@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Treino do Karthus</title>
+<meta name="description" content="Treine o Q e o kite do Karthus no navegador, no PC ou no celular, e entre no ranking da live.">
+<meta property="og:title" content="Treino do Karthus">
+<meta property="og:description" content="Acerte o Q contra Hecarim, Zed e Vayne e entre no ranking da live do polgarlol.">
+<meta property="og:url" content="https://rcbcruz.github.io/karthus/treino/">
+<meta property="og:image" content="https://rcbcruz.github.io/karthus/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icone.png">
+<meta name="claude:search" content="Treino do Karthus no navegador, em pixel art: acertar o Q contra Hecarim, Zed, Vayne e aronguejo, e kitar com Q e parede (W). Tem aquecimento de 3 minutos, três dificuldades e evolução por partida. LoL aim trainer, kiting trainer, jungle.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root { color-scheme: dark; --tinta: #f7eff1; --suave: #c9b2ba; --fundo: #170c12; --chapa: #22121a; --linha: #4d2b38; --viva: #ff8a8a; --magia: #e2394c; --ouro: #ffd36b; }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html, body { height: 100%; }
+body { background: var(--fundo); color: var(--tinta); font: 500 17px/1.45 Barlow, Bahnschrift, "Segoe UI", sans-serif; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; touch-action: none; }
+body.jogando canvas#c { cursor: none; }
+h1, .n { font-family: "Jersey 15", Bahnschrift, sans-serif; font-weight: 400; line-height: .9; font-variant-numeric: tabular-nums; }
+button { font: inherit; font-weight: 700; color: inherit; border: 0; cursor: pointer; min-height: 48px; padding: 10px 20px; }
+button, .chapa, .slot { clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)); }
+button:focus-visible, input:focus-visible + span { outline: 3px solid var(--ouro); outline-offset: -5px; }
+[hidden] { display: none !important; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+.alto { position: absolute; left: 0; right: 0; top: 0; padding: 14px 18px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 12px; text-shadow: 2px 2px #170c12, -2px 2px #170c12, 2px -2px #170c12, -2px -2px #170c12; }
+#tempo { font-size: clamp(56px, 7vw, 108px); text-align: center; } #tempo.pouco { color: var(--viva); }
+#pontos { font-size: clamp(40px, 4.6vw, 72px); } .alto small { display: block; font-size: clamp(15px, 1.2vw, 20px); font-weight: 600; color: var(--suave); }
+.cantos { display: flex; justify-content: flex-end; gap: 8px; pointer-events: auto; } .cantos button { width: 48px; padding: 0; background: #22121ad9; display: grid; place-items: center; } .cantos svg { width: 24px; height: 24px; fill: var(--tinta); }
+.poderes { position: absolute; left: 0; right: 0; bottom: max(16px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
+.slot { --s: clamp(68px, 5.4vw, 104px); position: relative; width: var(--s); height: var(--s); min-height: 0; padding: 0; background: #0f070b; } button.slot { pointer-events: auto; }
+.slot canvas { position: absolute; left: 6px; top: 6px; width: calc(100% - 12px); height: calc(100% - 12px); image-rendering: pixelated; }
+.slot i { position: absolute; inset: 6px; background: #0f070bd9; transform: scaleY(0); transform-origin: bottom; } .slot b { position: absolute; right: 9px; bottom: 6px; font-size: clamp(19px, 1.5vw, 28px); line-height: 1; text-shadow: 2px 2px #170c12, -2px 2px #170c12, 2px -2px #170c12, -2px -2px #170c12; }
+#sr.pronto { background: var(--ouro); animation: pulsa .8s steps(2) infinite; } @keyframes pulsa { 50% { background: #fff; } }
+.grito { position: fixed; left: 0; top: 0; font-size: clamp(20px, 1.7vw, 32px); font-weight: 700; white-space: nowrap; pointer-events: none; text-shadow: 2px 2px #170c12, -2px 2px #170c12, 2px -2px #170c12, -2px -2px #170c12; animation: sobe 1.1s ease-out forwards; }
+.grito.bom { color: var(--ouro); font-size: clamp(26px, 2.3vw, 44px); } .grito.erro { color: var(--suave); } .grito.r { color: var(--viva); font-size: clamp(24px, 2.4vw, 46px); }
+@keyframes sobe { 70% { opacity: 1; } to { opacity: 0; margin-top: -46px; } }
+
+.tela { position: fixed; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: 16px; background: #170c1259; }
+.chapa { width: min(100%, 520px); background: #22121af2; padding: clamp(20px, 4vw, 32px); display: grid; gap: 16px; }
+.chapa h1 { font-size: clamp(44px, 10vw, 70px); }
+fieldset { border: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+fieldset label { position: relative; cursor: pointer; } fieldset input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+fieldset span { display: grid; align-content: center; min-height: 66px; padding: 8px 10px; background: #341b26; font-weight: 700; } fieldset small { font-weight: 500; font-size: 14px; line-height: 1.2; color: var(--suave); }
+input:checked + span { background: var(--tinta); color: #22121a; } input:checked + span small { color: #5b3643; }
+.acoes { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; } .forte { background: var(--magia); color: #fff; font-size: 19px; } .fraco { background: #4a2836; } .forte:hover { background: #f24b5e; } .fraco:hover { background: #5c3344; }
+.miudo { font-size: 15px; color: var(--suave); } .miudo a { color: var(--viva); } kbd { font: inherit; font-weight: 700; color: var(--tinta); }
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .nums.quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); } .nums .n { font-size: 46px; display: block; }
+#fpontos { font-size: clamp(92px, 18vw, 132px); line-height: .8; margin-bottom: 10px; color: var(--ouro); }
+.erros { display: grid; gap: 6px; } .erros div { display: grid; grid-template-columns: 9.5em 1fr 2.6em; align-items: center; gap: 10px; font-size: 16px; } .erros i { display: block; height: 14px; background: var(--viva); } .erros b { text-align: right; }
+.ajuda { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; pointer-events: auto; cursor: pointer; } .ajuda input { width: 22px; height: 22px; accent-color: var(--magia); }
+#aba { grid-template-columns: repeat(2, minmax(0, 1fr)); } #aba span { justify-items: center; min-height: 48px; font-size: 19px; }
+#aquecer { display: grid; justify-items: center; line-height: 1.2; } #aquecer small { font-weight: 500; font-size: 14px; color: var(--suave); } #fraco { font-weight: 600; color: var(--ouro); }
+body[data-aba="kite"] #quem label:nth-of-type(1), body[data-aba="kite"] #quem label:nth-of-type(4) { display: none; }
+body[data-aba="kite"] #quem { grid-template-columns: repeat(3, minmax(0, 1fr)); } body[data-aba="kite"] #quem label:nth-of-type(n) { grid-column: span 1; }
+#evo div { display: flex; align-items: flex-end; gap: 4px; height: 64px; } #evo i { flex: 1 1 0; max-width: 34px; background: #6b4150; min-height: 3px; } #evo i:last-child { background: var(--ouro); } #evo p { margin-top: 6px; }
+#quem { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; } #quem span { justify-items: center; min-height: 0; padding: 6px 2px; font-size: 16px; line-height: 1.2; } #quem canvas { width: 46px; height: 46px; image-rendering: pixelated; }
+#ensina { min-height: 2.9em; }
+#manche { position: absolute; left: 14px; bottom: max(14px, env(safe-area-inset-bottom)); width: 104px; height: 104px; border-radius: 50%; background: #22121a99; border: 3px solid #f7eff166; pointer-events: auto; touch-action: none; } #manche i { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: var(--tinta); }
+#livre { width: auto; position: absolute; left: 18px; bottom: 18px; background: #22121ad9; padding: 6px 16px; }
+@media (max-width: 600px) { .alto { padding: 10px 12px; } #quem { grid-template-columns: repeat(6, minmax(0, 1fr)); } #quem label { grid-column: span 2; } #quem label:nth-of-type(n+4) { grid-column: span 3; } #ensina { min-height: 4.35em; } .nums.quatro { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.toque .poderes { justify-content: flex-end; right: 12px; }
+.toque #livre { left: 12px; top: 84px; bottom: auto; }
+@media (max-height: 640px) { .chapa { gap: 11px; padding: 16px 22px; } .chapa h1 { font-size: 46px; } #fpontos { font-size: 72px; } fieldset span { min-height: 54px; } }
+@media (max-height: 480px) { .poderes { justify-content: flex-end; right: 12px; } }
+@media (min-width: 960px) and (min-height: 600px) { #menu { justify-items: start; padding-left: 5vw; background: linear-gradient(90deg, #170c12b3, #170c1200 60%); } .chapa { width: 560px; font-size: 19px; } .miudo { font-size: 17px; } fieldset small { font-size: 16px; } }
+@media (min-width: 960px) and (min-height: 780px) { #quem canvas { width: 92px; height: 92px; } }
+@media (max-height: 640px) { #quem span { padding: 3px 2px; } #ensina { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .grito { animation-timing-function: steps(1); } #sr.pronto { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Campo do jogo"></canvas>
+
+<div id="hud" hidden>
+  <div class="alto">
+    <div><div class="n" id="pontos">0</div><small id="seq"></small></div>
+    <div class="n" id="tempo">60</div>
+    <div class="cantos">
+      <button id="som" aria-label="Som"><svg viewBox="0 0 12 12"><path d="M1 4h2V3h1V2h1V1h1v10H5v-1H4V9H3V8H1z"/><path id="ondas" d="M8 4h1v4H8zM10 2h1v8h-1z"/></svg></button>
+      <button id="parar" aria-label="Pausar"><svg viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
+    </div>
+  </div>
+  <label class="ajuda chapa" id="livre" hidden><input type="checkbox" id="ideal" checked> Mostrar onde mirar</label>
+  <div id="manche" hidden aria-label="Andar"><i></i></div>
+  <div class="poderes">
+    <button class="slot" id="sq" aria-label="Q"><canvas width="20" height="20"></canvas><i></i><b>Q</b></button>
+    <button class="slot" id="sw" aria-label="Parede"><canvas width="20" height="20"></canvas><i></i><b>W</b></button>
+    <button class="slot" id="sr" aria-label="Réquiem"><canvas width="20" height="20"></canvas><i></i><b>R</b></button>
+  </div>
+</div>
+
+<div class="tela" id="menu">
+  <div class="chapa">
+    <h1>Treino do Karthus</h1>
+    <fieldset id="aba"><legend>O que treinar</legend></fieldset>
+    <fieldset id="quem"><legend>Contra quem</legend></fieldset>
+    <p id="ensina"></p>
+    <fieldset id="niveis"><legend>Dificuldade</legend></fieldset>
+    <div class="acoes"><button class="forte" id="jogar">Jogar 60 segundos</button><button class="fraco" id="treinar">Treino livre</button></div>
+    <button class="fraco" id="aquecer">Aquecer antes da ranqueada<small>3 minutos: Q e kite</small></button>
+    <p id="fraco" hidden></p>
+    <p class="miudo" id="como"></p>
+    <p class="miudo"><a href="../">Guia do Karthus</a> · <a href="https://www.twitch.tv/polgarlol">polgarlol na Twitch</a> · Jogo de fã, sem ligação com a Riot Games.</p>
+  </div>
+</div>
+
+<div class="tela" id="pausa" hidden>
+  <div class="chapa"><h1>Pausado</h1><div class="acoes"><button class="forte" id="voltar">Continuar</button><button class="fraco" id="sair">Sair</button></div></div>
+</div>
+
+<div class="tela" id="fim" hidden>
+  <div class="chapa">
+    <div><div class="n" id="fpontos">0</div><p id="frec"></p></div>
+    <div class="nums" id="fnums"></div>
+    <div class="erros" id="ferros"></div>
+    <p id="dica"></p>
+    <div id="evo"><div></div><p class="miudo"></p></div>
+    <div class="acoes"><button class="forte" id="denovo">Jogar de novo</button><button class="fraco" id="copiar">Copiar resultado</button></div>
+    <button class="fraco" id="trocar">Voltar ao menu</button>
+  </div>
+</div>
+
+<script>
+/* Pixel art das telas da live (mundo.js) e do jogo (hud.html): paleta tirada da skin em uso, almas e o lich.
+   Tudo é desenhado por código num canvas pequeno, que a página amplia sem borrar (image-rendering: pixelated). */
+(function () {
+  // ---------- cor ----------
+  function ok(l, c, h) {      // oklch -> [r, g, b]
+    const a = c * Math.cos(h * Math.PI / 180), b = c * Math.sin(h * Math.PI / 180);
+    const L = (l + .3963377774 * a + .2158037573 * b) ** 3, M = (l - .1055613458 * a - .0638541728 * b) ** 3, S = (l - .0894841775 * a - 1.291485548 * b) ** 3;
+    return [4.0767416621 * L - 3.3077115913 * M + .2309699292 * S, -1.2684380046 * L + 2.6097574011 * M - .3413193965 * S, -.0041960863 * L - .7034186147 * M + 1.707614701 * S]
+      .map(v => Math.round(255 * Math.max(0, Math.min(1, v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055))));
+  }
+  function deHex(hex) {       // "#rrggbb" -> { l, c, h }
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    const L = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), M = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), S = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    const A = 1.9779984951 * L - 2.428592205 * M + .4505937099 * S, B = .0259040371 * L + .7827717662 * M - .808675766 * S;
+    return { l: .2104542553 * L + .793617785 * M - .0040720468 * S, c: Math.hypot(A, B), h: (Math.atan2(B, A) * 180 / Math.PI + 360) % 360 };
+  }
+  const css = (c, a = 1) => a === 1 ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  const entreH = (a, b, t) => (a + ((((b - a) % 360) + 540) % 360 - 180) * t + 360) % 360;
+
+  function paleta(cfg) {
+    const A = deHex(cfg.faixa || "#1c1416"), V = deHex(cfg.viva || cfg.acento || "#d3233a"), a = A.h, v = V.h, cv = Math.max(.11, V.c);
+    const P = {
+      ceu: [0, 1, 2, 3, 4, 5, 6, 7].map(i => ok(.125 + .05 * i, .045 + .011 * i, entreH(a, v, i / 7 * .75))),
+      lua: ok(.95, .035, v), luaS: ok(.86, .055, v), luaE: ok(.77, .07, v),
+      longe: ok(.215, .05, a), meio: ok(.16, .04, a), perto: ok(.1, .028, a),
+      chao: [ok(.285, .045, a), ok(.235, .04, a), ok(.19, .034, a), ok(.145, .028, a)], grama: ok(.37, .07, entreH(a, v, .35)),
+      pedra: [ok(.56, .02, a), ok(.43, .022, a), ok(.335, .024, a), ok(.25, .024, a), ok(.17, .02, a)],
+      osso: ok(.92, .03, 85), ossoS: ok(.74, .045, 75), escuro: ok(.07, .02, a),
+      manto: ok(.27, .07, a), mantoL: ok(.35, .085, a), mantoS: ok(.19, .055, a), borda: ok(.62, .12, v),
+      ouro: ok(.8, .12, 82), ouroS: ok(.58, .1, 66),
+      magia: ok(Math.max(.62, V.l), Math.min(cv, .22), v), magiaC: ok(.94, .06, v), magiaS: ok(.45, Math.min(cv, .16), v),
+      fogo: ok(.9, .13, 92), fogoM: ok(.78, .17, 62), fogoS: ok(.58, .18, 38), neve: ok(.97, .012, a), neveS: ok(.84, .025, a),
+    };
+    return P;
+  }
+
+  // ---------- utilidades ----------
+  function sorteio(semente) { let s = semente >>> 0 || 1; return () => { s = Math.imul(s ^ s >>> 15, 1 | s); s = s + Math.imul(s ^ s >>> 7, 61 | s) ^ s; return ((s ^ s >>> 14) >>> 0) / 4294967296; }; }
+  function digest(txt) { let h = 2166136261; for (const c of txt) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0; }
+  const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + .5) / 16);
+  const bayer = (x, y) => B4[(y & 3) * 4 + (x & 3)];
+  const R = (g, x, y, w, h, c) => { g.fillStyle = typeof c === "string" ? c : css(c); g.fillRect(Math.round(x), Math.round(y), w, h); };
+  function linha(g, x0, y0, x1, y1, e, c) {       // traço de pixels com espessura e
+    x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1), m = e >> 1;
+    for (let i = 0; i <= n; i++) R(g, x0 + (x1 - x0) * i / n - m, y0 + (y1 - y0) * i / n - m, e, e, c);
+  }
+  function brilho(g, x, y, r, c, a) {             // halo em degraus, sem degradê liso
+    for (const [k, f] of [[1, .25], [.66, .4], [.36, .6]]) {
+      const rr = r * k; g.fillStyle = css(c, a * f);
+      for (let j = -Math.floor(rr); j <= rr; j++) { const w = Math.floor(Math.sqrt(Math.max(0, rr * rr - j * j))); g.fillRect(Math.round(x) - w, Math.round(y) + j, w * 2, 1); }
+    }
+  }
+
+  // ---------- alma (cada pessoa do chat) ----------
+  const EXTRAS = ["", "laco", "chifres", "auréola", "oculos", "cartola", "folha", "cachecol", "", "antena"];
+  function visual(user, corTwitch) {              // a mesma pessoa tem sempre a mesma alma
+    const r = sorteio(digest(user)), base = /^#[0-9a-f]{6}$/i.test(corTwitch || "") ? deHex(corTwitch) : { l: .8, c: .06 + r() * .08, h: r() * 360 };
+    const c = Math.min(.14, base.c), h = base.h;
+    return { cor: ok(.84, c, h), sombra: ok(.68, c * 1.1, h), luz: ok(.95, c * .5, h), fundo: ok(.17, Math.min(.05, c), h), nome: css(ok(.88, Math.min(.11, c), h)),
+             olhos: Math.floor(r() * 5), boca: Math.floor(r() * 4), extra: EXTRAS[Math.floor(r() * EXTRAS.length)], fase: r() * 6.28, corExtra: ok(.68, .17, r() * 360) };
+  }
+  const CORPO = [[4, 9], [2, 11], [1, 12], [1, 12], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13], [0, 13]];
+  /* o = { t, olha: -1|1, humor: ""|"feliz"|"triste"|"dorme", gorro, coroa, bandeira: "g"|"p", apagada } ; (x, y) = pé da alma, no centro */
+  function alma(g, x, y, v, o) {
+    x = Math.round(x) - 7; y = Math.round(y) - 16;
+    const t = o.t + v.fase, cor = o.apagada ? [120, 122, 132] : v.cor, som = o.apagada ? [84, 86, 96] : v.sombra, luz = o.apagada ? [150, 152, 160] : v.luz;
+    const barra = i => Math.round(Math.sin(t * 5 + i * 1.7) * .8);
+    const linhas = CORPO.slice();
+    // contorno escuro: a alma se destaca de qualquer fundo
+    g.fillStyle = css(v.fundo);
+    linhas.forEach(([a, b], j) => { g.fillRect(x + a - 1, y + j, b - a + 3, 1); g.fillRect(x + a, y + j - 1, b - a + 1, 3); });
+    [0, 5, 10].forEach((a, i) => g.fillRect(x + a - 1, y + 10, 6, 5 + barra(i) + 1));
+    linhas.forEach(([a, b], j) => { R(g, x + a, y + j, b - a + 1, 1, cor); R(g, x + b - 1, y + j, 2, 1, som); });
+    [0, 5, 10].forEach((a, i) => { const h = 4 + barra(i); R(g, x + a, y + 11, 4, h, cor); R(g, x + a + 3, y + 11, 1, h, som); });
+    R(g, x + 3, y + 2, 2, 1, luz); R(g, x + 2, y + 3, 1, 2, luz);
+    // rosto
+    const d = o.olha < 0 ? -1 : 1, ox = x + 4 + d, oy = y + 5, E = v.fundo, pisca = Math.sin(t * .9) > .985;
+    if (o.humor === "dorme" || pisca) { R(g, ox - 1, oy + 1, 3, 1, E); R(g, ox + 5, oy + 1, 3, 1, E); }
+    else if (o.humor === "feliz") { for (const q of [0, 6]) { R(g, ox + q - 1, oy + 1, 1, 1, E); R(g, ox + q, oy, 1, 1, E); R(g, ox + q + 1, oy + 1, 1, 1, E); } }
+    else if (v.olhos === 3) { R(g, ox + 1, oy - 1, 5, 4, luz); R(g, ox + 3 + (d > 0 ? 1 : -1), oy, 2, 3, E); }      // ciclope
+    else for (const q of [0, 6]) { R(g, ox + q - 1, oy - (v.olhos === 1 ? 1 : 0), 2, v.olhos === 1 ? 4 : 3, E); if (v.olhos !== 2) R(g, ox + q - 1, oy, 1, 1, luz); }
+    if (o.humor === "triste") { R(g, x + 5, y + 10, 4, 1, E); R(g, x + 4, y + 11, 1, 1, E); R(g, x + 9, y + 11, 1, 1, E); R(g, ox - 1, oy + 3, 1, 2, [150, 205, 255]); }
+    else if (o.fala || o.humor === "feliz") R(g, x + 6, y + 9, 3, 2, E);
+    else if (o.humor !== "dorme") [() => R(g, x + 5, y + 9, 4, 1, E), () => { R(g, x + 5, y + 9, 1, 1, E); R(g, x + 6, y + 10, 2, 1, E); R(g, x + 8, y + 9, 1, 1, E); }, () => R(g, x + 6, y + 9, 2, 1, E), () => { R(g, x + 5, y + 9, 4, 1, E); R(g, x + 7, y + 10, 1, 1, luz); }][v.boca]();
+    if (o.apagada) return;
+    // acessórios (o gorro de dezembro e a coroa de quem lidera vêm antes do enfeite da pessoa)
+    const X = v.corExtra;
+    if (o.coroa) { R(g, x + 3, y - 3, 8, 3, [255, 205, 80]); [3, 6, 10].forEach(q => R(g, x + q, y - 5, 1, 2, [255, 205, 80])); R(g, x + 6, y - 2, 2, 1, [225, 60, 80]); R(g, x + 3, y, 8, 1, [190, 130, 40]); }
+    else if (o.gorro) { R(g, x + 2, y, 10, 2, [245, 245, 250]); R(g, x + 3, y - 2, 8, 2, [214, 44, 58]); R(g, x + 5, y - 4, 6, 2, [214, 44, 58]); R(g, x + 8, y - 5, 4, 1, [214, 44, 58]); R(g, x + 11, y - 4, 1, 2, [170, 30, 46]); R(g, x + 11, y - 2, 2, 2, [245, 245, 250]); }
+    else if (v.extra === "laco") { R(g, x + 8, y - 1, 2, 3, X); R(g, x + 11, y - 1, 2, 3, X); R(g, x + 10, y, 1, 1, luz); }
+    else if (v.extra === "chifres") { R(g, x + 2, y - 2, 2, 3, X); R(g, x + 1, y - 3, 1, 2, X); R(g, x + 10, y - 2, 2, 3, X); R(g, x + 12, y - 3, 1, 2, X); }
+    else if (v.extra === "auréola") { R(g, x + 4, y - 5, 6, 1, [255, 226, 130]); R(g, x + 3, y - 4, 1, 1, [255, 226, 130]); R(g, x + 10, y - 4, 1, 1, [255, 226, 130]); R(g, x + 4, y - 3, 6, 1, [214, 170, 70]); }
+    else if (v.extra === "oculos") { R(g, ox - 2, oy - 1, 4, 4, E); R(g, ox + 4, oy - 1, 4, 4, E); R(g, ox + 2, oy, 2, 1, E); R(g, ox - 1, oy, 1, 1, luz); R(g, ox + 5, oy, 1, 1, luz); }
+    else if (v.extra === "cartola") { R(g, x + 2, y - 1, 10, 2, E); R(g, x + 4, y - 6, 6, 5, E); R(g, x + 4, y - 2, 6, 1, X); }
+    else if (v.extra === "folha") { R(g, x + 7, y - 2, 1, 2, [90, 150, 80]); R(g, x + 8, y - 3, 3, 2, [120, 200, 100]); }
+    else if (v.extra === "cachecol") { R(g, x, y + 9, 14, 2, X); R(g, x + 10, y + 11, 2, 3, X); }
+    else if (v.extra === "antena") { R(g, x + 7, y - 3, 1, 3, E); R(g, x + 6, y - 5, 3, 2, X); }
+    if (o.bandeira) { const c = o.bandeira === "g" ? [120, 222, 150] : [246, 120, 134]; R(g, x + 14, y - 9, 1, 14, v.fundo); R(g, x + 15, y - 9, 5, 4, c); R(g, x + 15, y - 5, 5, 1, v.fundo); }      // palpite: ganha / perde
+  }
+
+  // ---------- lich (acompanha a sua voz) ----------
+  // o = { t, voz: 0..1, conjura: 0..1, P } ; (cx, y) = centro e altura dos ombros
+  function lich(g, cx, y, o) {
+    const { t, P } = o, cj = o.conjura || 0, voz = o.voz || 0;
+    cx = Math.round(cx); y = Math.round(y);
+    // manto: coluna a coluna, com a barra rasgada balançando
+    for (let x = -26; x <= 26; x++) {
+      const a = Math.abs(x), ini = a < 10 ? 0 : a < 17 ? 4 : Math.round((a - 11) * 5.2 - 20);
+      const fim = 66 - (((x * 37 + 400) % 11) > 5 ? 5 : 0) - Math.round(a * a * .018) + Math.round(Math.sin(t * 2.2 + x * .38) * 2.4);
+      if (fim <= ini) continue;
+      const dobra = (((x + 60 + Math.round(Math.sin(t * 1.3) * 1.2)) / 4) | 0) % 3;
+      R(g, cx + x, y + ini, 1, fim - ini, dobra === 0 ? P.mantoL : dobra === 1 ? P.manto : P.mantoS);
+      R(g, cx + x, y + fim - 1, 1, 1, P.mantoS);
+      if (a >= 17 || x === -26 || x === 26) R(g, cx + x, y + ini, 1, 2, P.borda);
+    }
+    // frente da túnica, cinto e joia
+    R(g, cx - 6, y + 6, 12, 50, P.mantoS); R(g, cx - 6, y + 6, 1, 50, P.ouroS); R(g, cx + 5, y + 6, 1, 50, P.ouroS);
+    for (let k = 0; k < 4; k++) R(g, cx - 1, y + 28 + k * 7, 2, 3, P.ouroS);
+    R(g, cx - 10, y + 21, 20, 3, P.ouro); R(g, cx - 10, y + 23, 20, 1, P.ouroS); R(g, cx - 2, y + 20, 4, 5, P.magia); R(g, cx - 1, y + 21, 1, 1, P.magiaC);
+    // braços e mãos
+    const mE = [cx - 25, y + 24 - cj * 26], mD = [cx + 27, y + 17 - cj * 12];
+    linha(g, cx - 14, y + 7, mE[0] + 4, mE[1], 7, P.manto); linha(g, cx - 14, y + 5, mE[0] + 3, mE[1] - 2, 2, P.mantoL);
+    linha(g, cx + 14, y + 7, mD[0] - 4, mD[1], 7, P.manto); linha(g, cx + 14, y + 5, mD[0] - 4, mD[1] - 2, 2, P.mantoL);
+    // cajado e cristal
+    const cy = mD[1] - 40, pul = 1 + Math.sin(t * 3) * .12 + cj * .8;
+    brilho(g, mD[0], cy, 15 * pul, P.magia, .5);
+    R(g, mD[0] - 1, cy + 7, 3, 74, P.ouroS); R(g, mD[0] - 1, cy + 7, 1, 74, P.ouro);
+    [[-5, 5], [-6, 2], [5, 5], [6, 2]].forEach(([q, w]) => R(g, mD[0] + q, cy + w, 2, 5, P.ouro)); R(g, mD[0] - 4, cy + 9, 9, 2, P.ouro);
+    for (let k = -7; k <= 7; k++) { const w = Math.round((7 - Math.abs(k)) * .62); R(g, mD[0] - w, cy + k, w * 2 + 1, 1, k < -1 ? P.magiaC : P.magia); }
+    // mãos de osso
+    R(g, mD[0] - 3, mD[1] - 2, 6, 5, P.osso); R(g, mD[0] - 3, mD[1] + 1, 6, 1, P.ossoS);
+    R(g, mE[0] - 1, mE[1] - 2, 5, 5, P.osso); [-1, 1, 3].forEach(q => R(g, mE[0] + q, mE[1] - 5, 1, 3, P.osso));
+    if (cj > .05) { brilho(g, mE[0] + 1, mE[1] - 11, 12 * cj, P.magia, .7); R(g, mE[0] - 1, mE[1] - 13, 5, 5, P.magiaC); }
+    // ombreiras
+    for (const s of [-1, 1]) {
+      for (let k = 0; k < 9; k++) { const w = [5, 8, 10, 12, 12, 12, 11, 9, 6][k]; R(g, s > 0 ? cx + 8 : cx - 8 - w, y - 2 + k, w, 1, k < 2 ? P.ouro : k < 6 ? P.mantoL : P.mantoS); }
+      R(g, cx + s * 12 - 1, y - 8, 2, 7, P.ossoS); R(g, cx + s * 17 - 1, y - 6, 2, 7, P.osso); R(g, cx + s * 17 - (s > 0 ? 0 : 1), y - 8, 1, 2, P.osso);
+    }
+    // capuz, crânio e coroa
+    const hy = y - 19 + Math.round(Math.sin(t * 1.7) * .6);
+    for (let k = 0; k < 21; k++) { const w = [5, 7, 8, 9, 10, 10, 11, 11, 11, 11, 11, 11, 11, 10, 10, 9, 9, 8, 8, 7, 6][k]; R(g, cx - w, hy + k, w * 2, 1, P.mantoS); R(g, cx - w, hy + k, 1, 1, P.borda); R(g, cx + w - 1, hy + k, 1, 1, P.borda); }
+    R(g, cx - 6, hy + 4, 12, 9, P.osso); R(g, cx - 5, hy + 3, 10, 1, P.osso); R(g, cx + 4, hy + 4, 2, 9, P.ossoS); R(g, cx - 4, hy + 13, 8, 2, P.ossoS);
+    R(g, cx - 5, hy + 6, 4, 4, P.escuro); R(g, cx + 1, hy + 6, 4, 4, P.escuro); R(g, cx - 1, hy + 10, 2, 2, P.escuro);
+    const ol = voz > .12 || cj > .1 ? P.magiaC : P.magia; R(g, cx - 4, hy + 7, 2, 2, ol); R(g, cx + 2, hy + 7, 2, 2, ol);
+    if (voz > .12 || cj > .1) { brilho(g, cx - 3, hy + 8, 5, P.magia, .5); brilho(g, cx + 3, hy + 8, 5, P.magia, .5); }
+    const q = Math.round(Math.min(1, voz * 1.4) * 4);     // o queixo abre com a voz
+    R(g, cx - 3, hy + 15, 6, q, P.escuro); R(g, cx - 4, hy + 15 + q, 8, 3, P.osso); [-3, -1, 1].forEach(d => R(g, cx + d, hy + 15 + q, 1, 1, P.escuro));
+    R(g, cx - 8, hy + 1, 16, 3, P.ouro); R(g, cx - 8, hy + 3, 16, 1, P.ouroS); R(g, cx - 1, hy + 1, 2, 2, P.magia);
+    [[-8, 5], [-5, 7], [-1, 10], [3, 7], [6, 5]].forEach(([d, h]) => { R(g, cx + d, hy + 1 - h, 2, h, P.ouro); R(g, cx + d + (d < 0 ? 0 : 1), hy - h, 1, 1, P.ouro); });
+  }
+
+  // ---------- personagens do joguinho do Q ----------
+  // desenha à parte e devolve com contorno escuro, para destacar de qualquer fundo; em desenhar(g, 32, 48) o ponto (32, 48) é o chão
+  const rasc = [0, 1].map(() => { const c = document.createElement("canvas"); c.width = c.height = 64; return c.getContext("2d"); });
+  function contornado(g, x, y, cor, desenhar) {
+    const [a, b] = rasc; x = Math.round(x) - 32; y = Math.round(y) - 48; a.clearRect(0, 0, 64, 64); desenhar(a, 32, 48);
+    b.globalCompositeOperation = "source-over"; b.clearRect(0, 0, 64, 64); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([i, j]) => b.drawImage(a.canvas, i, j));
+    b.globalCompositeOperation = "source-in"; b.fillStyle = css(cor); b.fillRect(0, 0, 64, 64); g.drawImage(b.canvas, x, y); g.drawImage(a.canvas, x, y);
+  }
+  const AG = { rioF: ok(.3, .055, 222), rio: ok(.38, .07, 215), rioL: ok(.52, .085, 208), espuma: ok(.86, .05, 200), casco: ok(.76, .115, 178), cascoS: ok(.57, .095, 190), cascoE: ok(.42, .075, 205), cascoL: ok(.91, .07, 165), barriga: ok(.9, .06, 88), barrigaS: ok(.76, .08, 72), pinta: ok(.8, .15, 55) };
+  const OURO = { ...AG, casco: ok(.83, .14, 88), cascoS: ok(.68, .13, 72), cascoE: ok(.52, .11, 60), cascoL: ok(.96, .06, 95), pinta: ok(.98, .03, 95) };
+  // aronguejo: corre de lado. o = { t, passo, dir: -1|1, humor: ""|"ri"|"dor", vida: 0..3, ouro, P }
+  function aronguejo(g, x, y, o) {
+    const { P } = o, A = o.ouro ? OURO : AG, d = o.dir < 0 ? -1 : 1, dor = o.humor === "dor", ri = o.humor === "ri", E = P.escuro, pisca = dor && Math.sin(o.t * 40) > 0;
+    const C = pisca ? A.cascoL : A.casco, sobe = Math.abs(Math.sin(o.passo * 1.3)) > .6 ? 1 : 0;
+    contornado(g, x, y, E, (g, cx, cy) => {
+      const topo = cy - 15 - sobe;
+      for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {      // três patas de cada lado, em passos alternados
+        const fz = o.passo * 1.3 + i * 2.1 + (s > 0 ? 3.14 : 0), px = cx + s * (9 + i * 3) + Math.cos(fz) * 2, py = cy - 1 - Math.max(0, Math.sin(fz)) * 3, jx = cx + s * (8 + i * 3), jy = topo + 9 - i;
+        linha(g, cx + s * 6, topo + 9, jx, jy, 2, A.cascoE); linha(g, jx, jy, px, py, 2, i % 2 ? A.cascoE : A.cascoS); R(g, px - 1, py, 2, 1, A.barrigaS);
+      }
+      for (const s of [-1, 1]) {      // garras: abrem e fecham; para cima quando ele ri
+        const sobeG = ri ? 8 + Math.round(Math.sin(o.t * 16 + s) * 2) : dor ? 5 : Math.round(Math.sin(o.t * 3 + s) * 1), gx = cx + s * 15, gy = topo + 6 - sobeG, ab = Math.sin(o.t * (ri ? 18 : 5) + s) > 0 ? 1 : 0;
+        linha(g, cx + s * 9, topo + 7, gx, gy + 2, 2, A.cascoS); R(g, gx - 2, gy, 5, 3, C); R(g, gx - 2, gy - 2 - ab, 2, 3, C); R(g, gx + 1, gy - 2 - ab, 2, 3, A.cascoS); R(g, gx - 2, gy + 2, 5, 1, A.cascoS);
+      }
+      [11, 15, 19, 21, 23, 23, 23, 21].forEach((w, j) => { const e = cx - (w >> 1); R(g, e, topo + j, w, 1, C); R(g, e + w - 4, topo + j, 4, 1, A.cascoS); if (j > 5) R(g, e, topo + j, w, 1, A.cascoS); });
+      [19, 17, 13].forEach((w, j) => { const e = cx - (w >> 1); R(g, e, topo + 8 + j, w, 1, j < 2 ? A.barriga : A.barrigaS); R(g, e + w - 3, topo + 8 + j, 3, 1, A.barrigaS); });
+      R(g, cx - 6, topo + 1, 4, 1, A.cascoL); R(g, cx - 8, topo + 2, 2, 2, A.cascoL); [[-4, 3], [1, 2], [6, 4], [-8, 5]].forEach(([i, j]) => R(g, cx + i, topo + j, 2, 2, A.pinta));
+      for (const s of [-1, 1]) {      // olhos em hastes
+        const ox = cx + s * 5 + d, oy = topo - 6 + (dor ? 1 : 0) + (Math.sin(o.t * 4 + s) > .7 ? 1 : 0); R(g, ox - (s > 0 ? 1 : 0), oy + 3, 2, topo - oy - 1, A.cascoS); R(g, ox - 2, oy - 1, 5, 5, dor || ri ? C : P.osso);
+        if (dor) [[-1, 0], [1, 0], [0, 1], [-1, 2], [1, 2]].forEach(([i, j]) => R(g, ox + i, oy + j, 1, 1, E));
+        else if (ri) { R(g, ox - 1, oy + 1, 1, 1, E); R(g, ox, oy, 1, 1, E); R(g, ox + 1, oy + 1, 1, 1, E); }
+        else R(g, ox + (d > 0 ? 0 : -1), oy, 2, 3, E);
+      }
+      if (ri) { R(g, cx - 3 + d, topo + 6, 7, 2, E); R(g, cx - 1 + d, topo + 8, 3, 1, E); } else if (dor) R(g, cx - 1 + d, topo + 6, 3, 3, E); else { R(g, cx - 2 + d, topo + 7, 5, 1, E); R(g, cx - 3 + d, topo + 6, 1, 1, E); R(g, cx + 3 + d, topo + 6, 1, 1, E); }
+    });
+    const vy = Math.round(y) - 31, vx = Math.round(x); if (o.vida !== undefined && !o.ouro) if (o.vida !== undefined && !o.ouro) for (let i = 0; i < 3; i++) { R(g, vx - 9 + i * 6, vy, 6, 4, E); R(g, vx - 8 + i * 6, vy + 1, 4, 2, i < o.vida ? P.magia : P.pedra[3]); }
+  }
+  // mini Karthus: o lich da lua em miniatura, flutuando rente ao chão. o = { t, voz, conjura: 0..1, dir: -1|1, humor: ""|"ri"|"triste", P }
+  function miniKarthus(g, x, y, o) {
+    const { t, P } = o, d = o.dir < 0 ? -1 : 1, cj = o.conjura || 0, ri = o.humor === "ri", E = P.escuro;
+    y = Math.round(y - 3 + Math.sin(t * 2.6) * 1.3 - (ri ? Math.abs(Math.sin(t * 9)) * 3 : 0)); x = Math.round(x);
+    const mao = Math.round(cj * 8), cy = y - 27 - Math.round(cj * 3);
+    brilho(g, x + d * 12, cy, 7 + cj * 7 + Math.sin(t * 4), P.magia, .5); if (cj > .05) brilho(g, x - d * 12, y - 12 - mao, 9 * cj, P.magia, .7);
+    contornado(g, x, y, E, (g, cx, cy0) => {
+      const q = cy0 - y, by = cy0;      // q leva as alturas da tela para o rascunho
+      for (let i = -9; i <= 9; i++) {      // manto, com a barra rasgada balançando
+        const a = Math.abs(i), ini = by - 15 + (a < 5 ? 0 : (a - 4) * 2), fim = by - (((i * 37 + 400) % 5) > 2 ? 3 : 0) + Math.round(Math.sin(t * 6 + i * .8) * 1.1); if (fim <= ini) continue;
+        R(g, cx + i, ini, 1, fim - ini, [P.mantoL, P.manto, P.mantoS][((i + 30 + Math.round(Math.sin(t * 2))) >> 1) % 3]); if (a > 6) R(g, cx + i, ini, 1, 1, P.borda);
+      }
+      R(g, cx - 3, by - 13, 6, 10, P.mantoS); R(g, cx - 3, by - 13, 1, 10, P.ouroS); R(g, cx + 2, by - 13, 1, 10, P.ouroS); R(g, cx - 5, by - 8, 10, 2, P.ouro); R(g, cx - 1, by - 9, 2, 3, P.magia);
+      linha(g, cx + d * 5, by - 12, cx + d * 11, by - 11 - cj * 3, 3, P.manto); linha(g, cx - d * 5, by - 12, cx - d * 11, by - 9 - mao, 3, P.manto);
+      R(g, cx + d * 12 - 1, cy + q + 3, 2, 26, P.ouroS); R(g, cx + d * 12 - 1, cy + q + 3, 1, 26, P.ouro); R(g, cx + d * 12 - 3, cy + q + 3, 6, 1, P.ouro);      // cajado
+      for (let k = -4; k <= 3; k++) { const w = Math.round((4 - Math.abs(k)) * .7); R(g, cx + d * 12 - w, cy + q + k, w * 2 + 1, 1, k < -1 || cj > .5 ? P.magiaC : P.magia); }
+      R(g, cx + d * 12 - 2, by - 13 - Math.round(cj * 3), 4, 3, P.osso); R(g, cx - d * 12 - 1, by - 11 - mao, 3, 3, P.osso); if (cj > .05) R(g, cx - d * 12 - 1, by - 15 - mao, 3, 3, P.magiaC);
+      const hy = by - 28;      // cabeça grande: capuz, crânio e coroa
+      [8, 12, 14, 16, 16, 16, 16, 16, 16, 16, 14, 14, 12, 10].forEach((w, k) => { R(g, cx - w / 2, hy + k, w, 1, P.mantoS); R(g, cx - w / 2, hy + k, 1, 1, P.borda); R(g, cx + w / 2 - 1, hy + k, 1, 1, P.borda); });
+      const fx = cx + d; R(g, fx - 5, hy + 3, 10, 6, P.osso); R(g, fx + 3, hy + 3, 2, 6, P.ossoS); R(g, fx - 4, hy + 9, 8, 1, P.ossoS);
+      const ol = cj > .1 || (o.voz || 0) > .12 ? P.magiaC : P.magia;
+      for (const s of [-4, 1]) { R(g, fx + s, hy + 4, 3, 3, E); if (ri) { R(g, fx + s, hy + 5, 1, 1, ol); R(g, fx + s + 1, hy + 4, 1, 1, ol); R(g, fx + s + 2, hy + 5, 1, 1, ol); } else R(g, fx + s + (d > 0 ? 1 : 0), hy + (o.humor === "triste" ? 6 : 5), 2, o.humor === "triste" ? 1 : 2, ol); }
+      R(g, fx, hy + 7, 1, 1, E);
+      const b = ri ? (Math.sin(t * 22) > 0 ? 2 : 1) : Math.round(Math.min(1, (o.voz || 0) * 1.4) * 2); R(g, fx - 3, hy + 10, 6, b, E); R(g, fx - 3, hy + 10 + b, 6, 2, P.osso); [-2, 0, 2].forEach(i => R(g, fx + i, hy + 10 + b, 1, 1, E));
+      R(g, cx - 7, hy, 14, 2, P.ouro); R(g, cx - 7, hy + 2, 14, 1, P.ouroS); R(g, cx - 1, hy, 2, 2, P.magia); [[-7, 3], [-4, 4], [-1, 6], [2, 4], [5, 3]].forEach(([i, h]) => R(g, cx + i, hy - h, 2, h, P.ouro));
+      if (o.humor === "triste") { const g1 = (t * 1.4) % 1; R(g, cx - d * 9, hy + 1 + Math.round(g1 * 5), 2, 3, [150, 205, 255]); }
+    });
+  }
+
+  // lápide com moldura para o retrato (22x22 em ox+5, oy+7); forma: 0 arco · 1 reta · 2 bico. Imagem de (w+2)x(h+5), com 4 linhas livres em cima para a neve
+  function pedra(P, w, h, forma, semente, neve) {
+    const t = document.createElement("canvas"); t.width = w + 2; t.height = h + 5; const c = t.getContext("2d"), r = sorteio(semente), [l, m, s, e, k] = P.pedra, ox = 1, oy = 4;
+    const recuo = j => forma === 0 ? Math.round(w / 2 - Math.sqrt(Math.max(0, (w / 2) ** 2 - Math.max(0, w / 2 - j - 1) ** 2)) * 1) : forma === 1 ? (j < 3 ? 3 - j : 0) : Math.max(0, Math.round((9 - j) * 1.25));
+    for (let j = 0; j < h; j++) { const q = recuo(j); R(c, ox + q - 1, oy + j, w - q * 2 + 2, 1, k); }
+    R(c, ox + recuo(0), oy - 1, w - recuo(0) * 2, 1, k);
+    for (let j = 0; j < h; j++) { const q = recuo(j), L = w - q * 2; R(c, ox + q, oy + j, L, 1, s); R(c, ox + q, oy + j, 2, 1, m); R(c, ox + q + L - 2, oy + j, 2, 1, e); if (j === 0) R(c, ox + q, oy, L, 1, l); }
+    for (let i = 0; i < w * h / 26; i++) R(c, ox + 2 + r() * (w - 5), oy + 6 + r() * (h - 8), 1 + (r() < .3 ? 1 : 0), 1, r() < .5 ? e : m);
+    let x = ox + 3 + r() * (w - 8), y = oy + h - 15 + r() * 4; for (let i = 0; i < 9; i++) { R(c, x, y, 1, 1, k); x += r() < .5 ? -1 : 1; y += 1; }
+    R(c, ox + (w - 24) / 2, oy + 6, 24, 24, k); R(c, ox + (w - 24) / 2 + 1, oy + 30, 22, 1, m);      // moldura do retrato (22x22 lá dentro)
+    if (neve) for (let i = 0; i < w; i++) { let j = 0; while (j < 14 && (i < recuo(j) || i >= w - recuo(j))) j++; const g = 2 + ((i * 7 + semente * 3) % 5 < 2 ? 1 : 0); R(c, ox + i, oy + j - 2, 1, g, P.neve); R(c, ox + i, oy + j - 2 + g, 1, 1, (i * 5 + semente) % 3 ? P.neveS : s); }
+    return t;
+  }
+
+  window.Pixel = { ok, deHex, css, entreH, paleta, sorteio, digest, bayer, R, linha, brilho, visual, alma, lich, aronguejo, miniKarthus, contornado, pedra, AG };
+})();
+
+/* Os campeões do Treino de Q, em pixel art desenhada por código. (x, y) = chão, no centro.
+   o = { t, passo, te, dir: -1|1, est: "espreita"|"carga"|"some"|"golpe"|"rola"|"mira"|"sai", humor: ""|"dor" } */
+(function () {
+  const { ok, R, linha, contornado, brilho } = Pixel, E = [14, 8, 12], seno = Math.sin;
+  const H = { ferro: ok(.43, .035, 230), ferroL: ok(.62, .04, 222), ferroS: ok(.31, .035, 238), alma: ok(.9, .12, 178), almaM: ok(.74, .13, 185), almaS: ok(.5, .1, 195), aco: ok(.88, .02, 210), cabo: ok(.5, .06, 60) };
+  const Z = { aco: ok(.78, .015, 250), acoS: ok(.58, .02, 255), acoE: ok(.4, .025, 262), pano: ok(.33, .03, 268), verm: ok(.6, .21, 25), vermL: ok(.85, .13, 32) };
+  const V = { pele: ok(.85, .06, 58), peleS: ok(.72, .08, 48), cabelo: ok(.3, .06, 320), cabeloL: ok(.46, .09, 335), roupa: ok(.4, .08, 290), roupaL: ok(.56, .1, 295), capa: ok(.55, .18, 20), capaS: ok(.4, .14, 18), oculos: ok(.68, .23, 25), prata: ok(.88, .02, 260), bota: ok(.28, .04, 290) };
+
+  function pernas(g, cx, by, passo, larg, cor, corS, pe) {
+    for (const s of [-1, 1]) { const f = passo * 1.4 + (s > 0 ? 3.14 : 0), a = seno(f) * larg, l = Math.max(0, Math.cos(f)) * 2, c = s > 0 ? cor : corS; linha(g, cx + s * 2, by - 9, cx + s * 2 + a * .4, by - 5, 3, c); linha(g, cx + s * 2 + a * .4, by - 5, cx + s * 2 + a, by - 2 - l, 2, c); R(g, cx + s * 2 + a - 1, by - 2 - l, 4, 2, pe); }
+  }
+
+  function hecarim(g, x, y, o) {
+    const d = o.dir < 0 ? -1 : 1, corre = o.est === "carga", bate = o.est === "golpe", f = o.passo * 1.1, pulo = corre ? Math.abs(seno(f)) * 2 : 0;
+    if (corre) { brilho(g, x - d * 10, y - 14, 19, H.almaM, .4); for (let k = 0; k < 5; k++) R(g, x - d * (22 + k * 5) - 3, y - 6 - k * 4 % 13, 7 - k, 1, k % 2 ? H.almaS : H.almaM); }
+    contornado(g, x, y - pulo, E, (g, cx, by) => {
+      for (let k = 0; k < 9; k++) R(g, cx - d * (12 + k) - 1, by - 19 + seno(o.t * 9 + k * .8) * (1 + k * .25) + (corre ? 0 : k * .9), 2, Math.max(2, 6 - (k >> 1)), k < 3 ? H.alma : k < 6 ? H.almaM : H.almaS);      // rabo de chama
+      [[-10, 0], [-6, 2.2], [5, 3.6], [8, 1.2]].forEach(([q, fz], i) => {      // quatro patas a galope; as da frente sobem no golpe
+        const sobe = i > 1 && bate, a = sobe ? 6 : seno(f + fz) * (corre ? 7 : 3), l = sobe ? 9 : Math.max(0, Math.cos(f + fz)) * (corre ? 4 : 2), c = i % 2 ? H.ferro : H.ferroS, mx = cx + d * (q + a * .35 + (sobe ? 3 : 0)), my = by - 6 - (sobe ? 6 : 0);
+        linha(g, cx + d * q, by - 11, mx, my, 3, c); linha(g, mx, my, cx + d * (q + a), by - 2 - l, 2, c); R(g, cx + d * (q + a) - 1, by - 2 - l, 3, 2, H.alma);
+      });
+      [16, 20, 23, 24, 24, 24, 23, 20, 15].forEach((w, j) => R(g, cx - d * 2 - w / 2, by - 19 + j, w, 1, j < 2 ? H.ferroL : j > 6 ? H.ferroS : H.ferro));
+      for (let k = 0; k < 4; k++) { R(g, cx - d * (9 - k * 4) - 1, by - 16, 2, 6, H.almaS); R(g, cx - d * (9 - k * 4) - 1, by - 14, 2, 3, H.alma); }
+      if (bate) R(g, cx + d * 7 - 5, by - 22, 10, 4, H.ferroS);
+      const lean = corre ? d * 3 : 0, tx = cx + d * 7, top = by - 30 - (bate ? 2 : 0);
+      [7, 9, 10, 10, 9, 9, 8, 8, 8, 9, 10, 10].forEach((w, j) => R(g, tx + lean * (1 - j / 11) - w / 2, top + j, w, 1, j % 4 === 3 ? H.ferroS : H.ferro)); R(g, tx + lean * .6 - 1, top + 4, 3, 4, H.alma); R(g, tx + lean * .6, top + 5, 1, 2, H.aco);
+      const hx = tx + lean + d, hy = top - 8; for (let k = 0; k < 7; k++) R(g, hx - d * (3 + k) - 1, hy - 1 + k + seno(o.t * 10 + k), 2, 5 - (k >> 1), k < 3 ? H.alma : H.almaM);      // crina
+      for (const s of [-1, 1]) { R(g, tx + lean + s * 6 - 2, top - 1, 5, 4, H.ferroL); R(g, tx + lean + s * 6 - 2, top + 2, 5, 1, H.ferroS); R(g, tx + lean + s * 7 - 1, top - 4, 2, 3, H.aco); }
+      R(g, hx - 4, hy, 8, 8, H.ferro); R(g, hx - 4, hy, 8, 2, H.ferroL); R(g, hx - 3, hy + 6, 6, 2, H.ferroS); R(g, hx - 2 + (d > 0 ? 1 : -1), hy + 3, 5, 2, o.humor === "dor" ? E : H.alma);
+      linha(g, hx - 4, hy + 1, hx - 7, hy - 3, 2, H.aco); linha(g, hx + 3, hy + 1, hx + 6, hy - 3, 2, H.aco);
+      const [ax, ay, ex, ey] = corre ? [-11, 8, 13, 6] : bate ? [-7, 5, 11, -9] : [-5, 11, 13, -5];      // alabarda: apontada na carga, erguida no golpe
+      linha(g, tx + d * ax, top + ay, tx + d * ex, top + ey, 2, H.cabo); R(g, tx + d * (ex - 4) - 1, top + ey + (corre ? 0 : 3), 3, 3, H.ferroL);
+      const lx = tx + d * ex, ly = top + ey; for (let k = -5; k <= 5; k++) { const w = 5 - Math.abs(k) * .7; R(g, d > 0 ? lx : lx - w, ly + k, Math.max(1, Math.round(w)), 1, k < -2 ? H.alma : H.aco); }
+    });
+  }
+
+  function zed(g, x, y, o) {
+    const d = o.dir < 0 ? -1 : 1, bate = o.est === "golpe";
+    contornado(g, x, y, E, (g, cx, by) => {
+      for (const s of [0, 1]) for (let k = 0; k < 9; k++) R(g, cx - d * (4 + k) - 1, by - 19 + s * 4 + seno(o.t * 8 + k * .7 + s) * 1.6 + (k >> 2), 2, 2, k < 6 ? Z.verm : Z.vermL);      // faixas
+      linha(g, cx - d * 4, by - 15, cx - d * 8, by - 10, 3, Z.pano); linha(g, cx - d * 8, by - 9, cx - d * 14, by - 5, 1, Z.aco); linha(g, cx - d * 7, by - 8, cx - d * 12, by - 3, 1, Z.aco);
+      pernas(g, cx, by, o.passo, 4, Z.pano, Z.acoE, Z.acoS);
+      [10, 11, 10, 9, 8, 8, 8, 9, 9].forEach((w, j) => R(g, cx - w / 2, by - 17 + j, w, 1, Z.pano)); R(g, cx - 4, by - 17, 8, 4, Z.acoS); R(g, cx - 4, by - 17, 8, 1, Z.aco); R(g, cx - 1, by - 16, 2, 4, Z.verm); R(g, cx - 4, by - 9, 9, 1, Z.verm);
+      for (const s of [-1, 1]) { R(g, cx + s * 6 - 2, by - 19, 4, 3, Z.aco); R(g, cx + s * 7 - 1, by - 21, 2, 2, Z.acoS); }
+      const ay = by - 13 - (bate ? 8 + Math.round(seno(o.t * 24)) : 0); linha(g, cx + d * 5, by - 15, cx + d * 9, ay, 3, Z.pano); R(g, cx + d * 9 - 1, ay - 1, 4, 4, Z.acoS); linha(g, cx + d * 10, ay - 1, cx + d * 18, ay - 5, 1, Z.aco); linha(g, cx + d * 10, ay, cx + d * 19, ay - 3, 1, Z.aco); linha(g, cx + d * 10, ay + 2, cx + d * 18, ay + 1, 1, Z.aco);
+      const hy = by - 28; R(g, cx - 4, hy, 9, 10, Z.aco); R(g, cx - 5, hy + 2, 11, 5, Z.aco); R(g, cx - 4, hy + 7, 9, 3, Z.acoS); R(g, cx - 3, hy - 2, 7, 2, Z.acoS); R(g, cx - 1, hy - 3, 3, 1, Z.acoE);
+      const fx = cx + d; if (o.humor === "dor") { R(g, fx - 3, hy + 4, 3, 1, E); R(g, fx + 1, hy + 4, 3, 1, E); } else { R(g, fx - 3, hy + 3, 3, 3, E); R(g, fx + 1, hy + 3, 3, 3, E); R(g, fx - 3, hy + 4, 3, 1, Z.vermL); R(g, fx + 1, hy + 4, 3, 1, Z.vermL); } R(g, fx, hy + 1, 1, 8, Z.acoE); R(g, fx - 2, hy + 7, 1, 3, Z.acoE); R(g, fx + 2, hy + 7, 1, 3, Z.acoE);
+    });
+  }
+
+  function vayne(g, x, y, o) {
+    const d = o.dir < 0 ? -1 : 1, mira = o.est === "mira";
+    if (o.est === "rola") return contornado(g, x, y, E, (g, cx, by) => {      // rolamento: uma bola de capa e cabelo girando
+      for (let j = -8; j <= 8; j++) { const w = Math.round(Math.sqrt(72 - j * j)); R(g, cx - w, by - 9 + j, w * 2, 1, V.roupa); }
+      for (let k = 0; k < 9; k++) { const a = o.te * 24 * d + k * .28; R(g, cx + Math.cos(a) * 6 - 1, by - 9 + seno(a) * 6 - 1, 4, 4, V.capa); R(g, cx - Math.cos(a) * 6 - 1, by - 9 - seno(a) * 6 - 1, 4, 4, V.cabelo); } R(g, cx - 2, by - 11, 4, 4, V.roupaL);
+    });
+    contornado(g, x, y, E, (g, cx, by) => {
+      for (let j = 0; j < 15; j++) R(g, cx - d * (2 + j * .5) - 3 + seno(o.t * 5 + j * .4) * (j / 8), by - 18 + j, 6 + (j >> 2), 1, j % 5 > 2 ? V.capaS : V.capa);
+      linha(g, cx - d * 9, by - 26, cx - d * 1, by - 12, 2, V.bota); linha(g, cx - d * 13, by - 21, cx - d * 5, by - 27, 2, V.prata);      // besta grande nas costas
+      pernas(g, cx, by, o.passo, 4, V.bota, V.roupa, V.bota); R(g, cx - 3, by - 7, 2, 1, V.prata); R(g, cx + 2, by - 7, 2, 1, V.prata);
+      [8, 8, 7, 6, 6, 7, 8, 9, 9].forEach((w, j) => R(g, cx - w / 2, by - 17 + j, w, 1, V.roupa)); R(g, cx - 2, by - 17, 4, 2, V.pele); R(g, cx - 1, by - 14, 2, 5, V.roupaL); R(g, cx - 4, by - 10, 8, 1, V.prata);
+      for (let k = 0; k < 11; k++) R(g, cx - d * (4 + k * .7) - 1 + seno(o.t * 5 + k * .5) * (k / 7), by - 27 + k * 1.5, 3, 2, k % 4 === 1 ? V.cabeloL : V.cabelo);      // rabo de cavalo
+      const hy = by - 27; R(g, cx - 4, hy, 8, 9, V.pele); R(g, cx - 3, hy + 9, 6, 1, V.peleS); R(g, cx - 5, hy - 2, 10, 4, V.cabelo); R(g, cx - 3, hy - 3, 6, 1, V.cabelo); R(g, cx - (d > 0 ? 5 : -3), hy, 2, 8, V.cabelo); R(g, cx - 2, hy - 1, 4, 1, V.cabeloL);
+      const fx = cx + d; if (o.humor === "dor") { R(g, fx - 3, hy + 4, 3, 1, E); R(g, fx + 1, hy + 4, 3, 1, E); } else { R(g, fx - 3, hy + 3, 3, 3, V.oculos); R(g, fx + 1, hy + 3, 3, 3, V.oculos); R(g, fx, hy + 3, 1, 1, E); R(g, fx - 3, hy + 3, 1, 1, V.prata); R(g, fx + 1, hy + 3, 1, 1, V.prata); } R(g, fx - 1, hy + 7, 2, 1, V.capaS);
+      const ay = by - 15; linha(g, cx + d * 3, by - 14, cx + d * 9, ay, 3, V.roupaL); R(g, cx + d * 9 - 1, ay - 1, 3, 3, V.pele); linha(g, cx + d * 12, ay - 6, cx + d * 12, ay + 6, 2, V.prata); R(g, cx + d * 10 - 1, ay - 6, 3, 1, V.prata); R(g, cx + d * 10 - 1, ay + 6, 3, 1, V.prata); linha(g, cx + d * 8, ay, cx + d * 16, ay, 1, mira ? V.oculos : V.prata);
+    });
+    if (mira) brilho(g, x + d * 16, y - 15, 3 + (o.te || 0) * 5, V.oculos, .6);
+  }
+
+  window.Campeoes = { hecarim, zed, vayne };
+})();
+
+</script>
+<script>
+{
+  const X = Pixel, { R, css, bayer, linha, brilho, sorteio } = X, P = X.paleta({ faixa: "#270e10", viva: "#d3233a" }), G = X.AG;
+  const $ = id => document.getElementById(id), cv = $("c"), g = cv.getContext("2d"), CALMO = matchMedia("(prefers-reduced-motion: reduce)").matches, TOQUE = matchMedia("(pointer: coarse)").matches;
+
+  // ---------- medidas: U = pixels do desenho por unidade do LoL; o chão é visto inclinado (K) ----------
+  // no computador o campo fica no tamanho da tela do LoL: a câmera de lá mostra perto de 1638 unidades de altura (estimativa, não há número oficial)
+  let U = 1 / 6.5, K = .62, RAIO = 160 * U, REAL = false; const SOLTA = .25, ESPERA = .64, RECARGA = 1, PRECISA_R = 8;
+  const NIVEIS = {
+    facil: { nome: "Fácil", nota: "ritmo do aronguejo", v: 255, troca: [1.5, 2.8], foge: 0, bota: 0, folga: 1.35, fogeC: 0, rylai: true, notaC: "sem bota, Q atrasa" },
+    normal: { nome: "Normal", nota: "campeão sem bota", v: 335, troca: [.85, 1.8], foge: 0, bota: 45, folga: 1, fogeC: .15, rylai: false, notaC: "com bota" },
+    dificil: { nome: "Difícil", nota: "com bota, e desvia", v: 380, troca: [.8, 1.7], foge: .25, bota: 45, folga: .82, fogeC: .4, rylai: false, notaC: "desviam, em dupla" },
+  };
+  // velocidades e tempos da wiki do LoL: a investida do Hecarim dá de 25% a 65%, o Zed some por 0,95 s e surge 125 unidades depois do alvo, a Vayne rola 300 e atira a 550
+  const OPONENTES = {
+    aronguejo: { nome: "Aronguejo", quem: "o aronguejo", ensina: "O Q demora quase 1 segundo para estourar. Mire onde ele <b>vai estar</b>, não onde ele está." },
+    hecarim: { nome: "Hecarim", quem: "o Hecarim", v: 345, vida: 4, alto: 48, longe: 142, espera: [1.2, 2.4], ensina: "Ele dá a volta e vem para cima, cada vez mais rápido. Espere ele chegar na metade do caminho e solte o Q <b>no seu pé</b>." },
+    zed: { nome: "Zed", quem: "o Zed", v: 345, vida: 3, alto: 35, longe: 95, espera: [1.3, 2.4], ensina: "Ele some e aparece nas suas costas. Assim que ele sumir, solte o Q <b>atrás de você</b>, do lado oposto ao dele." },
+    vayne: { nome: "Vayne", quem: "a Vayne", v: 330, vida: 3, alto: 34, longe: 76, espera: [.8, 1.6], ensina: "Ela rola e para para atirar. Solte o Q <b>onde o rolamento termina</b>. A terceira flecha machuca." },
+    todos: { nome: "Todos", quem: "todos", ensina: "Vem um de cada vez, sem avisar quem é o próximo. Cada um pede um Q diferente." },
+  };
+  const ABAS = { q: "Q", kite: "Kite" };
+  const ENSINA_KITE = "Ele cola em você. Ande com o botão direito, solte o Q <b>no caminho entre vocês</b> e já volte a andar. O <b>W</b> ergue a parede que deixa ele lento.";
+  let quem = "aronguejo", aba = "q"; const luta = () => quem !== "aronguejo";      // contra campeões, o Karthus anda e tem vida
+  let W, H, S, HZ, campo, cena, nuvens = [], velas = [];
+  const sala = (a, b) => a + Math.random() * (b - a), prende = (v, a, b) => Math.max(a, Math.min(b, v)), tY = z => campo.y0 + z * K;
+
+  // ---------- cenário ----------
+  function montar() {
+    REAL = !TOQUE && innerWidth >= 960; const tela = Math.max(innerHeight, screen.height || 0); S = REAL ? Math.max(2, Math.round(tela / 270)) : Math.max(2, Math.floor(Math.min(innerWidth / 300, innerHeight / 170))); U = REAL ? tela / 1638 / S : 1 / 6.5; K = REAL ? .83 : .62; RAIO = 160 * U; W = Math.ceil(innerWidth / S); H = Math.ceil(innerHeight / S); cv.width = W; cv.height = H; cv.style.width = W * S + "px"; cv.style.height = H * S + "px";
+    HZ = Math.max(46, Math.round(H * (REAL ? .2 : .28))); const pe = innerHeight <= 480 ? 12 : Math.round((prende(innerWidth * .054, 68, 104) + 16) / S) + 3;      // o campo termina acima dos botões
+    campo = { x0: 18, x1: W - 18, y0: HZ + 22, zf: (H - pe - HZ - 22) / K };
+    cena = document.createElement("canvas"); cena.width = W; cena.height = H; const c = cena.getContext("2d"), r = sorteio(12), lx = Math.round(W * .74), ly = Math.round(HZ * .56), lr = Math.min(34, Math.round(HZ * .46));
+    for (let y = 0; y < HZ; y++) for (let x = 0; x < W; x++) { const d = Math.hypot(x - lx, y - ly), t = Math.min(6.99, (y / HZ) ** 1.4 * 4 + 3 * Math.max(0, 1 - d / 130) ** 2), i = Math.floor(t); R(c, x, y, 1, 1, P.ceu[Math.min(7, i + (t - i > bayer(x, y) ? 1 : 0))]); }
+    for (let k = 0; k < W * .3; k++) R(c, r() * W, r() * HZ * .8, 1, 1, css(P.lua, .3 + r() * .7));
+    for (let j = -lr; j <= lr; j++) for (let i = -lr; i <= lr; i++) if (Math.hypot(i, j) < lr - .4) { const s = (i * .55 + j * .62) / lr + (bayer(i + 64, j + 64) - .5) * .28; R(c, lx + i, ly + j, 1, 1, s > .52 ? P.luaE : s > .12 ? P.luaS : P.lua); }
+    [[-.4, -.2, .2], [.25, -.45, .13], [.1, .3, .16], [-.35, .4, .1]].forEach(([i, j, q]) => { const rr = q * lr; for (let y = -rr; y <= rr; y++) { const w = Math.sqrt(rr * rr - y * y); R(c, lx + i * lr - w, ly + j * lr + y, Math.round(w * 2), 1, P.luaE); } });
+    for (let x = 0; x < W; x++) { const y = HZ - 9 - Math.round(Math.sin(x * .021) * 5 + Math.sin(x * .057 + 1) * 3); R(c, x, y, 1, HZ - y, P.longe); }
+    const torre = (x, w, h, p) => { R(c, x, HZ - h, w, h, P.perto); for (let k = 0; k < p; k++) { const m = Math.max(1, Math.round(w * (1 - k / p))); R(c, x + (w - m) / 2, HZ - h - k, m, 1, P.perto); } R(c, x + w / 2 - .5, HZ - h - p - 4, 1, 5, P.perto); R(c, x + w / 2 - 1.5, HZ - h - p - 3, 3, 1, P.perto); };
+    const ig = Math.round(W * .3); torre(ig, 13, 18, 16); torre(ig + 38, 11, 13, 12); R(c, ig + 8, HZ - 15, 34, 15, P.perto); for (let k = 0; k < 11; k++) R(c, ig + 11 + k, HZ - 15 - k, 28 - k * 2, 1, P.perto); [[ig + 5, 14, 3, 5], [ig + 20, 10, 3, 5], [ig + 28, 10, 3, 5], [ig + 42, 9, 3, 4]].forEach(([x, y, w, h]) => R(c, x, HZ - y, w, h, P.fogoM));
+    const arvore = (x, y, tam, s) => { const q = sorteio(s); (function galho(x, y, a, l, e, n) { const x1 = x + Math.cos(a) * l, y1 = y + Math.sin(a) * l; linha(c, x, y, x1, y1, Math.max(1, Math.round(e)), P.perto); if (n) for (let k = 0; k < 2 + (q() < .4); k++) galho(x1, y1, a + (q() - .5) * 1.5, l * (.6 + q() * .2), e * .65, n - 1); })(x, y, -1.57, tam, 3.4, 4); };
+    arvore(W * .06, HZ + 4, 15, 5); arvore(W * .95, HZ + 5, 17, 9); if (W > 260) arvore(W * .56, HZ + 2, 11, 23);
+    // chão, rio com o reflexo da lua e capim
+    for (let y = HZ; y < H; y++) for (let x = 0; x < W; x++) { const t = prende((y - HZ) / (H - HZ) * 2.99, 0, 2.99), i = Math.floor(t); R(c, x, y, 1, 1, P.chao[i + (t - i > bayer(x, y) ? 1 : 0)]); }
+    for (let k = 0; k < W * H / 260; k++) R(c, r() * W, HZ + 6 + r() * (H - HZ), 1 + r() * 3, 1, P.chao[r() < .5 ? 0 : 3]);
+    const meio = tY(campo.zf * .5), larg = Math.min(30, campo.zf * K * .24);
+    campo.rio = x => [Math.round(meio - larg + Math.sin(x * .028) * 7 + Math.sin(x * .09) * 2), Math.round(meio + larg + Math.sin(x * .025 + 1.4) * 7 + Math.sin(x * .11) * 2)];
+    for (let x = 0; x < W; x++) { const [a, b] = campo.rio(x); R(c, x, a - 1, 1, b - a + 2, G.espuma); for (let y = a; y < b; y++) { const q = Math.min(y - a, b - 1 - y) / 13, lua = y > a + 2 && y < b - 2 && y % 3 === 0 && Math.abs(x - lx + Math.sin(y * 1.7) * 5) < 5 + 10 * Math.abs(Math.sin(y * .8)); R(c, x, y, 1, 1, lua ? (y % 2 ? P.lua : G.espuma) : q > bayer(x, y) * .9 + .12 ? G.rioF : G.rio); } }
+    for (let k = 0; k < W / 5; k++) { const x = r() * W, [a, b] = campo.rio(Math.round(x)), y = r() < .5 ? a - 2 : b + 3; for (let i = -1; i < 2; i++) R(c, x + i * 2, y - 3 - (i ? 0 : 2), 1, 4 + (i ? 0 : 2), P.grama); }
+    // cerca e lápides na borda de cima; as laterais e o pé da tela emolduram
+    for (let x = 1; x < W; x += 8) { R(c, x, HZ - 8, 2, 13, P.perto); R(c, x, HZ - 10, 1, 2, P.perto); } R(c, 0, HZ - 5, W, 1, P.perto); R(c, 0, HZ + 1, W, 1, P.perto);
+    const lapide = (x, y, w, h) => { R(c, x - 1, y - h - 1, w + 2, h + 1, P.pedra[4]); R(c, x, y - h, w, h, P.pedra[2]); R(c, x, y - h, w, 1, P.pedra[0]); R(c, x, y - h, 1, h, P.pedra[1]); R(c, x + w - 2, y - h + 1, 2, h - 1, P.pedra[3]); R(c, x + w / 2 - 1, y - h + 3, 2, 6, P.pedra[4]); R(c, x + w / 2 - 3, y - h + 5, 6, 1, P.pedra[4]); };
+    velas = []; for (let x = 20; x < W - 20; x += 44 + r() * 26) { const h = 11 + r() * 5 | 0; lapide(Math.round(x), HZ + 14, 11, h); velas.push([Math.round(x) + 16, HZ + 15, 4 + (r() * 4 | 0), r() * 6]); }
+    for (let x = 0; x < W; x++) { const h = 4 + Math.round(Math.abs(Math.sin(x * .31) * 3 + Math.sin(x * .083) * 4)) + (x % 7 ? 0 : 3); R(c, x, H - h, 1, h, P.perto); }
+    nuvens = Array.from({ length: 5 }, (_, i) => ({ x: r() * W, y: 8 + i * HZ * .14, w: 30 + r() * 50, v: 1 + r() * 2 }));
+  }
+
+  // ---------- som, todo sintetizado ----------
+  let ac = null, mudo = false; try { mudo = localStorage.getItem("treino-q.mudo") === "1"; } catch (e) {}
+  function acordarSom() { if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} if (ac && ac.state === "suspended") ac.resume().catch(() => {}); }
+  function nota(f, dur, vol, tipo = "triangle", ate = f, atraso = 0) { if (!ac || mudo || J.modo === "menu") return; const t = ac.currentTime + atraso, o = ac.createOscillator(), v = ac.createGain(); o.type = tipo; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, ate), t + dur); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(vol, t + .008); v.gain.exponentialRampToValueAtTime(.0008, t + dur); o.connect(v).connect(ac.destination); o.start(t); o.stop(t + dur + .02); }
+  let ruidoB = null;
+  function ruido(dur, vol, f0, f1) { if (!ac || mudo || J.modo === "menu") return; if (!ruidoB) { ruidoB = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = ruidoB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain(); s.buffer = ruidoB; f.type = "bandpass"; f.Q.value = .8; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur); v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(.0008, t + dur); s.connect(f).connect(v).connect(ac.destination); s.start(t); s.stop(t + dur); }
+  const SOM = { solta: () => ruido(.22, .16, 500, 1900), estouro: () => { ruido(.3, .3, 900, 120); nota(130, .28, .3, "sine", 42); }, acerto: n => { const e = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22][Math.min(9, n - 1)]; nota(440 * 2 ** (e / 12), .22, .16); nota(880 * 2 ** (e / 12), .16, .07, "sine"); }, morre: () => [0, 4, 7, 12].forEach((e, i) => nota(523 * 2 ** (e / 12), .2, .11, "square", undefined, i * .06)),
+    req: () => [0, 3, 7, 12].forEach(e => { nota(147 * 2 ** (e / 12), 2, .09, "sawtooth"); nota(148.4 * 2 ** (e / 12), 2, .07, "triangle"); }), dano: () => { ruido(.2, .3, 420, 90); nota(170, .26, .16, "square", 55); }, carga: () => { for (let i = 0; i < 7; i++) nota(120, .07, .28, "triangle", 48, i * .13 + (i % 2) * .03); }, some: () => ruido(.4, .16, 1900, 180), rola: () => ruido(.2, .12, 600, 1500), flecha: () => nota(1500, .09, .07, "square", 500), parede: () => { ruido(.5, .2, 250, 1100); nota(196, .5, .12, "sawtooth", 98); },
+    tique: () => nota(1100, .05, .08, "square"), fim: () => [7, 3, 0].forEach((e, i) => nota(294 * 2 ** (e / 12), .5, .13, "triangle", undefined, i * .16)) };
+
+  // ---------- estado ----------
+  let nivel = "normal", recordes = {}; try { recordes = JSON.parse(localStorage.getItem("treino-q.v1") || "{}") || {}; for (const k in NIVEIS) if (recordes[k]) { recordes["aronguejo-" + k] = Math.max(recordes[k], recordes["aronguejo-" + k] || 0); delete recordes[k]; } aba = ABAS[localStorage.getItem("treino-q.aba")] ? localStorage.getItem("treino-q.aba") : aba; quem = OPONENTES[localStorage.getItem("treino-q.quem")] ? localStorage.getItem("treino-q.quem") : quem; nivel = NIVEIS[localStorage.getItem("treino-q.nivel")] ? localStorage.getItem("treino-q.nivel") : "normal"; } catch (e) {}
+  const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  let hist = []; try { hist = JSON.parse(localStorage.getItem("treino.hist") || "[]"); hist = Array.isArray(hist) ? hist.filter(h => h && !String(h.c).startsWith("smite")) : []; } catch (e) {}      // uma linha por partida: { c: o que, m: % de acerto, d: quando }
+  const anotar = (c, m) => { hist.push({ c, m, d: Date.now() }); hist = hist.slice(-500); guardar("treino.hist", JSON.stringify(hist)); }, chaveDe = () => `${aba === "kite" ? "kite-" : ""}${quem}-${nivel}`, mediaDe = l => l.length ? Math.round(l.reduce((a, h) => a + h.m, 0) / l.length) : null;
+  const nomeDe = c => c.startsWith("kite-") ? `kite contra ${OPONENTES[c.split("-")[1]].quem}` : `Q contra ${OPONENTES[c.split("-")[0]].quem}`;
+  const J = {}, mira = { x: 0, z: 0, tem: false };
+  function zerar(modo) {
+    Object.assign(J, { modo, kite: aba === "kite", cw: 0, paredes: [], usouW: 0, vai: null, parado: 0, seguido: 0, tempos: [], pausa: false, t: 0, dur: 60, pontos: 0, seq: 0, melhor: 0, soltos: 0, certos: 0, mortos: 0, erros: { atras: 0, frente: 0, virou: 0, lado: 0, cedo: 0, tarde: 0, longe: 0 }, culpas: {}, golpes: 0, paradas: 0, mortes: 0, setas: [], marca: null, saco: [], nasce: 0, avisou: false, r: 0, req: 0, cd: 0, espera: null, tremor: 0, clarao: 0, bichos: [], qs: [], raios: [], ciscos: [], ouro: luta() && quem !== "todos" ? [] : [17, 41], k: { x: luta() && modo === "menu" && W > 240 ? W * .68 : W * .5, z: campo.zf * (luta() ? .5 : .2), vida: 3, morto: 0, preso: 0, dor: 0, marcas: 0, marcaT: 0, alvo: null, rumo: null, manual: false, dir: 1, conj: 0, humor: "", ate: 0 } });
+    document.querySelectorAll(".grito").forEach(e => e.remove()); mira.x = W / 2; mira.z = campo.zf / 2;
+  }
+  const N = () => NIVEIS[nivel], cisco = (x, y, cor, f = 1) => J.ciscos.length < 400 && J.ciscos.push({ x, y, vx: sala(-26, 26) * f, vy: -sala(12, 58) * f, t: sala(.4, 1.1), cor });
+  function gritar(txt, x, y, classe) { if (J.modo === "menu") return; const e = document.createElement("div"); e.className = "grito " + classe; e.textContent = txt; document.body.appendChild(e); e.style.left = prende(x * S - e.offsetWidth / 2, 8, innerWidth - e.offsetWidth - 8) + "px"; e.style.top = Math.max(8, y * S) + "px"; setTimeout(() => e.remove(), 1100); }
+
+  // ---------- aronguejos ----------
+  const virar = b => { const d = Math.hypot(b.ax - b.x, b.az - b.z) || 1; b.ux = (b.ax - b.x) / d; b.uz = (b.az - b.z) / d; if (Math.abs(b.ux) > .15) b.dir = b.ux > 0 ? 1 : -1; };
+  function rumo(b, foge) {      // escolhe para onde correr; fugindo, sai de lado do Q
+    let m = null;
+    for (let i = 0; i < 14; i++) {
+      const a = foge ? Math.atan2(b.z - foge.z, b.x - foge.x) + sala(-1, 1) : Math.random() * 6.283, d = sala(55, 170), x = b.x + Math.cos(a) * d, z = b.z + Math.sin(a) * d, fora = Math.max(0, campo.x0 - x, x - campo.x1) + Math.max(0, -z, z - campo.zf);
+      if (!m || fora < m.fora) m = { x, z, fora }; if (!fora) break;
+    }
+    b.ax = prende(m.x, campo.x0, campo.x1); b.az = prende(m.z, 0, campo.zf); b.troca = sala(...N().troca); virar(b);
+  }
+  function nascer(ouro) {
+    let tipo = ouro ? "aronguejo" : quem; if (tipo === "todos") { if (!J.saco.length) J.saco = (J.kite ? ["hecarim", "zed"] : ["hecarim", "zed", "vayne", "aronguejo"]).sort(() => Math.random() - .5); tipo = J.saco.pop(); }
+    if (tipo !== "aronguejo") return chegar(tipo);
+    const e = Math.random() < .5, b = { tipo, x: e ? campo.x0 - 26 : campo.x1 + 26, z: campo.zf * sala(.2, .8), v: N().v * U * (ouro ? 1.25 : 1), vida: ouro ? 1 : 3, ouro, passo: 0, dor: 0, dir: e ? 1 : -1, ate: ouro ? 9 : Infinity, idade: 0 };
+    rumo(b); b.ax = W * sala(.35, .65); b.az = campo.zf * sala(.2, .8); b.troca = 9; virar(b); b.entrando = true; J.bichos.push(b);
+  }
+  function andar(b, dt) {
+    if (b.est) return lutar(b, dt);
+    b.idade += dt; b.dor = Math.max(0, b.dor - dt); b.troca -= dt;
+    if (b.entrando && b.x > campo.x0 + 14 && b.x < campo.x1 - 14) { b.entrando = false; b.troca = sala(...N().troca); }
+    if (b.idade > b.ate && !b.saindo) { b.saindo = true; b.ax = b.x > W / 2 ? W + 40 : -40; b.az = b.z; b.ux = Math.sign(b.ax - b.x); b.uz = 0; b.dir = b.ux; }
+    if (!b.saindo && (b.troca <= 0 || Math.hypot(b.ax - b.x, b.az - b.z) < 2.5)) { b.entrando = false; rumo(b); }
+    const v = b.v * (b.dor > 0 ? 1.12 : 1); b.x += b.ux * v * dt; b.z += b.uz * v * dt; b.passo += v * dt * .24;
+    if (Math.random() < dt * 5) { const y = tY(b.z), [a, f] = campo.rio(prende(Math.round(b.x), 0, W - 1)); if (y > a && y < f) J.ciscos.push({ x: b.x, y, vx: -b.ux * 18, vy: -22, t: .35, cor: G.espuma }); }
+  }
+
+  // ---------- campeões: rondam o Karthus e cada um ataca do seu jeito ----------
+  // velocidade em unidades por segundo com os freios do LoL acima de 415 e de 490; parede (W): 60% de lentidão que cai até 30% em 5 s; Rylai: 30% por 1 s
+  const teto = v => v <= 415 ? v : v <= 490 ? v * .8 + 83 : v * .5 + 230, lento = b => Math.max(b.w > 0 ? .3 + .06 * b.w : 0, b.rylai > 0 ? .3 : 0), vel = (b, m = 1) => teto(b.mv * m) * (1 - lento(b)) * U, CALMOS = /espreita|sai|cola/;
+  const ENCOSTA = 11, SOME = .95, galope = te => 1.25 + .4 * Math.min(1, te / 1.6), mudar = (b, est) => { b.est = est; b.te = 0; b.bateu = false; if (est !== "mira") b.aviso = false; };
+  const fumaca = (x, z, cor) => { for (let k = 0; k < 18; k++) cisco(x + sala(-6, 6), tY(z) - sala(2, 26), cor || P.escuro, .7); };
+  function chegar(tipo) {
+    const o = OPONENTES[tipo], e = J.k.x > W * .62 ? true : J.k.x < W * .38 ? false : Math.random() < .5, b = { tipo, x: e ? campo.x0 - 30 : campo.x1 + 30, z: campo.zf * sala(.15, .85), mv: o.v + N().bota, w: 0, rylai: 0, vida: o.vida + (J.kite ? 2 : 0), max: o.vida + (J.kite ? 2 : 0), passo: 0, dor: 0, dir: e ? 1 : -1, idade: 0, entrando: true };
+    J.bichos.push(b); sossegar(b); b.espera += .5;
+  }
+  function rondar(b) {      // próximo ponto: na distância que ele gosta, sem atravessar o Karthus
+    const k = J.k, q = OPONENTES[b.tipo].longe; let m = null;
+    for (let i = 0; i < 12; i++) {
+      const x = sala(campo.x0, campo.x1), z = sala(0, campo.zf), dx = x - b.x, dz = z - b.z, d = Math.hypot(dx, dz) || 1, p = prende(((k.x - b.x) * dx + (k.z - b.z) * dz) / (d * d), 0, 1), perto = Math.hypot(b.x + dx * p - k.x, b.z + dz * p - k.z);
+      const n = Math.abs(Math.hypot(x - k.x, z - k.z) - q) + Math.max(0, 44 - perto) * 3 + (d < 34 ? 60 : 0); if (!m || n < m.n) m = { x, z, n };
+    }
+    b.ax = m.x; b.az = m.z; virar(b);
+  }
+  function sossegar(b) { if (J.kite) { mudar(b, "cola"); b.espera = sala(4.5, 8) * Math.sqrt(N().folga); return rondar(b); } mudar(b, "espreita"); b.espera = sala(...OPONENTES[b.tipo].espera) * Math.sqrt(N().folga); rondar(b); }
+  function recuar(b) { if (b.tipo === "zed" && b.est === "golpe") { fumaca(b.x, b.z); b.x = b.sx; b.z = b.sz; fumaca(b.x, b.z); sossegar(b); } else if (J.kite) mudar(b, "zonzo"); else if (b.tipo === "hecarim") { mudar(b, "sai"); rondar(b); } else sossegar(b); }
+  const costas = b => { const k = J.k, dx = k.x - b.sx, dz = k.z - b.sz, d = Math.hypot(dx, dz) || 1; return { x: prende(k.x + dx / d * 125 * U, campo.x0 - 8, campo.x1 + 8), z: prende(k.z + dz / d * 125 * U, 0, campo.zf) }; };
+  function futuro(b, T) {      // onde ele vai estar daqui a T segundos, se nada mudar
+    const vai = (x, z, a) => { const d = Math.hypot(x - b.x, z - b.z) || 1; a = Math.max(0, Math.min(a, d)); return { x: b.x + (x - b.x) / d * a, z: b.z + (z - b.z) / d * a }; };
+    if (b.est === "carga") { let s = 0; for (let i = 0; i < 12; i++) s += vel(b, galope(b.te + T * i / 12)) * T / 12; return vai(J.k.x, J.k.z, Math.min(s, Math.hypot(J.k.x - b.x, J.k.z - b.z) - ENCOSTA)); }
+    if (b.est === "some") return costas(b); if (b.est === "golpe" || b.est === "mira") return { x: b.x, z: b.z }; if (b.est === "rola") return { x: b.ax, z: b.az };
+    if (b.est === "bote" || b.est === "zonzo") return { x: b.x, z: b.z };
+    if (b.est === "cola") {      // ele segue o Karthus: anda os dois juntos até o Q estourar
+      const k = J.k, q = k.rumo ? { x: k.x + k.rumo.x * 999, z: k.z + k.rumo.z * 999 } : k.alvo, kv = (335 + N().bota) * U, n = 16, p = T / n; let x = b.x, z = b.z, kx = k.x, kz = k.z;
+      for (let i = 0; i < n; i++) { if (q && i * p >= SOLTA && k.morto <= 0) { const dx = q.x - kx, dz = q.z - kz, d = Math.hypot(dx, dz) || 1, a = Math.min(d, kv * p); kx = prende(kx + dx / d * a, campo.x0, campo.x1); kz = prende(kz + dz / d * a, 0, campo.zf); } const dx = kx - x, dz = kz - z, d = Math.hypot(dx, dz) || 1, a = Math.min(vel(b) * p, Math.max(0, d - BOTE)); x += dx / d * a; z += dz / d * a; }
+      return { x, z };
+    }
+    if (b.est) return vai(b.ax, b.az, vel(b, b.est === "sai" ? 1.25 : 1) * T);
+    return { x: b.x + b.ux * b.v * T, z: b.z + b.uz * b.v * T };
+  }
+  const BOTE = 25;      // 150 unidades: distância em que o corpo a corpo prepara a pancada
+  function atacar(b) {
+    const k = J.k, d = Math.hypot(k.x - b.x, k.z - b.z);
+    if (b.tipo === "hecarim") { if (d < 88) { b.espera += .4; return; } mudar(b, "carga"); gritar("!", b.x, tY(b.z) - 62, "r"); SOM.carga(); }
+    else if (b.tipo === "zed") { b.sx = b.x; b.sz = b.z; mudar(b, "some"); fumaca(b.x, b.z); fumaca(b.x, b.z, P.magiaS); SOM.some(); }
+    else {      // rola de lado em relação ao Karthus, para o lado que couber no campo
+      if (d > 550 * U + 14) { b.espera += .3; rondar(b); return; }
+      const a = Math.atan2(k.z - b.z, k.x - b.x), op = [1.57, -1.57].map(s => { const r = a + s + sala(-.5, .5), x = b.x + Math.cos(r) * 300 * U, z = b.z + Math.sin(r) * 300 * U, px = prende(x, campo.x0, campo.x1), pz = prende(z, 0, campo.zf); return { x: px, z: pz, fora: Math.hypot(x - px, z - pz) + Math.random() * 4 }; }).sort((i, j) => i.fora - j.fora)[0];
+      mudar(b, "rola"); b.ax = op.x; b.az = op.z; virar(b); SOM.rola();
+    }
+  }
+  function lutar(b, dt) {
+    const k = J.k, F = N().folga, vai = (x, z, v) => { const d = Math.hypot(x - b.x, z - b.z), a = Math.min(d, v * dt); if (d > .01) { b.x += (x - b.x) / d * a; b.z += (z - b.z) / d * a; b.passo += a * .24; } return d - a; }, encarar = () => { b.dir = k.x < b.x ? -1 : 1; };
+    b.te += dt; b.w = Math.max(0, b.w - dt); b.rylai = Math.max(0, b.rylai - dt); b.dor = Math.max(0, b.dor - dt); if (b.entrando && b.x > campo.x0 && b.x < campo.x1) b.entrando = false;
+    if (b.est === "cola") {
+      if (k.morto > 0) { if (vai(b.ax, b.az, vel(b)) < .5) rondar(b); return; }
+      let dx = k.x - b.x, dz = k.z - b.z; const d = Math.hypot(dx, dz) || 1; dx /= d; dz /= d; if (b.desvio && (b.desvio.t -= dt) > 0) [dx, dz] = [dx * .35 - dz * b.desvio.s * .94, dz * .35 + dx * b.desvio.s * .94];
+      if (d < BOTE) { mudar(b, "bote"); encarar(); return; }
+      const a = Math.min(vel(b) * dt, d - ENCOSTA); b.ux = dx; b.uz = dz; b.x = b.entrando ? b.x + dx * a : prende(b.x + dx * a, campo.x0 - 4, campo.x1 + 4); b.z = prende(b.z + dz * a, 0, campo.zf); b.passo += a * .24; encarar();
+      if (b.te > b.espera && d > 76 && !b.entrando && J.req <= 0) atacar(b);
+    }
+    else if (b.est === "bote") { encarar(); if (b.te > .3 * F) { if (Math.hypot(k.x - b.x, k.z - b.z) < 240 * U) machucar(); if (b.est === "bote") mudar(b, "zonzo"); } }      // quem está andando sai do alcance antes da pancada
+    else if (b.est === "zonzo") { if (b.te > .5) sossegar(b); }
+    else if (b.est === "espreita") { if (vai(b.ax, b.az, vel(b)) < .5) rondar(b); if (b.te > b.espera && !b.entrando && k.morto <= 0 && J.req <= 0) atacar(b); }
+    else if (b.est === "sai") { if (vai(b.ax, b.az, vel(b, 1.25)) < .5) sossegar(b); }
+    else if (b.est === "carga") {
+      const d = Math.hypot(k.x - b.x, k.z - b.z), a = Math.min(vel(b, galope(b.te)) * dt, Math.max(0, d - ENCOSTA)); b.ux = (k.x - b.x) / (d || 1); b.uz = (k.z - b.z) / (d || 1); b.x += b.ux * a; b.z += b.uz * a; b.passo += a * .2; if (Math.abs(b.ux) > .1) encarar();
+      if (Math.random() < dt * 30) cisco(b.x - b.dir * 12, tY(b.z) - 2, [66, 214, 200], .5);
+      if (d - a <= ENCOSTA + .5) mudar(b, "golpe"); else if (b.te > 4 || k.morto > 0) sossegar(b);
+    }
+    else if (b.est === "some") { if (b.te >= SOME) { const p = costas(b); b.x = p.x; b.z = p.z; mudar(b, "golpe"); encarar(); fumaca(b.x, b.z); } }
+    else if (b.est === "golpe") { const zed = b.tipo === "zed"; if (!b.bateu && b.te > (zed ? .4 * F : .14)) { b.bateu = true; machucar(); } if (b.te > (zed ? .85 : .6) * F) recuar(b); }
+    else if (b.est === "rola") { if (vai(b.ax, b.az, (500 + b.mv) * U) < .01) { mudar(b, "mira"); encarar(); } }
+    else if (b.est === "mira") { encarar(); if (b.te > 1.15 * F) { if (k.morto <= 0) { J.setas.push({ x: b.x, z: b.z, t: 0 }); SOM.flecha(); } sossegar(b); } }
+  }
+  function machucar() {
+    const k = J.k, y = tY(k.z); if (J.modo === "menu" || k.morto > 0 || J.req > 0) return; J.golpes++; if (J.kite) J.seq = 0; k.dor = .5; k.humor = "triste"; k.ate = J.t + .8; SOM.dano(); if (!CALMO) J.tremor = Math.max(J.tremor, .24); for (let i = 0; i < 14; i++) cisco(k.x, y - 14, P.magia);
+    if (J.modo === "livre") return gritar("te pegou", k.x, y - 56, "erro");
+    if (--k.vida > 0) return gritar(k.vida === 1 ? "última vida" : "menos 1 de vida", k.x, y - 56, "r");
+    k.morto = 7; k.alvo = null; k.marcas = 0; J.mortes++; gritar("Morreu! Ainda dá para soltar Q por 7 segundos", W / 2, HZ + 2, "r"); J.bichos.forEach(b => b.est && b.est !== "espreita" && b.est !== "some" && (b.tipo !== "zed" || b.est === "golpe") && recuar(b));
+  }
+
+  // ---------- W: a parede fica atravessada na frente de quem vem; quem encosta fica lento ----------
+  function parede(x, z) {
+    const k = J.k; if (!luta() || J.cw > 0 || J.req > 0) return; const dx = x - k.x, dz = z - k.z, d = Math.hypot(dx, dz) || 1, a = Math.min(d, 1000 * U); J.cw = 15; J.usouW++; k.preso = SOLTA; k.conj = 1; k.dir = dx < 0 ? -1 : 1;
+    J.paredes.push({ x: k.x + dx / d * a, z: k.z + dz / d * a, nx: dx / d, nz: dz / d, t: -SOLTA, lado: new Map(), pegou: new Set() }); SOM.parede();
+  }
+  const paredePerto = () => { const k = J.k, b = J.bichos.filter(b => b.est !== "some").sort((i, j) => Math.hypot(i.x - k.x, i.z - k.z) - Math.hypot(j.x - k.x, j.z - k.z))[0]; if (b) parede(k.x + (b.x - k.x) * .55, k.z + (b.z - k.z) * .55); };
+  function paredes(dt) {
+    J.cw = Math.max(0, J.cw - dt); J.paredes = J.paredes.filter(p => (p.t += dt) < 5);
+    for (const p of J.paredes) if (p.t >= 0) for (const b of J.bichos) {
+      if (!b.est || b.est === "some" || p.pegou.has(b)) continue; const s = (b.x - p.x) * p.nx + (b.z - p.z) * p.nz, l = (b.z - p.z) * p.nx - (b.x - p.x) * p.nz, antes = p.lado.get(b); p.lado.set(b, s);
+      if (Math.abs(l) < 500 * U && (Math.abs(s) < 3 || antes !== undefined && antes * s < 0 && Math.abs(antes - s) < 20)) { p.pegou.add(b); b.w = 5; gritar("lento", b.x, tY(b.z) - OPONENTES[b.tipo].alto, "bom"); for (let i = 0; i < 12; i++) cisco(b.x, tY(b.z) - 10, P.magiaC, .7); }
+    }
+  }
+
+  // ---------- Q ----------
+  const soltaQ = (x, z) => { if (J.cd > 0 || J.req > 0) { if (J.cd < .35) J.espera = { x, z }; return; }
+    if (luta()) {      // alcance de 875: fora dele o Karthus anda até dar, como no LoL
+      const k = J.k, dx = x - k.x, dz = z - k.z, d = Math.hypot(dx, dz), q = 875 * U;
+      if (d > q) { if (k.morto > 0 || k.rumo || J.modo === "menu") { x = k.x + dx / d * q; z = k.z + dz / d * q; } else { J.vai = { x, z }; k.alvo = { x: prende(x, campo.x0, campo.x1), z: prende(z, 0, campo.zf) }; return; } }
+    } J.vai = null;
+    x = prende(x, campo.x0 - 10, campo.x1 + 10); z = prende(z, -8, campo.zf + 8); J.cd = RECARGA; J.soltos++; const T = SOLTA + ESPERA;
+    // para a dica de quem errou: qual aronguejo era o alvo e para onde ele corria
+    let alvo = null, d0 = 1e9; J.bichos.forEach(b => { const p = futuro(b, T), d = Math.min(Math.hypot(b.x - x, b.z - z), Math.hypot(p.x - x, p.z - z)) - (b.est && !CALMOS.test(b.est) ? 60 : 0); if (d < d0) { d0 = d; alvo = b; } });
+    J.qs.push({ x, z, t: 0, alvo, ux: alvo && alvo.ux, uz: alvo && alvo.uz, est: alvo && alvo.est, px: alvo && alvo.est === "rola" ? alvo.ax : alvo && alvo.x, pz: alvo && alvo.est === "rola" ? alvo.az : alvo && alvo.z, visto: new Set() }); J.k.conj = 1; J.k.preso = SOLTA; J.k.dir = x < J.k.x ? -1 : 1; SOM.solta(); };
+  const mult = () => J.seq >= 10 ? 3 : J.seq >= 5 ? 2 : 1;
+  function matar(b, extra) { J.mortos++; const n = (b.ouro ? 100 : b.est ? 50 : 30) * mult(); if (b.est && J.k.morto <= 0 && !J.kite) J.k.vida = Math.min(3, J.k.vida + 1); J.pontos += n; J.bichos.splice(J.bichos.indexOf(b), 1); const y = tY(b.z); for (let k = 0; k < 34; k++) cisco(b.x + sala(-7, 7), y - 8, [b.ouro ? P.ouro : b.est ? P.magiaC : G.casco, P.ouro, b.est ? P.osso : G.espuma][k % 3], 1.5); gritar(`+${n + (extra || 0)}`, b.x, y - 34, "bom"); SOM.morre(); }
+  function errou(q, b) {      // por que este Q não pegou
+    if (q.est && !CALMOS.test(q.est)) {      // ele já estava atacando: havia um lugar certo
+      const p = q.est === "carga" ? J.k : q.est === "some" ? costas(b) : { x: q.px, z: q.pz };
+      if (Math.hypot(p.x - q.x, p.z - q.z) > RAIO + 3) return "longe"; return b.est === q.est && q.est !== "mira" ? "cedo" : "tarde";
+    }
+    const frente = (b.x - q.x) * q.ux + (b.z - q.z) * q.uz; if (b.est && !CALMOS.test(b.est)) return "virou";
+    return b.ux * q.ux + b.uz * q.uz < .6 ? "virou" : frente > RAIO * .55 ? "atras" : frente < -RAIO * .55 ? "frente" : "lado";
+  }
+  const CERTO = { hecarim: "era no seu pé", zed: "era atrás de você", vayne: "era onde ela parou" };
+  function estourar(q) {
+    const y = tY(q.z), pegou = J.bichos.filter(b => b.est !== "some" && Math.hypot(b.x - q.x, b.z - q.z) <= RAIO + 3); q.fim = 0; if (!CALMO) J.tremor = Math.max(J.tremor, pegou.length ? .22 : .1); SOM.estouro();
+    for (let k = 0; k < 16; k++) cisco(q.x + sala(-RAIO, RAIO) * .8, y, k % 3 ? P.magia : P.magiaC);
+    if (pegou.length) {
+      J.certos++; J.seq++; J.melhor = Math.max(J.melhor, J.seq); J.r = Math.min(PRECISA_R, J.r + 1); SOM.acerto(J.seq); J.k.humor = "ri"; J.k.ate = J.t + .7;
+      const n = (pegou.length === 1 ? 20 : 10) * mult();      // Q em alvo isolado vale o dobro, como no jogo
+      pegou.forEach(b => {
+        const parou = b.est === "carga" || b.est === "mira" || (b.est === "golpe" && !b.bateu), m = n + (parou ? 20 * mult() : 0); J.pontos += m; b.vida--; b.dor = .6; if (b.est && N().rylai) b.rylai = 1; if (parou) J.paradas++;      // acertar antes do golpe segura o ataque
+        if (b.vida <= 0) return matar(b, m); gritar(parou ? `+${m}, segurou!` : `+${m}`, b.x, tY(b.z) - (b.est ? OPONENTES[b.tipo].alto : 34), "bom"); if (parou) recuar(b);
+      });
+      if (J.seq === 5 || J.seq === 10) gritar(`${J.seq} seguidos: pontos x${mult()}`, W / 2, HZ + 8, "r"); if (J.r === PRECISA_R && !J.avisou) { J.avisou = true; gritar(TOQUE ? "Réquiem pronto: toque no R" : "Réquiem pronto: aperte R", W / 2, HZ + 24, "r"); }
+    } else {
+      J.seq = 0; J.k.humor = "triste"; J.k.ate = J.t + .7; const b = q.alvo; if (!b || !J.bichos.includes(b)) return;
+      const tipo = errou(q, b), ela = b.tipo === "vayne", c = `${b.tipo} ${tipo}`; J.erros[tipo]++; J.culpas[c] = (J.culpas[c] || 0) + 1;
+      // quanto faltou ou passou, em segundos: é o número que dá para corrigir na próxima
+      const s = tipo === "cedo" ? (b.est === "some" ? SOME - b.te : Math.max(0, Math.hypot(b.x - q.x, b.z - q.z) - RAIO - 3) / Math.max(1, vel(b, b.est === "carga" ? galope(b.te) : 1))) : tipo === "tarde" ? -b.te : 0; if (s) J.tempos.push(s); const seg = Math.max(.1, Math.abs(s)).toFixed(1).replace(".", ",");
+      gritar({ virou: ela ? "ela virou" : "ele virou", atras: "caiu atrás", frente: "caiu na frente", lado: "caiu do lado", cedo: `${seg} s cedo`, tarde: `${seg} s tarde`, longe: J.kite ? "fora do caminho" : CERTO[b.tipo] }[tipo], q.x, y - 20, "erro");
+    }
+  }
+  function requiem() { if (J.r < PRECISA_R || J.req > 0 || J.modo === "menu") return; J.r = 0; J.req = 1.7; J.espera = null; SOM.req(); gritar("Réquiem", W / 2, HZ + 10, "r"); }
+
+  // ---------- passo do jogo ----------
+  function comum(dt) { const k = J.k; J.t += dt; J.cd = Math.max(0, J.cd - dt); J.tremor = Math.max(0, J.tremor - dt); J.clarao = Math.max(0, J.clarao - dt * 2.5); k.conj = Math.max(0, k.conj - dt * 2.2); k.dor = Math.max(0, k.dor - dt); if (J.t > k.ate) k.humor = ""; J.ciscos = J.ciscos.filter(c => (c.t -= dt) > 0); J.ciscos.forEach(c => { c.vy += 90 * dt; c.x += c.vx * dt; c.y += c.vy * dt; }); }
+  function fugir() {      // piloto da demonstração e dos testes: anda para longe de quem persegue, sem se encurralar
+    const k = J.k; let m = null; for (let i = 0; i < 20; i++) { const a = i / 20 * 6.283, c = Math.cos(a), s = Math.sin(a), x = k.x + c * 55, z = k.z + s * 55; if (x < campo.x0 || x > campo.x1 || z < 0 || z > campo.zf) continue; let n = ((k.fx || 0) * c + (k.fz || 0) * s) * 14 - 900 / (Math.min(x - campo.x0, campo.x1 - x) + 6) - 700 / (Math.min(z, campo.zf - z) + 6); J.bichos.forEach(b => { n -= 9000 / (Math.hypot(x - b.x, z - b.z) + 8); }); if (!m || n > m.n) m = { x, z, n, c, s }; }
+    if (m) { k.alvo = { x: m.x, z: m.z }; k.fx = m.c; k.fz = m.s; }
+  }
+  let robo = 0;
+  function passo(dt) {
+    comum(dt); paredes(dt);
+    const quantos = J.modo === "menu" ? (luta() ? 1 : 2) : J.modo === "livre" ? 1 : J.kite ? (nivel === "dificil" && J.t > 14 ? 2 : 1) : luta() ? (nivel === "dificil" && J.t > 12) || (nivel === "normal" && J.t > 36) ? 2 : 1 : J.t < 14 ? 1 : J.t < 36 ? 2 : 3;
+    if (J.bichos.filter(b => !b.ouro).length < quantos && (J.nasce = (J.nasce || 0) + dt) > (J.kite && J.t > 1 ? 1 : .45)) { J.nasce = 0; nascer(false); }
+    if (J.modo === "jogo" && J.ouro.length && J.t > J.ouro[0]) { J.ouro.shift(); nascer(true); }
+    J.bichos.forEach(b => andar(b, dt)); J.bichos = J.bichos.filter(b => !(b.saindo && (b.x < -30 || b.x > W + 30)));
+    if (J.espera && J.cd <= 0) { const e = J.espera; J.espera = null; soltaQ(e.x, e.z); }
+    if (J.vai && J.cd <= 0 && Math.hypot(J.vai.x - J.k.x, J.vai.z - J.k.z) <= 875 * U) { const v = J.vai; J.vai = null; J.k.alvo = null; soltaQ(v.x, v.z); }
+    for (const q of J.qs) {
+      q.t += dt; if (q.fim !== undefined) { q.fim += dt; continue; }
+      if ((luta() ? N().fogeC : N().foge) && q.t > SOLTA + (luta() ? .25 : .16)) J.bichos.forEach(b => { if (q.visto.has(b) || b.entrando || b.saindo) return; q.visto.add(b); if (b.est && b.est !== "espreita" && b.est !== "cola") return; const p = futuro(b, SOLTA + ESPERA - q.t); if (Math.hypot(p.x - q.x, p.z - q.z) < RAIO * 1.2 && Math.random() < (b.est ? N().fogeC : N().foge)) b.est === "cola" ? (b.desvio = { t: .34, s: Math.random() < .5 ? -1 : 1 }) : b.est ? rondar(b) : rumo(b, q); });
+      if (q.t >= SOLTA + ESPERA) estourar(q);
+    }
+    J.qs = J.qs.filter(q => !(q.fim > .6));
+    if (J.req > 0) { const a = J.req; J.req -= dt; if (a > .45 && J.req <= .45) { J.clarao = CALMO ? .3 : 1; if (!CALMO) J.tremor = .5; ruido(.8, .4, 700, 70); nota(98, .9, .35, "sine", 30); J.bichos.slice().forEach(b => { if (b.est === "some") return gritar("o Zed sumiu bem na hora", W / 2, HZ + 24, "erro"); J.raios.push({ x: b.x, z: b.z, t: 0 }); matar(b); }); } }
+    J.raios = J.raios.filter(r => (r.t += dt) < .8);
+    J.setas = J.setas.filter(s => { s.t += dt; if (s.t < .28) return true; const k = J.k; if (k.morto > 0) return false; k.marcaT = 6; if (++k.marcas >= 3) { k.marcas = 0; machucar(); } else for (let i = 0; i < 5; i++) cisco(k.x, tY(k.z) - 14, P.osso, .6); return false; });
+    if (J.marca && (J.marca.t += dt) > .4) J.marca = null;
+    // contra o aronguejo o mini Karthus acompanha a caçada sozinho; contra campeões, ou depois do botão direito, quem anda é a pessoa
+    const k = J.k, b = J.bichos[0]; k.preso = Math.max(0, k.preso - dt); if ((k.marcaT -= dt) <= 0) k.marcas = 0;
+    if (k.morto > 0 && (k.morto -= dt) <= 0) { k.vida = 3; gritar("De volta", k.x, tY(k.z) - 56, "r"); }
+    if (luta() || k.manual) {
+      let dx = 0, dz = 0, d = 0; if (k.rumo) { dx = k.rumo.x; dz = k.rumo.z; d = 1; } else if (k.alvo) { dx = k.alvo.x - k.x; dz = k.alvo.z - k.z; d = Math.hypot(dx, dz); }
+      if (d && k.morto <= 0 && !k.preso && J.req <= 0) { const a = (335 + N().bota) * U * dt, p = k.rumo ? a : Math.min(a, d); k.x = prende(k.x + dx / d * p, campo.x0, campo.x1); k.z = prende(k.z + dz / d * p, 0, campo.zf); if (!k.rumo && d <= a) k.alvo = null; if (Math.abs(dx / d) > .15) k.dir = dx < 0 ? -1 : 1; } else if (b && k.conj < .2 && !d) k.dir = b.x < k.x ? -1 : 1;
+      if (J.kite && k.morto <= 0 && J.req <= 0 && J.bichos.some(b => /cola|carga|bote/.test(b.est) && Math.hypot(b.x - k.x, b.z - k.z) < 700 * U)) { J.seguido += dt; if (!d && !k.preso) J.parado += dt; }
+    } else if (b && J.req <= 0) { const lado = k.x < b.x ? -1 : 1, qx = prende(b.x + lado * 62, 24, W - 24), qz = prende(b.z - 22, 0, campo.zf), dx = qx - k.x, dz = qz - k.z, d = Math.hypot(dx, dz), v = 215 * U; if (d > 4) { k.x += dx / d * v * dt; k.z += dz / d * v * dt; } if (k.conj < .2) k.dir = b.x < k.x ? -1 : 1; }
+    if (J.modo === "menu" && J.kite && (J.pilota = (J.pilota || 0) - dt) < 0) { J.pilota = .3; fugir(); }
+    if (J.modo === "menu" && (robo -= dt) < 0 && J.bichos.length) { robo = sala(1.1, 1.7); const a = J.bichos[Math.random() * J.bichos.length | 0], p = futuro(a, (SOLTA + ESPERA) * (Math.random() < .7 ? 1 : .2)); soltaQ(p.x, p.z); }
+    if (J.modo === "jogo") { const r = J.dur - J.t; if (r < 5.02 && Math.ceil(r) !== J.tique && r > 0) { J.tique = Math.ceil(r); SOM.tique(); } if (r <= 0) acabar(); }
+  }
+
+  // ---------- desenho ----------
+  const oval = (x, y, rx, cor) => { const ry = rx * K; g.fillStyle = cor; for (let j = -Math.floor(ry); j <= ry; j++) { const w = Math.round(rx * Math.sqrt(Math.max(0, 1 - (j / ry) ** 2))); g.fillRect(Math.round(x) - w, Math.round(y) + j, w * 2, 1); } };
+  const anel = (x, y, rx, cor, giro = 0, n = 44, falha = 4) => { g.fillStyle = cor; for (let k = 0; k < n; k++) if (k % falha || falha === 1) { const a = k / n * 6.283 + giro; g.fillRect(Math.round(x + Math.cos(a) * rx) - 1, Math.round(y + Math.sin(a) * rx * K), 2, 1); } };
+  const barra = (x, y, v, max, cor) => { const w = max * 6 - 1; R(g, x - w / 2 - 1, y, w + 2, 4, P.escuro); for (let i = 0; i < max; i++) R(g, x - w / 2 + i * 6, y + 1, 5, 2, i < v ? cor : P.pedra[3]); };
+  function campeao(b, t) {
+    const y = tY(b.z), o = { t, passo: b.passo, te: b.te, dir: b.dir, est: b.est, humor: b.dor > 0 ? "dor" : "" }, w = b.tipo === "hecarim" ? 17 : 10;
+    if (b.tipo === "zed" && (b.est === "some" || b.est === "golpe")) { g.globalAlpha = .38; Campeoes.zed(g, b.sx, tY(b.sz) + 2, { ...o, est: "espreita", passo: 0, dir: J.k.x < b.sx ? -1 : 1 }); g.globalAlpha = 1; } if (b.est === "some") return;
+    oval(b.x, y + 1, w, css(P.escuro, .4)); if (lento(b)) anel(b.x, y + 1, w + 3, css(b.w > 0 ? P.magiaC : P.lua, .8), t * 3, 24, 2); if (o.est === "cola" || o.est === "zonzo") o.est = "espreita"; if (o.est === "bote") o.est = "golpe"; Campeoes[b.tipo](g, b.x, y + 2, o); barra(b.x, y - OPONENTES[b.tipo].alto - 3, b.vida, b.max, P.magia);
+  }
+  function desenhar(t, dt) {
+    g.save(); if (J.tremor && !J.pausa) g.translate(Math.round(sala(-5, 5) * J.tremor / .4), Math.round(sala(-3, 3) * J.tremor / .4));
+    g.drawImage(cena, 0, 0); g.fillStyle = css(P.ceu[5], .5); for (const n of nuvens) { n.x += n.v * dt; if (n.x > W + 5) n.x = -n.w - 10; g.fillRect(n.x | 0, n.y | 0, n.w | 0, 2); g.fillRect((n.x | 0) + 7, (n.y | 0) - 2, n.w * .5 | 0, 2); }
+    for (let k = 0; k < W / 9; k++) { const x = ((k * 67 + t * (5 + k % 4 * 3)) % (W + 30)) - 15, [a, b] = campo.rio(prende(Math.round(x), 0, W - 1)); R(g, x, a + 4 + (k * 7) % Math.max(4, b - a - 8), 4 + (k * 5) % 8, 1, k % 5 ? G.rioL : G.espuma); }
+    velas.forEach(([x, y, h, f]) => { const q = Math.sin(t * 9 + f) > .6 ? 1 : 0; brilho(g, x + 1, y - h - 2, 11 + q, P.fogoM, .3); R(g, x, y - h, 2, h, P.osso); R(g, x, y - h - 3 - q, 2, 3 + q, P.fogoM); R(g, x, y - h - 2, 1, 2, P.fogo); });
+
+    if (J.modo === "livre" && $("ideal").checked) J.bichos.forEach(b => {      // mira ideal: dourada enquanto ele anda, branca na hora de soltar contra um ataque
+      const p = futuro(b, SOLTA + ESPERA), y = tY(p.z), ja = b.est === "carga" ? Math.hypot(p.x - J.k.x, p.z - J.k.z) < ENCOSTA + 2 : b.est === "some" ? b.te > .1 : b.est === "rola" || b.est === "mira" && b.te < .3, cor = ja ? P.lua : P.ouro;
+      if (b.est !== "some") linha(g, b.x, tY(b.z), p.x, y, 1, css(cor, .4)); anel(p.x, y, RAIO + (ja && Math.sin(t * 20) > 0 ? 2 : 0), css(cor), t * .6, 44, ja ? 1 : 4); R(g, p.x - 1, y - 1, 3, 2, cor);
+      if (ja && !b.aviso && !J.pausa) { b.aviso = true; gritar({ hecarim: "agora, no seu pé", zed: "agora, atrás de você", vayne: "agora, ali" }[b.tipo], p.x, y + 16, "r"); }
+    });
+    if (luta() && J.modo !== "menu" && !J.pausa && mira.tem && Math.hypot(mira.x - J.k.x, mira.z - J.k.z) > 875 * U) anel(J.k.x, tY(J.k.z), 875 * U, css(P.lua, .4), 0, 130, 2);      // alcance, só quando a mira passa dele
+    if (J.vai) anel(J.vai.x, tY(J.vai.z), RAIO, css(P.magiaC, .6), t * 4, 40, 3);
+    if (J.marca) anel(J.marca.x, tY(J.marca.z), 9 * (1 - J.marca.t / .4) + 1, css(P.osso), 0, 20, 1);
+    for (let i = 0; i < J.k.marcas; i++) anel(J.k.x, tY(J.k.z), 11 + i * 4, css(P.osso), t * (i ? -2 : 2), 26, 3);
+    for (const q of J.qs) {
+      const y = tY(q.z);
+      if (q.fim === undefined) { const v = prende((q.t - SOLTA) / ESPERA, 0, 1); if (q.t < SOLTA) anel(q.x, y, RAIO * (1.25 - q.t / SOLTA * .25), css(P.magiaC, .6), t * 5); else { oval(q.x, y, RAIO, css(P.magia, .22)); oval(q.x, y, RAIO * v, css(P.magia, .5)); anel(q.x, y, RAIO, css(P.magiaC), t * 3); } }
+      else { const v = Math.max(0, 1 - q.fim / .55); brilho(g, q.x, y - 4, 34 * v, P.magia, .5); oval(q.x, y, RAIO + 2, css(q.fim < .08 ? P.magiaC : P.magia, .2 + .7 * v)); }
+    }
+    const jogando = J.modo === "jogo" || J.modo === "livre";
+    if (jogando && !J.pausa && mira.tem) { const y = tY(mira.z), ok = J.cd <= 0; anel(mira.x, y, RAIO, css(ok ? P.lua : P.luaE, ok ? 1 : .45), 0, 52, ok ? 1 : 3); R(g, mira.x - 3, y, 7, 1, P.lua); R(g, mira.x, y - 2, 1, 5, P.lua); }
+
+    const f = J.bichos.map(b => ({ z: b.z, d: b.est ? () => campeao(b, t) : () => { const y = tY(b.z); R(g, b.x - 12, y + 1, 24, 1, css(P.escuro, .5)); R(g, b.x - 10, y + 2, 20, 1, css(P.escuro, .4)); X.aronguejo(g, b.x, y + 2, { t, passo: b.passo, dir: b.dir, humor: b.dor > 0 ? "dor" : "", vida: b.vida, ouro: b.ouro, P }); } }));
+    for (const p of J.paredes) if (p.t >= 0) { const L = 500 * U, v = Math.min(1, p.t * 5, (5 - p.t) * 2); for (let l = -L; l <= L; l += 4) { const x = p.x - p.nz * l, z = p.z + p.nx * l, y = tY(z), ponta = Math.abs(l) > L - 4, h = Math.round((ponta ? 26 : 11 + Math.sin(l * .5 + t * 7) * 4) * v); if (z < -6 || z > campo.zf + 6 || h < 1) continue; f.push({ z, d: () => { R(g, x - 2, y - h, 4, h, css(P.magiaS, ponta ? 1 : .6)); R(g, x - 1, y - h, 2, ponta ? h : 3, P.magiaC); } }); } }
+    f.push({ z: J.k.z, d: () => { const k = J.k, y = tY(k.z), cj = J.req > 0 ? 1 : k.conj, morto = k.morto > 0;
+      if (luta() && J.modo === "jogo") morto ? (R(g, k.x - 13, y - 46, 26, 4, P.escuro), R(g, k.x - 12, y - 45, 24 * k.morto / 7, 2, P.ouro)) : barra(k.x, y - 46, k.vida, 3, G.casco);
+      if (J.bichos.some(b => b.tipo === "zed" && (b.est === "some" || b.est === "golpe" && !b.bateu))) for (let i = -3; i <= 3; i++) { R(g, k.x + i, y - 56 + i, 2, 1, P.magia); R(g, k.x - i, y - 56 + i, 2, 1, P.magia); }
+      if (k.dor > 0 && Math.sin(t * 45) > 0) return; if (morto) g.globalAlpha = .55; oval(J.k.x, y + 1, 8, css(P.escuro, .4)); X.miniKarthus(g, J.k.x, y - (J.req > 0 ? 8 : 0), { t, voz: J.req > 0 ? .6 + Math.sin(t * 20) * .4 : 0, conjura: cj, dir: J.k.dir, humor: J.req > 0 ? "" : J.k.humor, P }); g.globalAlpha = 1; } });
+    J.setas.forEach(s => { const p = s.t / .28, x = s.x + (J.k.x - s.x) * p, y = tY(s.z + (J.k.z - s.z) * p) - 15, a = Math.atan2(tY(J.k.z) - tY(s.z), J.k.x - s.x); f.push({ z: campo.zf + 9, d: () => linha(g, x, y, x - Math.cos(a) * 9, y - Math.sin(a) * 9, 2, P.osso) }); });
+    J.qs.filter(q => q.fim !== undefined).forEach(q => f.push({ z: q.z + 4, d: () => { const y = tY(q.z), v = Math.max(0, 1 - q.fim / .45); for (let k = -4; k <= 4; k++) { const h = Math.round((30 - Math.abs(k) * 4 + (k & 1) * 5) * v); if (h > 1) { R(g, q.x + k * 5 - 2, y + 5 - Math.abs(k) - h, 4, h, css(P.magia, .8)); R(g, q.x + k * 5 - 1, y + 5 - Math.abs(k) - h, 2, h, P.magiaC); } } } }));
+    if (J.req > .45) { g.fillStyle = css(P.escuro, .5 * Math.min(1, (1.7 - J.req) * 3)); g.fillRect(-9, -9, W + 18, H + 18); J.bichos.forEach(b => b.est !== "some" && anel(b.x, tY(b.z), 15 + Math.sin(t * 12) * 2, css(P.magiaC), t * 4, 30, 3)); }
+    f.sort((a, b) => a.z - b.z).forEach(e => e.d());
+    J.raios.forEach(r => { const q = r.t < .1 ? r.t / .1 : 1 - (r.t - .1) / .7, w = Math.round(30 * q), y = tY(r.z); if (w < 1) return; R(g, r.x - w / 2, 0, w, y + 3, css(P.magia, .5)); R(g, r.x - w * .3, 0, Math.round(w * .6), y + 3, css(P.magia, .85)); R(g, r.x - w * .14, 0, Math.max(1, Math.round(w * .28)), y + 3, P.magiaC); });
+    J.ciscos.forEach(c => R(g, c.x, c.y, c.t > .3 ? 2 : 1, c.t > .3 ? 2 : 1, c.cor));
+    if (J.clarao) { g.fillStyle = css(P.magiaC, J.clarao * .55); g.fillRect(-9, -9, W + 18, H + 18); }
+    g.restore();
+  }
+
+  // ---------- placar na tela ----------
+  const escrito = {}; const por = (id, v) => { if (escrito[id] !== v) { escrito[id] = v; $(id).textContent = v; } };
+  function placar() {
+    if ($("hud").hidden) return; const encher = (id, v) => { $(id).children[1].style.transform = `scaleY(${v.toFixed(2)})`; }; encher("sq", J.cd / RECARGA); encher("sw", J.cw / 15);
+    const livre = J.modo === "livre";
+    por("pontos", livre ? `${J.soltos ? Math.round(J.certos / Math.max(1, J.soltos - J.qs.filter(q => q.fim === undefined).length) * 100) : 0}%` : String(J.pontos)); por("tempo", livre ? "" : String(Math.max(0, Math.ceil(J.dur - J.t))));
+    por("seq", livre ? `${J.certos} de ${J.soltos} Qs` : J.seq > 1 ? `${J.seq} seguidos${mult() > 1 ? `, x${mult()}` : ""}` : ""); $("tempo").classList.toggle("pouco", !livre && J.dur - J.t < 10);
+    $("sr").children[1].style.transform = `scaleY(${1 - J.r / PRECISA_R})`; $("sr").classList.toggle("pronto", J.r === PRECISA_R);
+  }
+  { const [a, b, c] = ["sq", "sr", "sw"].map(i => $(i).children[0].getContext("2d"));      // ícones
+    R(a, 0, 0, 20, 20, [38, 14, 24]); for (let j = -4; j <= 4; j++) { const w = Math.round(9 * Math.sqrt(1 - (j / 4.4) ** 2)); R(a, 10 - w, 15 + j, w * 2, 1, P.magiaS); } for (let k = -2; k <= 2; k++) { const h = 13 - Math.abs(k) * 3; R(a, 9 + k * 3, 16 - h, 2, h, P.magia); R(a, 9 + k * 3, 16 - h, 1, h, P.magiaC); }
+    R(b, 0, 0, 20, 20, [38, 14, 24]); [2, 9, 16].forEach(x => { R(b, x, 0, 3, 20, P.magiaS); R(b, x + 1, 0, 1, 20, P.magia); }); R(b, 5, 6, 10, 8, P.osso); R(b, 6, 14, 8, 3, P.ossoS); R(b, 6, 9, 3, 3, P.escuro); R(b, 11, 9, 3, 3, P.escuro); R(b, 7, 10, 1, 1, P.magiaC); R(b, 12, 10, 1, 1, P.magiaC); R(b, 4, 4, 12, 2, P.ouro); [4, 7, 9, 12, 15].forEach((x, i) => R(b, x, i === 2 ? 1 : 2, 1, 3, P.ouro));
+    R(c, 0, 0, 20, 20, [38, 14, 24]); for (let i = 0; i < 8; i++) { const h = i % 7 ? 8 + (i % 3) * 2 : 16; R(c, 2 + i * 2, 18 - h, 2, h, i % 7 ? P.magiaS : P.magia); R(c, 2 + i * 2, 18 - h, 1, 3, P.magiaC); } }
+
+  // ---------- telas ----------
+  function abrir(id) { ["menu", "pausa", "fim"].forEach(i => { $(i).hidden = i !== id; }); $("hud").hidden = id === "menu" || id === "fim"; document.body.classList.toggle("jogando", !id); }
+  let rotina = null;
+  function comecar(modo) { acordarSom(); zerar(modo); $("livre").hidden = modo !== "livre"; $("manche").hidden = !TOQUE || !luta(); $("sw").hidden = !luta(); $("sr").hidden = false; mira.tem = false; abrir(null); document.activeElement && document.activeElement.blur(); }
+  function menu() { if (rotina) { ({ aba, quem } = rotina.volta); rotina = null; } zerar("menu"); escolha(); abrir("menu"); }
+  // aquecimento: um pouco de cada coisa, em ordem, e no fim o ponto fraco do dia
+  const ETAPAS = [["q", "hecarim"], ["q", "zed"], ["q", "vayne"], ["kite", "hecarim"]];
+  function aquecer() { rotina = { i: 0, res: [], volta: rotina ? rotina.volta : { aba, quem } }; etapa(); }
+  function etapa() { const [a, q] = ETAPAS[rotina.i]; aba = a; if (q) quem = q; comecar("jogo"); J.dur = 45; gritar(`${rotina.i + 1} de ${ETAPAS.length}: ${a === "kite" ? "kite, ande e solte Q" : OPONENTES[q].nome}`, W / 2, HZ + 6, "r"); if (document.hidden) pausar(true); }
+  function proxima(m) {
+    rotina.res.push({ c: chaveDe(), m, antes: mediaDe(hist.filter(h => h.c === chaveDe()).slice(-6, -1)) }); J.modo = "entre"; J.qs = []; if (++rotina.i < ETAPAS.length) { const r = rotina; setTimeout(() => rotina === r && J.modo === "entre" && etapa(), 1300); return; }
+    J.modo = "fim"; const l = rotina.res, pior = l.slice().sort((a, b) => a.m - b.m)[0], maiuscula = s => s[0].toUpperCase() + s.slice(1); $("fpontos").textContent = "Aquecido"; $("frec").textContent = "Acerto em cada parte, com a diferença para a sua média:"; $("fnums").innerHTML = ""; $("ferros").hidden = false;
+    $("ferros").innerHTML = l.map(r => `<div>${r.c.startsWith("kite") ? "Kite" : OPONENTES[r.c.split("-")[0]].nome}${r.antes === null ? "" : ` (${r.m >= r.antes ? "+" : "−"}${Math.abs(r.m - r.antes)})`}<span><i style="width:${r.m}%"></i></span><b>${r.m}%</b></div>`).join("");
+    $("dica").textContent = `Ponto fraco de hoje: ${nomeDe(pior.c)}. ${(pior.c.startsWith("kite") ? ENSINA_KITE : OPONENTES[pior.c.split("-")[0]].ensina).replace(/<\/?b>/g, "")}`; $("evo").hidden = true;
+    resultado = `Aquecimento de Karthus: ${l.map(r => `${maiuscula(nomeDe(r.c))} ${r.m}%`).join(", ")}.`; $("copiar").textContent = "Copiar resultado"; abrir("fim");
+  }
+  function evolucao() {      // barras das últimas partidas iguais a esta e a comparação do começo com agora
+    const l = hist.filter(h => h.c === chaveDe()), n = l.length, u = l.slice(-14); $("evo").hidden = false; $("evo").children[0].innerHTML = n < 2 ? "" : u.map(h => `<i style="height:${Math.max(4, h.m)}%"></i>`).join(""); $("evo").children[0].hidden = n < 2;
+    $("evo").children[1].textContent = n < 2 ? "Jogue de novo para ver sua evolução aqui." : n < 6 ? `Acerto nas últimas ${n} partidas. Antes ${l[n - 2].m}%, agora ${l[n - 1].m}%.` : `Suas 3 primeiras partidas: ${mediaDe(l.slice(0, 3))}%. As 3 últimas: ${mediaDe(l.slice(-3))}%.`;
+  }
+  const emJogo = () => J.modo === "jogo" || J.modo === "livre";
+  function pausar(sim) { if (!emJogo()) return; J.pausa = sim; abrir(sim ? "pausa" : null); }
+  let resultado = "";
+  const NOMES = { atras: "Caiu atrás", frente: "Caiu na frente", virou: "Mudou de rumo", lado: "Caiu do lado", cedo: "Cedo demais", tarde: "Tarde demais", longe: "Lugar errado" }, mediaTempo = s => { const l = J.tempos.filter(v => v * s > 0); return l.length < 2 ? "" : ` Em média foram ${Math.max(.1, Math.abs(l.reduce((a, b) => a + b, 0) / l.length)).toFixed(1).replace(".", ",")} s ${s > 0 ? "cedo" : "tarde"}.`; };
+  const DICAS = {
+    "hecarim longe": "Quando o Hecarim investe, esqueça o corpo dele: solte o Q no seu próprio pé.", "hecarim cedo": "Contra o Hecarim, espere mais: solte no seu pé quando ele passar da metade do caminho.", "hecarim tarde": "Contra o Hecarim, solte antes: na metade do caminho já é hora do Q no seu pé.",
+    "zed longe": "Quando o Zed sumir, solte o Q atrás de você, do lado oposto ao de onde ele estava.", "zed cedo": "Contra o Zed, espere um piscar depois que ele sumir, e aí solte atrás de você.", "zed tarde": "Contra o Zed, solte assim que ele sumir. Se você esperar ele aparecer, ele volta para a sombra.",
+    "vayne longe": "Contra a Vayne, mire onde o rolamento termina: é ali que ela para para atirar.", "vayne tarde": "Contra a Vayne, solte enquanto ela ainda está rolando. Depois da flecha ela sai andando.",
+  };
+  function dica(m, tot) {
+    if (J.kite && J.soltos) {
+      const p = J.seguido > 4 ? Math.round(J.parado / J.seguido * 100) : 0; if (p >= 25) return `Você ficou parado ${p}% do tempo com ele na sua cola. Solte o Q e já clique para andar de novo.`;
+      if (!J.usouW) return "Você não usou a parede. Solte o W entre vocês dois quando ele chegar perto: ela segura ele por 5 segundos."; if (J.golpes > 4) return "Você levou muita pancada. Solte o Q quando ele ainda está longe, porque cada Q te para por um instante, e guarde o W para quando ele encostar.";
+    }
+    if (!J.soltos) return luta() ? "Solte o Q com a tecla Q ou clicando no chão." : "Solte o Q clicando no chão, na frente do aronguejo."; if (m >= 75) return nivel === "dificil" ? "Mira afiada. No LoL eles que se cuidem." : "Mira afiada. Hora de subir a dificuldade."; if (!tot) return "Olhe para onde ele aponta, não para o corpo dele, e solte na linha do caminho.";
+    const [c, n] = Object.entries(J.culpas).sort((a, b) => b[1] - a[1])[0], [tipo, e] = c.split(" "), ela = tipo === "vayne"; if (DICAS[c] && !J.kite) return DICAS[c] + (e === "cedo" ? mediaTempo(1) : e === "tarde" ? mediaTempo(-1) : ""); if (n < tot * .3) return "Olhe para onde ele aponta, não para o corpo dele, e solte na linha do caminho.";
+    const v = OPONENTES[tipo].v ? OPONENTES[tipo].v + N().bota : N().v, passo = `uns ${(v * U * (SOLTA + ESPERA) / 28).toFixed(1).replace(".", ",")} ${tipo === "aronguejo" ? "aronguejos" : "corpos"} à frente`;
+    return e === "atras" ? `Seus Qs caem atrás ${ela ? "dela" : "dele"}. Mire mais longe: ${passo}.` : e === "frente" ? `Você está adiantando demais. O ponto certo é ${passo}.` : e === "virou" ? (ela ? "Ela virou depois que você soltou. Espere a virada e solte logo em seguida." : "Ele virou depois que você soltou. Espere a virada e solte logo em seguida.") : "Olhe para onde ele aponta, não para o corpo dele, e solte na linha do caminho.";
+  }
+  function acabar() {
+    SOM.fim(); J.qs = []; const chave = chaveDe(), antes = recordes[chave] || 0, novo = J.pontos > antes, m = J.soltos ? Math.round(J.certos / J.soltos * 100) : 0; if (novo) { recordes[chave] = J.pontos; guardar("treino-q.v1", JSON.stringify(recordes)); }
+    anotar(chave, m); if (rotina) return proxima(m); J.modo = "fim";
+    const onde = `${J.kite ? "kitando" : "contra"} ${OPONENTES[quem].quem}, no ${N().nome.toLowerCase()}`; $("fpontos").textContent = J.pontos; $("frec").textContent = novo ? (antes ? `Novo recorde ${onde}! Antes era ${antes}.` : `Seu primeiro recorde ${onde}.`) : `Seu recorde ${onde}, é ${antes}.`;
+    $("fnums").innerHTML = [[`${m}%`, `${J.certos} de ${J.soltos} Qs`], [J.melhor, "seguidos"], [J.mortos, luta() ? (J.mortos === 1 ? "abate" : "abates") : "aronguejos"], ...(J.kite ? [[J.golpes, J.golpes === 1 ? "golpe levado" : "golpes levados"]] : luta() ? [[`${J.paradas}/${J.paradas + J.golpes}`, "ataques parados"]] : [])].map(([a, b]) => `<div><span class="n">${a}</span>${b}</div>`).join("");
+    $("fnums").classList.toggle("quatro", luta());
+    const e = J.erros, lista = Object.entries(e).filter(i => i[1]).sort((a, b) => b[1] - a[1]).slice(0, 4), tot = Object.values(e).reduce((a, b) => a + b, 0); $("ferros").hidden = !tot;
+    $("ferros").innerHTML = lista.map(([k, v]) => `<div>${NOMES[k]}<span><i style="width:${v / lista[0][1] * 100}%"></i></span><b>${v}</b></div>`).join("");
+    $("dica").textContent = dica(m, tot); evolucao();
+    const base = `${J.pontos}.${m}.${chave}`; resultado = `!recorde ${base}.${(X.digest(base + ".cova") % 1679616).toString(36).padStart(4, "0")}`; $("copiar").textContent = "Copiar para o chat"; abrir("fim");
+  }
+  $("quem").insertAdjacentHTML("beforeend", Object.entries(OPONENTES).map(([k, o]) => `<label><input type="radio" name="quem" id="q-${k}" value="${k}"${k === quem ? " checked" : ""}><span><canvas width="46" height="46"></canvas>${o.nome}</span></label>`).join(""));
+  document.querySelectorAll("#quem canvas").forEach((c, i) => {      // retratos
+    const g = c.getContext("2d"), k = Object.keys(OPONENTES)[i]; if (Campeoes[k]) Campeoes[k](g, 23, 45, { t: 1, passo: .7, te: 0, dir: 1, est: "espreita", humor: "" }); else if (k === "aronguejo") X.aronguejo(g, 23, 38, { t: 1, passo: .5, dir: 1, humor: "", P });
+    else X.contornado(g, 23, 45, P.escuro, (g, x, y) => { R(g, x - 9, y - 32, 18, 5, P.magia); R(g, x - 12, y - 28, 6, 6, P.magia); R(g, x + 6, y - 28, 6, 9, P.magia); R(g, x + 1, y - 20, 8, 5, P.magia); R(g, x - 3, y - 17, 6, 7, P.magia); R(g, x - 3, y - 6, 6, 5, P.magia); });
+  });
+  $("niveis").insertAdjacentHTML("beforeend", Object.entries(NIVEIS).map(([k, n]) => `<label><input type="radio" name="nivel" id="n-${k}" value="${k}"${k === nivel ? " checked" : ""}><span>${n.nome}<small></small></span></label>`).join(""));
+  $("aba").insertAdjacentHTML("beforeend", Object.entries(ABAS).map(([k, n]) => `<label><input type="radio" name="aba" id="a-${k}" value="${k}"><span>${n}</span></label>`).join(""));
+  function escolha() {
+    if (aba === "kite" && !/hecarim|zed|todos/.test(quem)) quem = "hecarim"; document.body.dataset.aba = aba; $("a-" + aba).checked = true; $("q-" + quem).checked = true; $("jogar").textContent = "Jogar 60 segundos";
+    const g = {}; hist.forEach(h => { const c = h.c.replace(/-[^-]+$/, ""); (g[c] = g[c] || []).push(h); }); const l = Object.entries(g).filter(e => e[1].length > 1).map(([c, h]) => [c, mediaDe(h.slice(-3))]).sort((a, b) => a[1] - b[1]); $("fraco").hidden = l.length < 2; if (l.length > 1) $("fraco").textContent = `Seu ponto mais fraco: ${nomeDe(l[0][0])}, ${l[0][1]}% de acerto.`;
+    $("ensina").innerHTML = aba === "kite" ? (TOQUE ? ENSINA_KITE.replace("com o botão direito", "pelo círculo da esquerda") : ENSINA_KITE) : OPONENTES[quem].ensina; document.querySelectorAll("#niveis small").forEach((e, i) => { e.textContent = Object.values(NIVEIS)[i][luta() ? "notaC" : "nota"]; });
+    $("como").innerHTML = TOQUE ? `Toque no chão para soltar o Q. ${luta() ? "Ande pelo círculo da esquerda. O W ergue a parede." : "Acertar um só vale o dobro."} Com 8 acertos, toque no R.` : `${luta() ? "<kbd>Botão direito</kbd> anda." : "Mire com o mouse."} <kbd>Q</kbd> ou clique solta o Q. ${luta() ? "<kbd>W</kbd> ergue a parede. " : "Acertar um só vale o dobro. "}Com 8 acertos, <kbd>R</kbd> solta o Réquiem. <kbd>Esc</kbd> pausa.`;
+  }
+  $("aba").addEventListener("change", e => { aba = e.target.value; guardar("treino-q.aba", aba); escolha(); zerar("menu"); });
+  $("quem").addEventListener("change", e => { quem = e.target.value; guardar("treino-q.quem", quem); escolha(); zerar("menu"); });
+  $("niveis").addEventListener("change", e => { nivel = e.target.value; guardar("treino-q.nivel", nivel); zerar("menu"); });
+  document.body.classList.toggle("toque", TOQUE); escolha();
+  const jogar = () => comecar("jogo"); $("jogar").onclick = jogar; $("denovo").onclick = () => rotina ? aquecer() : jogar(); $("aquecer").onclick = aquecer; $("sq").onclick = () => vivo() && soltaQ(mira.x, mira.z); $("sw").onclick = () => vivo() && paredePerto(); $("treinar").onclick = () => comecar("livre"); $("trocar").onclick = menu; $("sair").onclick = menu; $("voltar").onclick = () => pausar(false); $("parar").onclick = () => pausar(true); $("sr").onclick = requiem;
+  const verSom = () => { $("ondas").style.display = mudo ? "none" : ""; $("som").setAttribute("aria-pressed", String(!mudo)); }; $("som").onclick = () => { mudo = !mudo; guardar("treino-q.mudo", mudo ? "1" : "0"); acordarSom(); verSom(); }; verSom();
+  $("copiar").onclick = () => { const ok = () => { $("copiar").textContent = resultado[0] === "!" ? "Copiado, cole no chat" : "Copiado"; }, nao = () => { $("dica").textContent = resultado; $("dica").style.userSelect = "text"; }; try { navigator.clipboard.writeText(resultado).then(ok, nao); } catch (e) { nao(); } };
+
+  const apontar = e => { mira.x = e.clientX / S; mira.z = (e.clientY / S - campo.y0) / K; mira.tem = e.pointerType !== "touch"; }, vivo = () => emJogo() && !J.pausa;
+  const irPara = marca => { const k = J.k; k.manual = true; J.vai = null; k.alvo = { x: prende(mira.x, campo.x0, campo.x1), z: prende(mira.z, 0, campo.zf) }; if (marca) J.marca = { ...k.alvo, t: 0 }; };
+  addEventListener("pointermove", e => { if (!campo || e.target.closest && e.target.closest("#manche")) return; apontar(e); if (e.pointerType === "mouse" && e.buttons & 2 && vivo()) irPara(false); });
+  cv.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") return; e.preventDefault(); if (!vivo()) return; acordarSom(); apontar(e); soltaQ(mira.x, mira.z); });
+  cv.addEventListener("mousedown", e => { e.preventDefault(); if (!vivo()) return; acordarSom(); apontar(e); if (e.button === 2) irPara(true); else if (e.button === 0) soltaQ(mira.x, mira.z); });      // mousedown vê o clique mesmo com o outro botão apertado
+  { const m = $("manche"), pino = m.firstElementChild, solta = () => { J.k.rumo = null; pino.style.transform = ""; };      // andar no celular
+    const puxa = e => { const r = m.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y), q = Math.min(1, 34 / (d || 1)); pino.style.transform = `translate(${x * q}px, ${y * q}px)`; const z = y / K, n = Math.hypot(x, z); J.k.rumo = d > 9 && vivo() ? { x: x / n, z: z / n } : null; };
+    m.addEventListener("pointerdown", e => { e.preventDefault(); m.setPointerCapture(e.pointerId); puxa(e); }); m.addEventListener("pointermove", e => { if (m.hasPointerCapture(e.pointerId)) puxa(e); }); ["pointerup", "pointercancel", "lostpointercapture"].forEach(n => m.addEventListener(n, solta)); }
+  addEventListener("contextmenu", e => e.preventDefault());
+  addEventListener("keydown", e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === "escape" && emJogo()) return pausar(!J.pausa); if (!vivo() || e.repeat) return; if (k === "q") soltaQ(mira.x, mira.z); else if (k === "w") parede(mira.x, mira.z); else if (k === "r") requiem(); });
+  addEventListener("blur", () => vivo() && pausar(true)); document.addEventListener("visibilitychange", () => document.hidden && vivo() && pausar(true));
+  let espera = 0; addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(() => { montar(); J.bichos.forEach(b => { b.x = prende(b.x, campo.x0, campo.x1); b.z = prende(b.z, 0, campo.zf); b.est ? (b.sx = b.x, b.sz = b.z, sossegar(b)) : rumo(b); }); J.k.x = prende(J.k.x, 24, W - 24); J.k.z = prende(J.k.z, 0, campo.zf); }, 120); });
+
+  montar(); menu();
+  let antes = performance.now();
+  function quadro(agora) { const dt = Math.min(.05, Math.max(0, (agora - antes) / 1000)); antes = agora; if (!J.pausa && J.modo !== "fim" && J.modo !== "entre") passo(dt); desenhar(agora / 1000, dt); placar(); requestAnimationFrame(quadro); }
+  requestAnimationFrame(quadro);
+  window.Treino = { J, passo, soltaQ, requiem, comecar, NIVEIS, mira, get campo() { return campo; }, nivel: n => { nivel = n; }, quem: q => { quem = q; escolha(); }, aba: a => { aba = a; escolha(); }, futuro, atacar, fugir, parede, aquecer, get hist() { return hist; }, get U() { return U; }, get S() { return S; }, tempo: SOLTA + ESPERA };
+}
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Jersey+15&display=swap">
+</body>
+</html>
