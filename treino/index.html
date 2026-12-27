@@ -886,21 +886,21 @@ body[data-aba="kite"] #quem { grid-template-columns: repeat(3, minmax(0, 1fr)); 
   // (é a Twitch que garante o nome). A chave da pessoa fica só no navegador dela e só permite escrever no chat; "Sair" cancela a chave.
   // O login aparece para todos com LOGIN = true; antes disso, só para quem abre a página com ?login=1. O endereço em VOLTA precisa
   // estar cadastrado em dev.twitch.tv/console, no app do bot, em "OAuth Redirect URLs".
-  const LOGIN = false, VOLTA = "https://rcbcruz.github.io/karthus/treino/", CANAL = "polgarlol", ID = "https://id.twitch.tv/oauth2/";
+  const LOGIN = false, VOLTA = "https://rcbcruz.github.io/karthus/treino/", CANAL = "polgarlol", ID = "https://id.twitch.tv/oauth2/", CLIENTE = "m6n45cvhli9lay41fmjwowff9bdmr0";      // CLIENTE é público: aparece no endereço do login
   const Social = (() => {
-    let dados = null, conta = null, cliente = "", canalId = "", ocupado = false; const ler = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }, por = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    let dados = null, conta = null, cliente = CLIENTE, canalId = "", ocupado = false; const ler = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }, por = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
     const q = new URLSearchParams(location.search), teste = q.get("login") === "1" || ler("treino-q.login-teste"); if (q.get("login") === "1") por("treino-q.login-teste", true);
     const aviso = t => { $("saviso").textContent = t || ""; }, pode = () => !!cliente && (LOGIN || teste), form = (u, d) => fetch(ID + u, { method: "POST", body: new URLSearchParams(d) });
     function ver() {
       const ch = chaveDe(), l = dados && dados.ranking && dados.ranking[ch] || [], j = dados && dados.jogando || [];
-      $("social").hidden = !dados; $("stitulo").textContent = `${aba === "kite" ? "Kite, " : ""}${OPONENTES[quem].nome}, ${N().nome.toLowerCase()}`;
+      $("social").hidden = !dados && !pode(); $("stitulo").textContent = `${aba === "kite" ? "Kite, " : ""}${OPONENTES[quem].nome}, ${N().nome.toLowerCase()}`;
       $("slista").replaceChildren(...l.slice(0, 5).map(p => { const li = document.createElement("li"), n = document.createElement("span"), v = document.createElement("b"); n.textContent = p.nome; v.textContent = p.pontos; li.append(n, v); if (conta && p.nome.toLowerCase() === conta.nome.toLowerCase()) li.className = "eu"; return li; }));
       $("svazio").hidden = l.length > 0; $("sjogando").hidden = !j.length; $("sjogando").textContent = `Jogando agora: ${j.join(", ")}`;
       $("sentrar").hidden = !pode() || !!conta; $("snota").hidden = $("sentrar").hidden; $("sconta").hidden = !conta; if (conta) $("snome").textContent = conta.nome; $("savisar").hidden = !conta || !dados || !dados.online;
     }
     async function carregar() {
       for (const u of ["https://api.github.com/repos/rcbcruz/karthus/contents/data.json?ref=dados", `https://raw.githubusercontent.com/rcbcruz/karthus/dados/data.json?t=${Math.floor(Date.now() / 60000)}`]) try {
-        const r = await fetch(u, { headers: u.includes("api.") ? { Accept: "application/vnd.github.raw+json" } : {}, cache: "no-cache" }); if (!r.ok) continue; const d = await r.json(); if (!d.treino) break; dados = { ...d.treino, online: !!d.online }; cliente = /^[a-z0-9]{20,40}$/.test(dados.cliente || "") ? dados.cliente : ""; break;
+        const r = await fetch(u, { headers: u.includes("api.") ? { Accept: "application/vnd.github.raw+json" } : {}, cache: "no-cache" }); if (!r.ok) continue; const d = await r.json(); if (!d.treino) break; dados = { ...d.treino, online: !!d.online }; cliente = /^[a-z0-9]{20,40}$/.test(dados.cliente || "") ? dados.cliente : CLIENTE; break;
       } catch (e) {}
       ver();
     }
